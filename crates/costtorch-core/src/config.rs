@@ -23,7 +23,7 @@ pub struct AppConfig {
 /// The `[database]` table.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct DatabaseConfig {
-    /// Postgres connection URL.
+    /// PostgreSQL® connection URL.
     pub url: String,
 }
 

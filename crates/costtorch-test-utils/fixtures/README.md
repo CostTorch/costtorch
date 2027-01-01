@@ -2,7 +2,7 @@
 
 These committed samples let Rust tests run without downloads. Their account
 scope, row ordinals, amounts, and billing periods are intentional test inputs.
-Only FOCUS datasets belong here; native provider billing formats are out of scope.
+Only FOCUS™ datasets belong here; native provider billing formats are out of scope.
 Passing ingestion tests does not establish FOCUS conformance, invoice coverage,
 or analytical equivalence between providers.
 
@@ -176,3 +176,5 @@ The 1K/10K/100K samples overlap; use each size in a separate empty database,
 and do not ingest an entire directory recursively. Existing local downloads
 are not deleted or moved by these commands. `mise run data:test` runs the
 generator regression tests.
+
+FOCUS™ is a trademark of Joint Development Foundation Projects, LLC. See [trademark notices](../../../docs/notices.md).

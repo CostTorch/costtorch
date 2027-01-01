@@ -1,10 +1,10 @@
 # Ingestion and S3 Connector
 
-The CLI and S3 connector accept FOCUS 1.0–1.5 CSV and JSON Lines. HTTP uploads accept CSV directly or in a JSON envelope, not JSON Lines.
+For setup, follow [Import your own data](../getting-started/import.md). The CLI and S3 connector accept FOCUS™ 1.0–1.5 CSV and JSON Lines. HTTP uploads accept CSV directly or in a JSON envelope, not JSON Lines.
 
 ## Cost and Usage Delivery Identity
 
-Every accepted Cost and Usage row requires an explicit provider (`ProviderName` or `ServiceProviderName`), `BillingAccountId`, `BillingCurrency`, and positive `BillingPeriodStart, BillingPeriodEnd)`. Missing scope or currency rejects the row rather than inventing defaults.
+Every accepted Cost and Usage row requires an explicit provider (`ProviderName` or `ServiceProviderName`), `BillingAccountId`, `BillingCurrency`, and a positive `[BillingPeriodStart, BillingPeriodEnd)` interval. Missing scope or currency rejects the row rather than inventing defaults.
 
 - **Identity:** `(source, delivery_key, logical_record_ordinal)`. Identical rows at different ordinals stay distinct.
 - **Defaults:** `source` defaults to `file-upload`; `key` defaults to the SHA-256 of the decoded UTF-8 CSV bytes. Both are capped at 512 UTF-8 bytes.
@@ -15,7 +15,7 @@ Every accepted Cost and Usage row requires an explicit provider (`ProviderName` 
   - `{"type": "replace", "delivery_id": 123}`: Atomically replaces one completed, unsuperseded delivery from the same source with a non-empty, zero-rejection batch covering the exact same `(provider, account, billing_period)` tuple set. Preserves both immutable archives.
 - **Legacy protection:** Overlap with legacy rows (`source_row_id IS NULL`) is rejected in all modes.
 
-Other datasets (Billing Period, Invoice Detail, Contract Commitment, and the SKU Price preview) don't use delivery keys or overlap controls; see [Data model.
+Other datasets (Billing Period, Invoice Detail, Contract Commitment, and the SKU Price preview) don't use delivery keys or overlap controls; see [Data model](../concepts/data-model.md).
 
 ### Trust Evidence & Normalization Conservation
 
@@ -83,7 +83,7 @@ Source name (max 128 bytes), profile, bucket, prefix, declarations, and `strict_
 
 - **Discovery & retries:** Each bounded scan inspects up to 100 objects and attempts up to 10 files, resuming via `scan_cursor` until the full prefix is scanned (so lower-key backfills are never missed). Scheduled scans skip unchanged failed/rejected revisions; request **Sync now** to retry them.
 - **Connection probes:** `POST /api/v1/ingestion/sources/{id}/test` verifies listing and reads up to 1 byte from one eligible object on the first page (`object_read_access_verified` is `null` if the prefix is empty).
-- **Concurrency & recovery:** Workers serialize per source with PostgreSQL session advisory locks. Financial rows, import counts, and object state commit in one transaction; crashed scans recover cleanly after reacquiring the lock.
+- **Concurrency & recovery:** Workers serialize per source with PostgreSQL® session advisory locks. Financial rows, import counts, and object state commit in one transaction; crashed scans recover cleanly after reacquiring the lock.
 
 ### Minimal AWS IAM Policy (Read-Only)
 

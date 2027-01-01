@@ -83,7 +83,7 @@ function S3SourceSetup({ onClose, onCreated }) {
   }
   return <Dialog open onClose={() => { if (!saving) onClose(); }} size="2xl">
     <DialogTitle>Add S3 source</DialogTitle>
-    <DialogDescription>Connect a bucket where FOCUS exports arrive as new files. Storage access uses an operator-configured profile.</DialogDescription>
+    <DialogDescription>Connect a bucket where FOCUS™ exports arrive as new files. Storage access uses an operator-configured profile.</DialogDescription>
     <form onSubmit={save}>
       <DialogBody className="space-y-4">
         {error ? <div role="alert" ref={errorRef} tabIndex={-1} className="space-y-2 text-sm text-red-700"><p>{error}</p>{profiles === null ? <Button type="button" outline onClick={() => setReload((previous) => previous + 1)}>Retry profiles</Button> : null}</div> : null}
@@ -541,7 +541,7 @@ export function Ingestion() {
         <summary className="font-medium text-zinc-600">About this import history</summary>
         <div className="mt-3 max-w-3xl space-y-2 leading-5">
           <p>History includes retained Cost and Usage deliveries and attempts recorded since tracking began. Earlier imports of other datasets, failed attempts, and replays may be missing. A dash means a count was not recorded. Imported counts include Billing Period updates and records later replaced.</p>
-          <p>Declared FOCUS versions come from export metadata. Header hints are estimates of the version suggested by the fields. A successful import does not establish provider semantic correctness.</p>
+          <p>Declared FOCUS™ versions come from export metadata. Header hints are estimates of the version suggested by the fields. A successful import does not establish provider semantic correctness. <a className="underline" href="https://docs.costtorch.dev/reference/focus-validation.html" target="_blank" rel="noreferrer">Validation limits</a></p>
         </div>
       </details>
       {setupOpen && canManageSources ? <S3SourceSetup onClose={() => setSetupOpen(false)} onCreated={sourceCreated} /> : null}

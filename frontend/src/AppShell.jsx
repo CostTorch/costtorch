@@ -84,7 +84,7 @@ function AppSidebar({ access, onLogout, onLogin, signingOut }) {
         <img src="/favicon.svg" alt="" width="36" height="36" />
         <div>
           <span className="block text-[1.375rem]/6 font-semibold tracking-[-.035em]">CostTorch</span>
-          <span className="brand-caption">Bring your cloud costs into FOCUS.</span>
+          <span className="brand-caption">Explore FOCUS™ billing data.</span>
         </div>
       </div>
       <nav aria-label="Main navigation" className="flex flex-1 flex-col gap-6">
@@ -371,7 +371,8 @@ export function AppShell() {
         footer={
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-zinc-200/80 pt-3 text-xs text-zinc-500">
             <span className="flex flex-wrap gap-x-3">
-              CostTorch
+              <a className="underline" href="https://docs.costtorch.dev/" rel="noreferrer" target="_blank">Documentation</a>
+              <a className="underline" href="https://docs.costtorch.dev/glossary.html" rel="noreferrer" target="_blank">Glossary</a>
               <a className="underline" href="https://www.apache.org/licenses/LICENSE-2.0" rel="noreferrer">Apache-2.0</a>
               {sourceUrl && <a className="underline" href={sourceUrl} rel="noreferrer">Source code</a>}
               <a className="underline" href="/third-party-licenses.txt">UI licenses</a>
@@ -384,6 +385,7 @@ export function AppShell() {
                 </code>
               </span>
             )}
+            <span className="w-full">FOCUS™ is a trademark of Joint Development Foundation Projects, LLC. <a className="underline" href="https://docs.costtorch.dev/notices.html" rel="noreferrer" target="_blank">Notices</a></span>
           </div>
         }
       >

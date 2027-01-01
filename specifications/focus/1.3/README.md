@@ -1,4 +1,4 @@
-# FOCUS 1.3 requirement sources
+# FOCUS™ 1.3 requirement sources
 
 This directory retains the official FOCUS 1.3 release model, published errata,
 and license without altering their bytes. `manifest.json` pins their origins,
@@ -71,3 +71,5 @@ only when the caller declares the inventory complete; partial inventories keep
 absence unknown and never establish collection conformance. Co-delivery and
 matching periods are not required. The supplemental ledger records these scope
 and evidence limits rather than treating 933 IDs as proof of complete conformance.
+
+FOCUS™ is a trademark of Joint Development Foundation Projects, LLC. See [trademark notices](../../../docs/notices.md).

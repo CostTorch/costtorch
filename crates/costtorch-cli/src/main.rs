@@ -30,7 +30,8 @@ use std::path::PathBuf;
 
 #[derive(Parser)]
 #[command(name = "costtorch")]
-#[command(about = "Bring your cloud costs into FOCUS.")]
+#[command(about = "Explore FOCUS™ billing data with CostTorch.")]
+#[command(after_help = "FOCUS™ is a trademark of Joint Development Foundation Projects, LLC.")]
 #[command(version)]
 struct Cli {
     #[command(subcommand)]
@@ -47,7 +48,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Validate FOCUS requirements and emit JSON without connecting to a database
+    /// Validate FOCUS™ requirements and emit JSON without connecting to a database
     Validate(validate::ValidateArgs),
 
     /// Validate dataset availability and every bound artifact in a local inventory
@@ -56,7 +57,7 @@ enum Commands {
     /// Run pending database migrations
     Migrate,
 
-    /// Ingest FOCUS CSV or JSON Lines data into the database
+    /// Ingest FOCUS™ CSV or JSON Lines data into the database
     Ingest {
         /// FOCUS .csv, .jsonl, or .ndjson files (optionally .gz), or directory
         #[arg(required = true)]
@@ -97,10 +98,10 @@ enum Commands {
 
 #[derive(Debug, Subcommand)]
 enum DemoDataCommands {
-    /// Publish independent daily synthetic FOCUS files to operator-configured S3
+    /// Publish independent daily synthetic FOCUS™ files to operator-configured S3
     PublishDaily(demo_daily::PublishDailyArgs),
 
-    /// Fill missing history and deliver all FOCUS rows due through the current slot
+    /// Fill missing history and deliver all FOCUS™ rows due through the current slot
     Reconcile {
         #[arg(long, default_value_t = 38)]
         months: usize,
@@ -116,7 +117,7 @@ enum DemoDataCommands {
         as_of: Option<String>,
     },
 
-    /// Delete only demo FOCUS data and immediately rebuild it
+    /// Delete only demo FOCUS™ data and immediately rebuild it
     Reset {
         /// Required destructive-operation acknowledgement
         #[arg(long)]

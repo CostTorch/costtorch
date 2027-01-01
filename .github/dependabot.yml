@@ -16,6 +16,11 @@ updates:
       - dependencies
       - frontend
 
+  - package-ecosystem: npm
+    directory: /docs
+    schedule:
+      interval: weekly
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

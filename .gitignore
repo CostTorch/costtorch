@@ -66,3 +66,9 @@ generated/*
 # Python test tooling
 __pycache__/
 *.py[cod]
+
+# Documentation build and local dependencies
+/docs/node_modules/
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
+/docs/.vitepress/.temp/

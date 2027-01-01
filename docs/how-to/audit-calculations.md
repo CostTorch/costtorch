@@ -6,7 +6,7 @@ Reproduce and trace a financial calculation for a specific CostTorch revision. F
 
 - The [development tools](development.md#prerequisites), `cargo-audit`, `cargo-deny` and `shasum`
 - The exact CostTorch commit SHA (`git_sha` from `/api/v1/health`)
-- The input FOCUS CSV(s) or deterministic `costtorch-generate` seed under review
+- The input FOCUS™ CSV files or deterministic `costtorch-generate` seed under review
 
 ## 1. Check Out the Exact Revision
 
@@ -102,7 +102,7 @@ Replay the exact query request from another terminal. Always include an explicit
 ## 7. Record Your Audit Report
 
 Capture these items together:
-- Exact CostTorch revision (`git_sha`), Rust version, and PostgreSQL version
+- Exact CostTorch revision (`git_sha`), Rust version, and PostgreSQL® version
 - Applied migrations (`SELECT version, description FROM _sqlx_migrations ORDER BY version;`)
 - Input file SHA-256 checksums (or `costtorch-generate` flags)
 - Exact `QuerySpec` request and raw response

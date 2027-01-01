@@ -26,7 +26,7 @@ body:
         - Query engine (dimensions, filters, comparison)
         - API (endpoints, response format)
         - Frontend (UI / cost explorer)
-        - FOCUS spec support
+        - FOCUS™ specification support
         - Operations (auth, deployment, observability)
         - Documentation
         - Other
@@ -42,6 +42,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        **CostTorch is FOCUS-first.** Features that add provider-specific logic to
+        **CostTorch uses the FOCUS standard.** Features that add provider-specific logic to
         the data path are unlikely to fit. If your idea works with *any*
-        FOCUS-formatted dataset, it's much more likely to land.
+        dataset in the FOCUS format, it's much more likely to land.
+
+        FOCUS™ is a trademark of Joint Development Foundation Projects, LLC.

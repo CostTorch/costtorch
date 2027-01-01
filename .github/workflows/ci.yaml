@@ -152,6 +152,11 @@ jobs:
           DATABASE_URL: postgres://costtorch:costtorch@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/costtorch_test
         run: python3 scripts/database_tests.py --workspace --all-features --locked --no-fail-fast -- --include-ignored
 
+      - name: Verify generated documentation
+        run: |
+          cargo build --locked -p costtorch-cli
+          python3 scripts/docs_reference.py --check
+
       - name: Report integration build storage
         if: always()
         run: |

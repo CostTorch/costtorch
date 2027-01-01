@@ -11,7 +11,7 @@ For exhaustive config fields, cookie rules, and protocol limits, see the Authent
 ## Prerequisites
 
 - An HTTPS deployment origin (replace `https://cost.example.com` below with yours; literal loopback HTTP is allowed only for local dev)
-- PostgreSQL with all migrations applied (`costtorch migrate`)
+- PostgreSQL® with all migrations applied (`costtorch migrate`)
 - `COSTTORCH_ACCESS_MODE` set to `private` (login required for everything) or `public_read` (anonymous analytics, login for collaboration)
 - Distinct `COSTTORCH_READER_KEY` and `COSTTORCH_WRITER_KEY` bootstrap secrets (32–512 bytes each; still required for admin/recovery alongside SSO)
 - An immutable user identifier from your IdP (OIDC `sub` or persistent SAML `NameID`)—CostTorch never links accounts by email or display name

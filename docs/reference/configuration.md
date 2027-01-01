@@ -6,7 +6,7 @@ CostTorch reads settings from CLI flags, environment variables, an optional TOML
 
 ## `costtorch.toml`
 
-Default path is `costtorch.toml` (override with `--config <PATH>`). See [`costtorch.example.toml`](../../costtorch.example.toml) and [`crates/costtorch-core/src/config.rs`](../../crates/costtorch-core/src/config.rs).
+Default path is `costtorch.toml` (override with `--config <PATH>`). See the [generated TOML key list](settings.md), [`costtorch.example.toml`](../../costtorch.example.toml) and [`crates/costtorch-core/src/config.rs`](../../crates/costtorch-core/src/config.rs).
 
 ```toml
 [database]
@@ -33,7 +33,7 @@ Keep secrets (database passwords in production, API keys, SSO tracker keys, assi
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `DATABASE_URL` | None | PostgreSQL URL (overrides `[database].url`; overridden by `--database-url`) |
+| `DATABASE_URL` | None | PostgreSQL® URL (overrides `[database].url`; overridden by `--database-url`) |
 | `COSTTORCH_BIND` | `0.0.0.0:8080` | Listen address (overrides `[server].bind`; overridden by `--bind`) |
 | `COSTTORCH_QUERY_TIMEOUT_SECONDS` | `30` | Per-query PostgreSQL statement timeout |
 | `COSTTORCH_READ_CONCURRENCY` | `4` | Max concurrent read/query requests |
@@ -85,6 +85,6 @@ When unset, the in-app assistant stays disabled while manual draft editing and t
 | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Base URL for `demo-data` enrichment |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model for `demo-data` enrichment |
 
-## Docker Compose Defaults
+## Docker® Compose Defaults
 
-`docker-compose.yml` sets `DATABASE_URL=postgres://costtorch:costtorch@postgres:5432/costtorch_dev`, `COSTTORCH_BIND=0.0.0.0:8080`, and `RUST_LOG=info`, binding PostgreSQL to `127.0.0.1:5433` and CostTorch to `127.0.0.1:8080`. These credentials are for local testing only. Supply private mode keys explicitly, or use the isolated demo in the [quick start](../../README.md#quick-start).
+`docker-compose.yml` sets `DATABASE_URL=postgres://costtorch:costtorch@postgres:5432/costtorch_dev`, `COSTTORCH_BIND=0.0.0.0:8080`, and `RUST_LOG=info`, binding PostgreSQL to `127.0.0.1:5433` and CostTorch to `127.0.0.1:8080`. These credentials are for local testing only. Supply private mode keys explicitly, or use the isolated demo in the [quick start](../getting-started/quick-start.md).

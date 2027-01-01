@@ -1,0 +1,908 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CostTorch route inventory",
+    "version": "v1",
+    "description": "Discovery only. Tags name authorization policies. Payloads, credentials and response schemas are not modeled."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/live": {
+      "get": {
+        "summary": "Live",
+        "tags": [
+          "PublicUnbounded"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/capabilities": {
+      "get": {
+        "summary": "Capabilities",
+        "tags": [
+          "PublicCapabilities"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "tags": [
+          "PublicProbed"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "Ready",
+        "tags": [
+          "PublicProbed"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/query": {
+      "post": {
+        "summary": "Execute query",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/sku-prices": {
+      "get": {
+        "summary": "Sku prices",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/billing-periods/query": {
+      "post": {
+        "summary": "Execute billing periods query",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/invoice-details/query": {
+      "post": {
+        "summary": "Execute invoice details query",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/contract-commitments/query": {
+      "post": {
+        "summary": "Execute contract commitments query",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/actors": {
+      "get": {
+        "summary": "List",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/change-sets": {
+      "get": {
+        "summary": "List",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create",
+        "tags": [
+          "ProposalWrite"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/change-sets/{id}": {
+      "get": {
+        "summary": "Get",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Edit",
+        "tags": [
+          "ProposalWrite"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/validation-runs/{id}": {
+      "get": {
+        "summary": "Run",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/charts": {
+      "get": {
+        "summary": "Charts",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/charts/{name}/result": {
+      "get": {
+        "summary": "Chart result",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/releases": {
+      "get": {
+        "summary": "Releases",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/dimensions": {
+      "get": {
+        "summary": "List dimensions",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/dimensions/validate": {
+      "post": {
+        "summary": "Validate dimension",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/dimensions/preview": {
+      "post": {
+        "summary": "Preview dimension",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/dimensions/{name}": {
+      "get": {
+        "summary": "Get dimension",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/dimensions/{name}/values": {
+      "get": {
+        "summary": "Dimension values",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/allocation-streams": {
+      "get": {
+        "summary": "List streams",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/allocation-streams/{name}": {
+      "get": {
+        "summary": "Get stream",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/schema": {
+      "get": {
+        "summary": "Get schema",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "summary": "Get summary",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/reconciliation/invoice-tie-out": {
+      "post": {
+        "summary": "Invoice tie out route",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/ingestion/sources": {
+      "get": {
+        "summary": "List sources",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create source",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/ingestion/connection-profiles": {
+      "get": {
+        "summary": "List connection profiles",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/ingestion/sources/{id}": {
+      "get": {
+        "summary": "Get source",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update source",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/ingestion/sources/{id}/imports": {
+      "get": {
+        "summary": "List imports",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/ingestion/deliveries/{id}": {
+      "get": {
+        "summary": "Get delivery",
+        "tags": [
+          "Read"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/change-sets/{id}/rebase": {
+      "post": {
+        "summary": "Rebase",
+        "tags": [
+          "ProposalWrite"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/change-sets/{id}/validate": {
+      "post": {
+        "summary": "Validate route",
+        "tags": [
+          "ProposalWrite"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/change-sets/{id}/commit": {
+      "post": {
+        "summary": "Commit",
+        "tags": [
+          "ProposalWrite"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/validation-runs/{id}/cancel": {
+      "post": {
+        "summary": "Cancel",
+        "tags": [
+          "ProposalWrite"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/releases/{id}/rollback": {
+      "post": {
+        "summary": "Rollback",
+        "tags": [
+          "ProposalWrite"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/assistant": {
+      "post": {
+        "summary": "Respond",
+        "tags": [
+          "Assistant"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/actors/{id}/revoke": {
+      "post": {
+        "summary": "Revoke",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/allocation-streams/{name}/records/sum": {
+      "post": {
+        "summary": "Sum records",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/allocation-streams/{name}/records/replace": {
+      "post": {
+        "summary": "Replace records",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/allocation-streams/{name}/records/delete": {
+      "post": {
+        "summary": "Delete records",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/ingest": {
+      "post": {
+        "summary": "Ingest csv",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        }
+      }
+    },
+    "/ingestion/sources/{id}/test": {
+      "post": {
+        "summary": "Test connection",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/ingestion/sources/{id}/sync": {
+      "post": {
+        "summary": "Sync source",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/ingestion/deliveries/{id}/rows": {
+      "get": {
+        "summary": "Get delivery rows",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/ingestion/deliveries/{id}/content": {
+      "get": {
+        "summary": "Get delivery content",
+        "tags": [
+          "Writer"
+        ],
+        "responses": {
+          "default": {
+            "description": "Endpoint-specific response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

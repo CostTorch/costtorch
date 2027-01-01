@@ -1,10 +1,10 @@
 # Set Up a Development Environment
 
-Run the Rust API, PostgreSQL 18, and the Vite web interface locally with live reload.
+Run the Rust API, PostgreSQL® 18, and the Vite web interface locally with live reload.
 
 ## Prerequisites
 
-- Docker with Docker Compose
+- Docker® with Docker Compose
 - Python 3.11 or later as `python3` (the deployment tests use `tomllib`)
 - [mise](https://mise.jdx.dev/) activated in your shell. Review the [pinned tools and tasks](../../mise.toml) before trusting them.
 - Git
@@ -33,7 +33,7 @@ Leave `mise run dev` running. Axum restarts on changes in read-only [demo mode](
 
 ## 3. Load Sample Data
 
-In another terminal, choose one sample set. To load the public FOCUS sample and synthetic fixtures:
+In another terminal, choose one sample set. To load the public FOCUS™ sample and synthetic fixtures:
 
 ```bash
 mise run data:download
@@ -65,6 +65,12 @@ To run just the charge manifest cases without PostgreSQL:
 ```bash
 cargo test --locked -p costtorch-ingest --test focus13 focus13_charge_manifest
 ```
+
+## Working on the docs
+
+Run `npm ci --prefix docs`, then `mise run docs:dev` for live editing. Run
+`mise run docs:build` to check links and `mise run docs:preview` to inspect the result.
+See [contributing](../../CONTRIBUTING.md#documentation) for generated references.
 
 ## Working on the Web UI
 

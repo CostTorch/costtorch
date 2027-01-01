@@ -1,0 +1,17 @@
+{
+  "name": "costtorch-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build && node .vitepress/check.mjs",
+    "preview": "vitepress preview"
+  },
+  "overrides": {
+    "vite": "6.4.6"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1",
+    "vitepress": "1.6.4"
+  }
+}

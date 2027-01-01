@@ -8,8 +8,8 @@ Verifiability doesn't guarantee that an upstream cloud provider sent accurate da
 
 CostTorch separates four distinct claims instead of collapsing them into "imported successfully":
 
-1. **Loaded** — The file passed structural checks and entered PostgreSQL.
-2. **Checked** — Conformance checks recorded which FOCUS rules passed, warned, or failed.
+1. **Loaded** — The file passed structural checks and entered PostgreSQL®.
+2. **Checked** — Conformance checks recorded which FOCUS™ rules passed, warned, or failed.
 3. **Reconciled** — Source and normalized totals agree for a defined scope.
 4. **Supported** — A metric's commercial meaning is verified for a specific provider profile.
 
@@ -75,3 +75,5 @@ None of these checks constitute FinOps Foundation certification or prove cross-p
 ## Reporting a Correctness Issue
 
 Financial correctness bugs get top priority. Include the CostTorch revision (`git_sha`), PostgreSQL version, a minimal sanitized CSV or `costtorch-generate` seed command, the exact query request, observed vs. expected output, and any relevant logs (with secrets stripped).
+
+FOCUS™ is a trademark of Joint Development Foundation Projects, LLC. See [trademark notices](docs/notices.md).

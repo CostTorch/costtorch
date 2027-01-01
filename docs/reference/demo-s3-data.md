@@ -1,4 +1,4 @@
-# Daily FOCUS Demo Through Garage
+# Daily FOCUS™ Demo Through Garage
 
 The optional synthetic demo generates immutable daily FOCUS 1.4 CSVs into private Garage object storage and imports them through CostTorch's normal S3 ingestion worker (visible under **Garage FOCUS demo** on the **Ingestion** screen).
 

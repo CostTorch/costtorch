@@ -166,3 +166,18 @@ cargo run -p costtorch-cli -- ingest data/
 [tasks."db:psql"]
 description = "Open psql shell in the database container"
 run = "docker compose exec postgres psql -U costtorch -d costtorch_dev"
+
+# Documentation is independent of the embedded UI. Install with npm ci --prefix docs.
+
+[tasks."docs:dev"]
+run = "npm --prefix docs run dev"
+
+[tasks."docs:build"]
+run = "npm --prefix docs run build"
+
+[tasks."docs:preview"]
+run = "npm --prefix docs run preview"
+
+[tasks."docs:generate"]
+description = "Refresh CLI, API and TOML reference pages"
+run = "cargo build --locked -p costtorch-cli && python3 scripts/docs_reference.py"

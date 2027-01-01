@@ -64,12 +64,12 @@ function availableFields(dimensions, schema) {
       || seen.has(dimension.expression)
     ) continue
     seen.add(dimension.expression)
-    fields.push({ value: dimension.expression, label: dimension.label || dimension.name, group: 'FOCUS columns' })
+    fields.push({ value: dimension.expression, label: dimension.label || dimension.name, group: 'FOCUS™ columns' })
   }
   for (const column of schema?.columns || []) {
     if (seen.has(column.name) || column.data_type !== 'text') continue
     seen.add(column.name)
-    fields.push({ value: column.name, label: prettyCol(column.name), group: 'FOCUS columns' })
+    fields.push({ value: column.name, label: prettyCol(column.name), group: 'FOCUS™ columns' })
   }
   for (const key of schema?.tag_keys || []) {
     const value = `tag:${key}`

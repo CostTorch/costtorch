@@ -22,7 +22,7 @@
 ## Verify the artifact
 
 1. From a fresh checkout, follow the [contribution checks](../../CONTRIBUTING.md)
-   including PostgreSQL, dependency policy and the built UI. Run the browser
+   including PostgreSQL®, dependency policy and the built UI. Run the browser
    tests with Chrome or Chromium. Verify [Compose](../../README.md#quick-start)
    on a clean database. CI does not publish or deploy. Pushing a `v*` tag triggers the image and binary release workflow.
 2. Optionally set `VITE_COSTTORCH_SOURCE_URL` to an immutable public HTTPS source

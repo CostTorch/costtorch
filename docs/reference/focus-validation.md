@@ -1,4 +1,6 @@
-# FOCUS Support and Validation
+# FOCUS™ Support and Validation
+
+New to the specification? Start with [the data model](../concepts/data-model.md) and [glossary](../glossary.md).
 
 CostTorch accepts FOCUS 1.0–1.5 datasets encoded as CSV or JSON Lines (`.jsonl` / `.ndjson`, optionally `.gz`). Provider-native billing schemas (such as raw AWS CUR) and Parquet decoding are out of scope.
 

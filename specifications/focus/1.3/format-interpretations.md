@@ -1,4 +1,4 @@
-# FOCUS 1.3 format evaluation
+# FOCUS™ 1.3 format evaluation
 
 The validator checks raw values before the ingestion compatibility parser. Its
 sources are the [pinned FOCUS v1.3 attributes](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/v1.3/specification/attributes)
@@ -55,3 +55,5 @@ the explicit positive exponent sign in `1E+2`. Numeric strings need an explicit
 transport interpretation before they can establish a Decimal type; they remain
 unresolved without it. The compatibility ingestion converter retains its earlier
 numeric canonicalization for replay identity.
+
+FOCUS™ is a trademark of Joint Development Foundation Projects, LLC. See [trademark notices](../../../docs/notices.md).

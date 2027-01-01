@@ -1,4 +1,4 @@
-# Kubernetes example
+# Kubernetes® example
 
 Optional, not a production distribution. Start with [local Compose](../../README.md#quick-start).
 CI does not deploy. Keep rendered manifests, kubeconfigs, credentials and
@@ -13,7 +13,7 @@ it contains mutually exclusive examples and one-off jobs.
    your own [reviewed image](../../docs/how-to/release.md) to a registry you
    control. Replace `registry.example.com/costtorch/costtorch:latest` with the same
    immutable reference in the migration job and Deployment. Do not use latest.
-2. Provide PostgreSQL 18. For the optional single-instance CloudNativePG
+2. Provide PostgreSQL® 18. For the optional single-instance CloudNativePG™
    example, install the operator, replace `retained-storage` in
    `postgres-cluster.yaml` with a StorageClass using reclaim policy Retain,
    and provision a basic-auth Secret `costtorch-pg-app` with username `costtorch`
@@ -100,3 +100,5 @@ in the catch-up window: a v2-only publisher cannot handle a prepared or
 completed v3 receipt. Preserve prefixes and receipts and fix forward.
 
 Run the offline contract tests with `python3 -m unittest discover -s tests/deploy -v`.
+
+See [trademark notices](../../docs/notices.md).
