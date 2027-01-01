@@ -1,0 +1,6 @@
+# Keep checksummed and byte-sensitive source inputs intact across platforms.
+migrations/*.sql -text
+specifications/** -text
+vendor/** -text
+crates/costtorch-test-utils/fixtures/*.csv -text
+ui/** -text

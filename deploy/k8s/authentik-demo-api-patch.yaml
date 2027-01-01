@@ -1,0 +1,26 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: costtorch
+          env:
+            - name: COSTTORCH_SAML_CONFIG
+              value: /etc/costtorch/saml/config.json
+            - name: COSTTORCH_SAML_TRACKER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: costtorch-demo-saml
+                  key: tracker-key
+          volumeMounts:
+            - name: demo-saml
+              mountPath: /etc/costtorch/saml
+              readOnly: true
+      volumes:
+        - name: demo-saml
+          secret:
+            secretName: costtorch-demo-saml
+            items:
+              - key: config.json
+                path: config.json
+              - key: authentik.xml
+                path: authentik.xml

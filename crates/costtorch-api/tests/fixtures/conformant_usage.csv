@@ -1,0 +1,2 @@
+ProviderName,BillingCurrency,BillingAccountId,ChargeCategory,ChargeFrequency,BillingPeriodStart,BillingPeriodEnd,BilledCost,EffectiveCost,ChargePeriodStart,ChargePeriodEnd
+AWS,USD,123456789012,Usage,Usage-Based,2024-09-01 00:00:00,2024-10-01 00:00:00,10.50,10.50,2024-09-15 10:00:00,2024-09-15 11:00:00

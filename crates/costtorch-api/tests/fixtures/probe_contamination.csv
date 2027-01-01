@@ -1,0 +1,3 @@
+ProviderName,BillingAccountId,BillingCurrency,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeFrequency,EffectiveCost,BilledCost,ServiceName,ServiceCategory,RegionId,ResourceId,Tags
+AWS,acct-1,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,100.00,100.00,Amazon EC2,Compute,us-east-1,i-f64-1,{}
+F64Probe,acct-probe,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,12345678901234.56789,12345678901234.56789,ProbeService,Compute,us-east-1,i-f64-probe,{}

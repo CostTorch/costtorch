@@ -1,0 +1,11 @@
+# CostTorch Clippy Configuration
+#
+# Strict linting policy: reject code that compiles but may indicate
+# bugs, dead code, or poor practices.
+
+# Disallow all lints by default — explicitly allow what we tolerate
+warn-on-all-wildcard-imports = true
+doc-valid-idents = ["CostTorch", ".."]
+disallowed-methods = []
+disallowed-types = []
+disallowed-macros = []

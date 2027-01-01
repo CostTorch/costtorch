@@ -1,0 +1,16 @@
+{
+  "name": "Garage FOCUS demo",
+  "connector": "s3",
+  "enabled": true,
+  "config": {
+    "profile_id": "garage-demo",
+    "bucket": "costtorch-demo-focus",
+    "prefix": "focus/demo-v2/",
+    "poll_interval_seconds": 60,
+    "settle_delay_seconds": 120,
+    "expected_drop_interval_seconds": 93600,
+    "strict_mode": true,
+    "focus_version_declared": "1.4",
+    "expected_dataset": null
+  }
+}

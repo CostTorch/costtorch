@@ -1,0 +1,159 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Supersede stale pull request checks. No registry or deployment credentials.
+concurrency:
+  group: costtorch-ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  RUSTDOCFLAGS: "-D warnings"
+  CARGO_BUILD_JOBS: "2"
+  # Clean check containers; retain assertions, overflow checks and warnings.
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+  CARGO_NET_RETRY: '5'
+
+jobs:
+  rust:
+    name: Format, Clippy & Docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: bash scripts/ci_rust.sh static
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy (all targets)
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: Check documentation
+        run: cargo doc --workspace --all-features --locked --no-deps
+      - name: Report build storage
+        if: always()
+        run: |
+          df -h . /tmp
+          if [ -d target ]; then du -sh target; fi
+
+  supply-chain:
+    name: Dependency Policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Scan tracked source for credentials
+        run: |
+          set -euo pipefail
+          # Only the unmodified upstream sample is exempt from secret scanning.
+          echo 'e91e5ac7edf01ed2c9d926f37ef7dc1ae2aae97956fea8da6c9ee488b1c2839e  crates/costtorch-test-utils/fixtures/focus_sample_1000.csv' | sha256sum --check
+          tmp=$(mktemp -d)
+          curl -fsSL --retry 3 --max-time 90 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$tmp/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $tmp/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$tmp/gitleaks.tar.gz" -C "$tmp" gitleaks
+          "$tmp/gitleaks" dir --redact --no-banner .
+      - name: Install Rust toolchain
+        run: bash scripts/ci_rust.sh policy
+      - name: Install checksum-verified policy tools
+        run: sh scripts/install-ci-policy-tools.sh
+      - name: Check advisories
+        run: cargo audit --deny warnings
+      - name: Check licenses, sources, bans, and duplicate versions
+        run: cargo deny check
+
+  ui:
+    name: Frontend & Script Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build optimized frontend and run UI tests
+        run: |
+          original_ui=$(mktemp -d)
+          mv ui "$original_ui/committed"
+          npm run ui:test
+          diff -qr "$original_ui/committed" ui
+      - name: Test workflow, fixture, deployment, and MCP contracts
+        run: |
+          python3 -m unittest discover -s scripts -v
+          python3 -m unittest discover -s tests/deploy -v
+          python3 -m unittest discover -s tests/mcp -v
+      - name: Validate Compose and Dockerfile
+        run: |
+          docker compose config --quiet
+          docker build --check .
+
+  # PostgreSQL integration tests.
+
+  integration:
+    name: Unit & PostgreSQL Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:18
+        # The runner connects to the ephemeral host port, not a service DNS name.
+        ports:
+          - 5432/tcp
+        options: >-
+          --shm-size=1g
+          --health-cmd "pg_isready -U costtorch -d costtorch_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+        env:
+          POSTGRES_USER: costtorch
+          POSTGRES_PASSWORD: costtorch
+          POSTGRES_DB: costtorch_test
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check client tools
+        run: psql --version && python3 --version
+      - name: Install Rust toolchain
+        run: bash scripts/ci_rust.sh integration
+
+      - name: Run unit and PostgreSQL tests with run-scoped cleanup
+        env:
+          DATABASE_URL: postgres://costtorch:costtorch@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/costtorch_test
+        run: python3 scripts/database_tests.py --workspace --all-features --locked --no-fail-fast -- --include-ignored
+
+      - name: Report integration build storage
+        if: always()
+        run: |
+          df -h . /tmp
+          if [ -d target ]; then du -sh target; fi

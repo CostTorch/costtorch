@@ -1,0 +1,125 @@
+{
+  "focus_version": "1.3",
+  "source_commit": "c67b95bd40e6fb43a57f74a53a615c4d6d3c118f",
+  "attribution": "Adapted from FOCUS specification, copyright Joint Development Foundation Projects, LLC, FOCUS Series and contributors, CC-BY-4.0; local identifiers, scope and coverage assessments are CostTorch additions.",
+  "audit_method": "Compared uppercase normative clauses across the pinned non-metadata specification prose with upstream model MustSatisfy text. Composite multi-clause paragraphs were matched to their individual model leaves. This ledger records identified gaps and blanket attribute/dataset obligations; it is not a claim of exhaustive semantic proof.",
+  "rules": [
+    {
+      "rule_id": "SUP-UnitFormat-DataSizeAbbreviations",
+      "normative_strength": "MUST",
+      "effective_scope": "SHOULD at every FOCUS1.3 scalar and JSON property invocation of UnitFormat; local attribute MUST clauses do not upgrade the invoking recommendation.",
+      "requirement": "Data size unit names MUST use the listed abbreviations.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/unit_format.md#L33",
+      "coverage": "formats::unit and UnitFormat attribute/column outcomes implement these lexical checks; these clauses do not have separate upstream model IDs or separately emitted supplemental RuleResults.",
+      "remaining_evidence": "Normative examples also show GB-Hours and MB-Days; these explicit examples are accepted. Provider meaning of an otherwise valid custom count noun is external evidence."
+    },
+    {
+      "rule_id": "SUP-UnitFormat-DataSizeRange",
+      "normative_strength": "MUST",
+      "effective_scope": "SHOULD at every FOCUS1.3 scalar and JSON property invocation of UnitFormat; local attribute MUST clauses do not upgrade the invoking recommendation.",
+      "requirement": "Values above the listed data-size range MUST use the exa/exbi abbreviations; values smaller than a byte MUST use bit or byte.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/unit_format.md#L33",
+      "coverage": "formats::unit and UnitFormat attribute/column outcomes implement these lexical checks; these clauses do not have separate upstream model IDs or separately emitted supplemental RuleResults.",
+      "remaining_evidence": "Normative examples also show GB-Hours and MB-Days; these explicit examples are accepted. Provider meaning of an otherwise valid custom count noun is external evidence."
+    },
+    {
+      "rule_id": "SUP-UnitFormat-NewCountCapitalization",
+      "normative_strength": "MUST",
+      "effective_scope": "SHOULD at every FOCUS1.3 scalar and JSON property invocation of UnitFormat; local attribute MUST clauses do not upgrade the invoking recommendation.",
+      "requirement": "A new count-based unit value MUST be capitalized.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/unit_format.md#L57",
+      "coverage": "formats::unit and UnitFormat attribute/column outcomes implement these lexical checks; these clauses do not have separate upstream model IDs or separately emitted supplemental RuleResults.",
+      "remaining_evidence": "Normative examples also show GB-Hours and MB-Days; these explicit examples are accepted. Provider meaning of an otherwise valid custom count noun is external evidence."
+    },
+    {
+      "rule_id": "SUP-UnitFormat-TimeUnitMembership",
+      "normative_strength": "MUST",
+      "effective_scope": "SHOULD at every FOCUS1.3 scalar and JSON property invocation of UnitFormat; local attribute MUST clauses do not upgrade the invoking recommendation.",
+      "requirement": "Time-based units MUST match one of the listed values.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/unit_format.md#L72",
+      "coverage": "formats::unit and UnitFormat attribute/column outcomes implement these lexical checks; these clauses do not have separate upstream model IDs or separately emitted supplemental RuleResults.",
+      "remaining_evidence": "Normative examples also show GB-Hours and MB-Days; these explicit examples are accepted. Provider meaning of an otherwise valid custom count noun is external evidence."
+    },
+    {
+      "rule_id": "SUP-UnitFormat-CompositeComponents",
+      "normative_strength": "MUST",
+      "effective_scope": "SHOULD at every FOCUS1.3 scalar and JSON property invocation of UnitFormat; local attribute MUST clauses do not upgrade the invoking recommendation.",
+      "requirement": "Each component of a composite unit MUST align with the recommended values.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/unit_format.md#L85",
+      "coverage": "formats::unit and UnitFormat attribute/column outcomes implement these lexical checks; these clauses do not have separate upstream model IDs or separately emitted supplemental RuleResults.",
+      "remaining_evidence": "Normative examples also show GB-Hours and MB-Days; these explicit examples are accepted. Provider meaning of an otherwise valid custom count noun is external evidence."
+    },
+    {
+      "rule_id": "SUP-UnitFormat-CompositeConvention",
+      "normative_strength": "MUST",
+      "effective_scope": "SHOULD at every FOCUS1.3 scalar and JSON property invocation of UnitFormat; local attribute MUST clauses do not upgrade the invoking recommendation.",
+      "requirement": "Composite units MUST use slash and space instead of per or hyphen as their common convention.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/unit_format.md#L87",
+      "coverage": "formats::unit and UnitFormat attribute/column outcomes implement these lexical checks; these clauses do not have separate upstream model IDs or separately emitted supplemental RuleResults.",
+      "remaining_evidence": "Normative examples also show GB-Hours and MB-Days; these explicit examples are accepted. Provider meaning of an otherwise valid custom count noun is external evidence."
+    },
+    {
+      "rule_id": "SUP-UnitFormat-CompositeCounts",
+      "normative_strength": "SHOULD",
+      "effective_scope": "SHOULD at every FOCUS1.3 scalar and JSON property invocation of UnitFormat; local attribute MUST clauses do not upgrade the invoking recommendation.",
+      "requirement": "Composite count units and count rates SHOULD use the recommended count values and the Requests/Day style.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/unit_format.md#L87",
+      "coverage": "Partly represented by formats::unit; no separate upstream model ID or independently reported semantic comparison.",
+      "remaining_evidence": "Provider unit dimension and semantic equivalence to a recommended count unit."
+    },
+    {
+      "rule_id": "SUP-Dataset-CostAndUsagePresence",
+      "normative_strength": "MUST",
+      "effective_scope": "Explicit generator/provider dataset-availability scope; no co-delivery or matching-period requirement.",
+      "requirement": "CostAndUsage MUST be present.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/dataset.md#L92",
+      "coverage": "collection::validate_collection emits this rule from loaded complete instances. Observed presence passes; absence fails only in a declared complete inventory, and remains unknown in a partial inventory.",
+      "remaining_evidence": "Caller-declared scope and completeness; artifact conformance is evaluated independently. Metadata support declarations alone do not establish artifact availability."
+    },
+    {
+      "rule_id": "SUP-Dataset-ContractCommitmentPresence",
+      "normative_strength": "MUST",
+      "effective_scope": "Explicit generator/provider dataset-availability scope; no co-delivery or matching-period requirement.",
+      "requirement": "ContractCommitment MUST be present when the provider supports contract commitments.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/contract_commitment/dataset.md#L39",
+      "coverage": "collection::validate_collection emits this conditional rule. Absence is not applicable for explicit unsupported capability, unknown when capability or inventory completeness is unavailable, and failed for supported capability in a complete inventory.",
+      "remaining_evidence": "Explicit contract-commitment capability and inventory completeness within the declared availability scope. Partial inventories cannot establish collection conformance."
+    },
+    {
+      "rule_id": "SUP-Dataset-CostAndUsageSplitHandling",
+      "normative_strength": "MUST",
+      "effective_scope": "CostAndUsage dataset when split cost allocation is supported.",
+      "requirement": "CostAndUsage MUST conform to DataGeneratorCalculatedSplitCostAllocationHandling.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/dataset.md#L97",
+      "coverage": "CAU root dependency traversal includes every DataGeneratorCalculatedSplitCostAllocationHandling rule; split006 aggregates same-row column requirements.",
+      "remaining_evidence": "Allocation origin lineage, complete allocated row scope and documented method remain external evidence."
+    },
+    {
+      "rule_id": "SUP-Attribute-AllStrings",
+      "normative_strength": "MUST",
+      "effective_scope": "FOCUS-defined columns of the named logical type; custom columns remain advisory.",
+      "requirement": "All FOCUS-defined columns of this logical type MUST follow the string_handling attribute requirements.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/string_handling.md#L5",
+      "coverage": "Engine follows official CheckFunctions.FormatAttributes with a per-field projection; source preservation and provider classification remain unresolved where required.",
+      "remaining_evidence": "Attribute-specific source/history evidence, when its individual rules require it."
+    },
+    {
+      "rule_id": "SUP-Attribute-AllCurrencies",
+      "normative_strength": "MUST",
+      "effective_scope": "FOCUS-defined columns of the named logical type; custom columns remain advisory.",
+      "requirement": "All FOCUS-defined columns of this logical type MUST follow the currency_format attribute requirements.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/currency_format.md#L10",
+      "coverage": "Engine follows official CheckFunctions.FormatAttributes with a per-field projection; source preservation and provider classification remain unresolved where required.",
+      "remaining_evidence": "Attribute-specific source/history evidence, when its individual rules require it."
+    },
+    {
+      "rule_id": "SUP-Attribute-AllDateTimes",
+      "normative_strength": "MUST",
+      "effective_scope": "FOCUS-defined columns of the named logical type; custom columns remain advisory.",
+      "requirement": "All FOCUS-defined columns of this logical type MUST follow the datetime_format attribute requirements.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/attributes/datetime_format.md#L5",
+      "coverage": "Engine follows official CheckFunctions.FormatAttributes with a per-field projection; source preservation and provider classification remain unresolved where required.",
+      "remaining_evidence": "Attribute-specific source/history evidence, when its individual rules require it."
+    }
+  ]
+}

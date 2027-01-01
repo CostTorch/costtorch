@@ -1,0 +1,16 @@
+{
+  "public_url": "https://cost.example.com",
+  "providers": [
+    {
+      "id": "authentik",
+      "label": "Authentik",
+      "metadata_path": "authentik.xml",
+      "default_role": "reader",
+      "role_attribute": "http://schemas.xmlsoap.org/claims/Group",
+      "role_mappings": {
+        "costtorch-editors": "editor",
+        "costtorch-publishers": "publisher"
+      }
+    }
+  ]
+}

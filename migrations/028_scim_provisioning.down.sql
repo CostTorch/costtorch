@@ -1,0 +1,12 @@
+DROP TRIGGER IF EXISTS sso_identity_scim_assignment ON sso_identities;
+DROP FUNCTION IF EXISTS guard_scim_identity_insert();
+DROP TABLE IF EXISTS scim_actor_quarantines;
+DROP TABLE IF EXISTS scim_bindings;
+DROP TRIGGER IF EXISTS platform_actor_scim_role ON platform_actors;
+DROP FUNCTION IF EXISTS protect_scim_actor_role();
+DROP TABLE IF EXISTS scim_group_members;
+DROP TABLE IF EXISTS scim_groups;
+DROP TABLE IF EXISTS scim_users;
+DROP TRIGGER IF EXISTS platform_actor_revocation_generation ON platform_actors;
+DROP FUNCTION IF EXISTS bump_actor_revocation_version();
+ALTER TABLE platform_actors DROP COLUMN IF EXISTS revocation_version;

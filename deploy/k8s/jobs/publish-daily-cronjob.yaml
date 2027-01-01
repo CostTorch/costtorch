@@ -1,0 +1,106 @@
+# Full demo workload delivered as daily immutable FOCUS files to private Garage.
+# This replaces direct database scheduling; existing historical imports remain.
+# The command also serializes manual runs with a PostgreSQL advisory lock;
+# CronJob Forbid alone cannot exclude independently launched publishers.
+# Garage has no replica redundancy or object-lock retention. Never overwrite
+# an existing key: compare its bytes and fail on a mismatch before publishing.
+# The release script replaces :latest with the verified immutable API image.
+# Initially suspended: activate only after storage, credentials and API verify.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: costtorch-demo-publish-daily
+  namespace: costtorch
+  labels:
+    app.kubernetes.io/name: costtorch
+    app.kubernetes.io/component: demo-publish-daily
+spec:
+  schedule: "47 0,1,2,6,12,18 * * *"
+  timeZone: "Etc/UTC"
+  suspend: true
+  startingDeadlineSeconds: 3600
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 3
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: costtorch
+            app.kubernetes.io/component: demo-publish-daily
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: demo-publish-daily
+              image: registry.example.com/costtorch/costtorch:latest
+              imagePullPolicy: IfNotPresent
+              command: ["/bin/sh", "/usr/local/bin/costtorch-publish-demo-daily"]
+              args:
+                - "--profile-id"
+                - garage-demo-writer
+                - "--bucket"
+                - costtorch-demo-focus
+                - "--prefix"
+                - focus/demo-v2/
+                - "--days"
+                - "7"
+                - "--scale-bps"
+                - "10000"
+                - "--stream"
+                - "full"
+                - "--start-at"
+                - "SET_DEMO_START_AT"
+                - "--annual-run-rate"
+                - "2000000"
+                - "--staggered"
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: costtorch-database-url
+                      key: DATABASE_URL
+                - name: COSTTORCH_S3_CONNECTION_PROFILES
+                  valueFrom:
+                    configMapKeyRef:
+                      name: costtorch-garage-profiles
+                      key: writer.json
+                - name: COSTTORCH_GARAGE_WRITE_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: costtorch-garage-writer
+                      key: AWS_ACCESS_KEY_ID
+                - name: COSTTORCH_GARAGE_WRITE_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: costtorch-garage-writer
+                      key: AWS_SECRET_ACCESS_KEY
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  cpu: "1"
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: temporary
+                  mountPath: /tmp
+          volumes:
+            - name: temporary
+              emptyDir:
+                sizeLimit: 256Mi

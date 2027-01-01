@@ -16,9 +16,53 @@ target
 # rustc will dump stack traces when hitting an internal compiler error to PWD
 rustc-ice-*.txt
 
-# RustRover
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+/costtorch.toml
+# Keep credentials from pre-rename installations private.
+/owncost.toml
+/focura.toml
+/workloads.json
+/.jj/
+/.opencode/
+# Local identity, object storage and deployment configuration.
+/secrets/
+/backups/
+*.key
+*.pem
+*.p12
+*.pfx
+*.kubeconfig
+*.dump
+
+# pi (local MCP config with API keys)
+.pi/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Sample data (downloaded by mise tasks)
+/data/
+
+# Node — build-time only. React/Vite sources live in frontend/; compiled ui/
+# assets are committed because rust-embed ships them in the Rust binary.
+/node_modules/
+generated/*
+
+# Python test tooling
+__pycache__/
+*.py[cod]

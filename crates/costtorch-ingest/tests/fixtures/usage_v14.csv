@@ -1,0 +1,4 @@
+ServiceProviderName,BillingAccountId,BillingCurrency,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,EffectiveCost,InvoiceDetailId,ServiceName,BillingPeriodType,ChargePeriodStart,ChargePeriodEnd,Tags,AllocatedTags,AllocatedMethodDetails,ContractApplied,CommitmentProgramEligibilityDetails
+Amazon Web Services,123456789012,USD,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,Usage,85.50,INV-DET-001,Amazon EC2,Calendar,2026-04-01T00:00:00Z,2026-04-02T00:00:00Z,"{""Environment"":""production"",""Team"":""Platform""}",{},{},{},{}
+Amazon Web Services,123456789012,USD,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,Usage,42.25,INV-DET-002,Amazon RDS,Calendar,,,,,,,
+Amazon Web Services,123456789012,USD,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,Purchase,1.00,INV-DET-003,,Calendar,,,,,,,

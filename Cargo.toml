@@ -1,0 +1,170 @@
+[workspace]
+resolver = "2"
+# Keep the upstream snapshot out of workspace lint, test and formatting targets.
+exclude = ["vendor/costtorch-generator"]
+members = [
+    "crates/costtorch-core",
+    "crates/costtorch-focus-spec",
+    "crates/costtorch-ingest",
+    "crates/costtorch-query",
+    "crates/costtorch-api",
+    "crates/costtorch-cli",
+    "crates/costtorch-test-utils",
+    "tools/costtorch-generate",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/CostTorch/costtorch"
+readme = "README.md"
+keywords = ["finops", "cloud-cost", "focus"]
+categories = ["finance"]
+
+# ── Strict linting policy ──────────────────────────────────────────────
+# Deny dead code, unused items, and all warnings by default.
+# These apply to every crate in the workspace via [lints] workspace = true.
+
+[workspace.lints.rust]
+# Catch-all: deny all warnings (including ones from individual deny lints)
+warnings = { level = "deny", priority = -1 }
+# Dead code and unused items
+dead_code = "deny"
+unused = { level = "deny", priority = -1 }
+unused_imports = "deny"
+unused_variables = "deny"
+unused_mut = "deny"
+unused_must_use = "deny"
+unused_results = "deny"
+unused_lifetimes = "deny"
+unused_qualifications = "deny"
+unused_import_braces = "deny"
+# Code quality
+unreachable_code = "deny"
+unreachable_patterns = "deny"
+non_ascii_idents = "deny"
+nonstandard_style = { level = "deny", priority = -1 }
+macro_use_extern_crate = "deny"
+meta_variable_misuse = "deny"
+noop_method_call = "deny"
+trivial_casts = "deny"
+trivial_numeric_casts = "deny"
+unstable_features = "deny"
+variant_size_differences = "warn"
+# Completeness hints
+missing_abi = "warn"
+missing_copy_implementations = "warn"
+missing_debug_implementations = "warn"
+elided_lifetimes_in_paths = "warn"
+explicit_outlives_requirements = "warn"
+single_use_lifetimes = "warn"
+# Safety — warn so it's visible but not blocked (use unsafe sparingly)
+unsafe_code = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+# Never panic or unwrap inside a function that returns `Result` — propagate the error instead.
+panic_in_result_fn = "deny"
+unwrap_in_result = "deny"
+# Pedantic/nursery overrides — allow things that are too noisy in practice
+must_use_candidate = "allow"
+module_name_repetitions = "allow"
+too_many_arguments = "allow"
+too_many_lines = "allow"
+type_complexity = "allow"
+# Keep emptiness assertions direct; comparing empty literals can require type annotations.
+assert_is_empty = "allow"
+# Transitive dependency duplication is outside our control
+multiple_crate_versions = "allow"
+
+# ── Dependencies ───────────────────────────────────────────────────────
+
+[workspace.dependencies]
+# Serialization
+serde = { version = "1", features = ["derive"] }
+# arbitrary_precision: serde_json::Number keeps exact NUMERIC text (no f64 round-trip) —
+# cost values stay exact through JSON/CSV/NDJSON. preserve_order: serde_json::Map uses
+# IndexMap so to_json column order survives into CSV headers.
+# The FOCUS lexical validator relies on a versioned spelling-preservation shim.
+# Recheck formats.rs and its lexeme tests when updating.
+serde_json = { version = "=1.0.157", features = ["arbitrary_precision", "preserve_order"] }
+bigdecimal = { version = "0.4", features = ["serde", "serde-json"] }
+
+# Database
+sqlx = { version = "0.9", features = ["runtime-tokio", "postgres", "chrono", "json", "bigdecimal", "uuid"] }
+
+# Async runtime
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+object_store = { version = "=0.14.2", default-features = false, features = ["aws-base", "reqwest", "ring"] }
+# Use the existing ring TLS provider without adding a second global provider.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+url = "2"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging / Tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "registry", "std"] }
+tracing-opentelemetry = "0.34"
+opentelemetry = "0.33"
+opentelemetry_sdk = { version = "0.33", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["http-proto", "reqwest-client", "trace", "metrics"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Configuration
+toml = "1"
+
+# Crypto
+# (sha2 removed — fingerprint computation moved to PostgreSQL digest())
+
+# UUID
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# HTTP (API crate)
+axum = "0.8"
+tower = "0.5"
+tower-http = { version = "0.7", features = ["cors", "trace"] }
+rust-embed = "8"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Shared utility and test dependencies
+futures-util = "0.3"
+subtle = "2.6.1"
+base64 = "0.23"
+roxmltree = "0.21"
+saml = { version = "=0.1.0-alpha.5", default-features = false, features = ["rsa-sha", "ecdsa-sha", "metadata-emit", "xsd-validate"] }
+openidconnect = { version = "=4.1.0", default-features = false }
+aes-gcm = "0.11"
+precis-profiles = "0.2"
+csv = "1"
+flate2 = "1"
+hex = "0.4"
+http-body-util = "0.1"
+proptest = "1"
+rand = "0.10"
+regex = "1"
+sha2 = "0.11"
+tempfile = "3"
+
+# Internal crates
+costtorch-core = { version = "0.1.0", path = "crates/costtorch-core" }
+costtorch-focus-spec = { version = "0.1.0", path = "crates/costtorch-focus-spec" }
+costtorch-ingest = { version = "0.1.0", path = "crates/costtorch-ingest" }
+costtorch-query = { version = "0.1.0", path = "crates/costtorch-query" }
+costtorch-api = { version = "0.1.0", path = "crates/costtorch-api" }
+costtorch-test-utils = { version = "0.1.0", path = "crates/costtorch-test-utils" }
+costtorch-generate = { package = "costtorch-generator", version = "=0.1.0", path = "vendor/costtorch-generator" }

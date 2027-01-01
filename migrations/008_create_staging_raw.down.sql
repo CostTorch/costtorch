@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS staging_raw;
+DROP FUNCTION IF EXISTS nullif_text(TEXT);
+DROP FUNCTION IF EXISTS safe_numeric(TEXT);
+DROP FUNCTION IF EXISTS safe_timestamptz(TEXT);

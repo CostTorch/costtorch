@@ -1,0 +1,58 @@
+# Retired direct-database schedule, retained as a historical template.
+# Keep suspended. The demo uses the Garage publisher and S3 ingestion instead;
+# deploy-demo.sh removes this CronJob while preserving completed Job history.
+#
+# Re-running at the same time produces the same cumulative rows. Missed runs catch up,
+# while closed months retain their cached plans and stable resource identities.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: costtorch-seed-growth
+  namespace: costtorch
+  labels:
+    app.kubernetes.io/name: costtorch
+    app.kubernetes.io/component: seed-growth
+spec:
+  # Run at 00:17, 08:17, and 16:17 UTC regardless of the controller's timezone.
+  schedule: "17 0,8,16 * * *"
+  timeZone: "Etc/UTC"
+  suspend: true
+  # After a longer outage, the next scheduled run catches up cumulative data.
+  startingDeadlineSeconds: 3600
+  # A slower reconciliation must finish before the next delivery starts.
+  concurrencyPolicy: Forbid
+  # Accepted plans and deterministic rows make partial-ingest retries safe.
+  failedJobsHistoryLimit: 3
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      # A stalled job must not block all later scheduled deliveries.
+      activeDeadlineSeconds: 7200
+      ttlSecondsAfterFinished: 86400
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: seed-growth
+              image: registry.example.com/costtorch/costtorch:latest
+              imagePullPolicy: Always
+              # Reconciliation is cumulative through the current slot. It also
+              # catches up missed slots and finalizes the previous billing period.
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  # The Debian /bin/sh does not support pipefail.
+                  set -eu
+                  echo "Reconciling B2C demo delivery slot at $(date -u +%Y-%m-%dT%H:%M:%SZ)..."
+                  costtorch demo-data reconcile \
+                    --months 38 \
+                    --annual-run-rate 2000000 \
+                    --ai-enrichment auto
+                  echo "✓ Demo delivery reconciliation complete"
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: costtorch-database-url
+                      key: DATABASE_URL

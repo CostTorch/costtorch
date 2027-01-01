@@ -1,0 +1,2 @@
+ProviderName,BillingAccountId,BillingCurrency,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeFrequency,EffectiveCost,BilledCost,ServiceName,ServiceCategory,RegionId,ResourceId,Tags
+F64Probe,acct-probe,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,123456789012345.00,123456789012345.00,ProbeService,Compute,us-east-1,probe-1,{}

@@ -1,0 +1,47 @@
+name: Feature request
+description: Suggest a new feature or enhancement
+labels: ["feature", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Who experiences it, and what can't they do today? Use synthetic examples only.
+      placeholder: "As a FinOps practitioner, I can't ..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would you like CostTorch to do? Rough sketches welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Ingestion (CSV, providers, connectors)
+        - Query engine (dimensions, filters, comparison)
+        - API (endpoints, response format)
+        - Frontend (UI / cost explorer)
+        - FOCUS spec support
+        - Operations (auth, deployment, observability)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What workarounds or other approaches did you consider?
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        **CostTorch is FOCUS-first.** Features that add provider-specific logic to
+        the data path are unlikely to fit. If your idea works with *any*
+        FOCUS-formatted dataset, it's much more likely to land.

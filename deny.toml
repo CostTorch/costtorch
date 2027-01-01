@@ -1,0 +1,44 @@
+# Dependency policy enforced by `cargo deny check` in CI.
+
+[graph]
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-unknown-linux-musl",
+]
+all-features = true
+
+[advisories]
+# Public-key verification only; review the scope before changing identity crypto.
+# See docs/reference/dependency-advisory-exceptions.md.
+ignore = [
+    { id = "RUSTSEC-2023-0071", reason = "SAML and OIDC use public-key verification only; no production RSA private keys or private-key operations. See docs/reference/dependency-advisory-exceptions.md for the reviewed dependent scope." },
+    { id = "RUSTSEC-2026-0542", reason = "Informational unmaintained notice on humantime (pulled transitively by object_store 0.14.2 with no patched release). See docs/reference/dependency-advisory-exceptions.md." },
+    { id = "RUSTSEC-2026-0543", reason = "Informational unmaintained notice on chrono (required by sqlx 0.9, object_store 0.14, oauth2 5, and openidconnect 4 with no patched release). See docs/reference/dependency-advisory-exceptions.md." },
+]
+unused-ignored-advisory = "deny"
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "simplest-path"
+workspace-default-features = "allow"
+external-default-features = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+required-git-spec = "rev"

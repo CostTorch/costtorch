@@ -1,0 +1,8 @@
+# Scoped non-applicability and unmaintained-transitive exceptions; all other advisories remain errors.
+# See docs/reference/dependency-advisory-exceptions.md for evidence and review triggers.
+[advisories]
+ignore = [
+    "RUSTSEC-2023-0071",
+    "RUSTSEC-2026-0542",
+    "RUSTSEC-2026-0543",
+]

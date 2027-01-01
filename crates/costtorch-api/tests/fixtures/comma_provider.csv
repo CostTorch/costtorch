@@ -1,0 +1,2 @@
+ProviderName,BillingAccountId,BillingCurrency,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeFrequency,EffectiveCost,BilledCost,ServiceName,ServiceCategory,RegionId,ResourceId,Tags
+"Comma,Corp",acct-9,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,10.00,10.00,SVC,Compute,us-east-1,r-9,{}

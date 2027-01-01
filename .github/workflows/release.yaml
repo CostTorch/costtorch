@@ -1,0 +1,126 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            target: x86_64-unknown-linux-musl
+            runner: ubuntu-24.04
+          - arch: arm64
+            target: aarch64-unknown-linux-musl
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Log in to GHCR
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s\n' "$GHCR_TOKEN" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+
+      - name: Build container image and extract release binaries
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/costtorch
+          ARCH: ${{ matrix.arch }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          image_lower=$(printf '%s' "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          tag_ref="${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            docker build \
+              --build-arg "COSTTORCH_GIT_SHA=${GITHUB_SHA}" \
+              --tag "${image_lower}:${tag_ref}-${ARCH}" \
+              .
+            docker push "${image_lower}:${tag_ref}-${ARCH}"
+            digest=$(docker inspect --format='{{index .RepoDigests 0}}' "${image_lower}:${tag_ref}-${ARCH}")
+            printf '%s\n' "$digest" > "digest-${ARCH}.txt"
+          else
+            docker build \
+              --build-arg "COSTTORCH_GIT_SHA=${GITHUB_SHA}" \
+              --tag "costtorch:local-${ARCH}" \
+              .
+            image_ref="costtorch:local-${ARCH}"
+          fi
+
+          # Extract static binaries and notices from the built image for GitHub Releases.
+          cid=$(docker create "${image_ref:-${image_lower}:${tag_ref}-${ARCH}}")
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          stage="costtorch-${tag_ref}-${TARGET}"
+          mkdir -p "$stage"
+          docker cp "$cid:/usr/local/bin/costtorch" "$stage/costtorch"
+          docker cp "$cid:/usr/local/bin/costtorch-generate" "$stage/costtorch-generate"
+          cp LICENSE THIRD_PARTY.md "$stage/"
+          tar -czf "${stage}.tar.gz" "$stage"
+
+      - name: Upload release archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-${{ matrix.arch }}
+          path: |
+            costtorch-*.tar.gz
+            digest-*.txt
+          if-no-files-found: error
+
+  publish:
+    name: Publish Multi-Arch Manifest & GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish multi-arch GHCR manifest
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/costtorch
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image_lower=$(printf '%s' "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          printf '%s\n' "$GHCR_TOKEN" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+          amd64_digest=$(cat artifacts/digest-amd64.txt)
+          arm64_digest=$(cat artifacts/digest-arm64.txt)
+          docker buildx imagetools create \
+            -t "${image_lower}:${GITHUB_REF_NAME}" \
+            -t "${image_lower}:latest" \
+            "$amd64_digest" \
+            "$arm64_digest"
+
+      - name: Generate checksums and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum costtorch-*.tar.gz > SHA256SUMS.txt
+          gh release create "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --title "${GITHUB_REF_NAME}" \
+            costtorch-*.tar.gz SHA256SUMS.txt

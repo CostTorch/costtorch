@@ -1,0 +1,51 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use **synthetic** data only. Do not upload billing exports, credentials,
+        unredacted logs, or internal infrastructure details. For vulnerabilities
+        follow SECURITY.md instead of opening a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior. Include the exact command or HTTP request and the error message.
+      placeholder: "I ran `costtorch ingest ...` and got..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: The behavior you anticipated.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Steps or a minimal FOCUS CSV that reproduces the issue. Use `cargo run -p costtorch-generate` to generate test data.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CostTorch version
+      description: "`costtorch --version`, or the git SHA from `GET /api/v1/health`"
+      placeholder: "0.1.0 / a2500a0"
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, PostgreSQL version, FOCUS data source / provider.
+      placeholder: "Linux, Postgres 18, AWS CUR 2.0"
+    validations:
+      required: false

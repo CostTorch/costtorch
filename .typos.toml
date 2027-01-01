@@ -1,0 +1,21 @@
+[files]
+extend-exclude = [
+    "ui/third-party-licenses.txt",
+    "ui/js/app.js",
+    # Preserve raw provider IDs and SKUs in bundled ingestion fixtures.
+    "crates/costtorch-test-utils/fixtures/focus_sample_1000.csv",
+    "crates/costtorch-test-utils/fixtures/focus_v13_vercel_sample.csv",
+    "crates/costtorch-test-utils/fixtures/focus_v13_databricks_sample.csv",
+]
+
+[default.extend-words]
+# Project task IDs and cloud/database product names.
+FOCU = "FOCU"
+AKS = "AKS"
+aks = "aks"
+BRIN = "BRIN"
+brin = "brin"
+# Standard period-comparison abbreviation: year over year.
+yoy = "yoy"
+# Established parser terminology used in test names and diagnostics.
+unparseable = "unparseable"

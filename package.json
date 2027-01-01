@@ -1,0 +1,32 @@
+{
+  "name": "costtorch-ui",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CostTorch/costtorch.git"
+  },
+  "description": "React + Vite browser UI for the CostTorch cost explorer. The compiled output in ui/ is committed and embedded by rust-embed so the Rust binary builds with zero Node toolchain.",
+  "type": "module",
+  "scripts": {
+    "test": "npm run ui:build && node --test \"tests/ui/*.test.mjs\"",
+    "ui:test": "npm run ui:build && node --test \"tests/ui/*.test.mjs\"",
+    "ui:browser": "node --test --test-concurrency=2 tests/browser/ux.mjs tests/browser/ingestion.mjs tests/browser/access.mjs",
+    "ui:dev": "vite --host 127.0.0.1",
+    "ui:build": "vite build"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.8"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@headlessui/react": "^2.2.10",
+    "chart.js": "^4.6.1",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.6"
+  }
+}

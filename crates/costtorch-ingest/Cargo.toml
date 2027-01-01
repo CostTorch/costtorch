@@ -1,0 +1,44 @@
+[package]
+name = "costtorch-ingest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+readme.workspace = true
+description = "Multi-cloud cost data ingestion pipeline for CostTorch"
+keywords.workspace = true
+categories.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+costtorch-core = { workspace = true }
+costtorch-focus-spec = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["raw_value"] }
+tokio = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+sqlx = { workspace = true }
+csv = { workspace = true }
+bigdecimal = { workspace = true }
+sha2 = { workspace = true }
+hex.workspace = true
+futures-util = { workspace = true }
+flate2 = { workspace = true }
+object_store = { workspace = true }
+# Enable TLS for the object_store transport while sharing the ring provider.
+reqwest.workspace = true
+rustls = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+tempfile = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+costtorch-test-utils = { workspace = true }

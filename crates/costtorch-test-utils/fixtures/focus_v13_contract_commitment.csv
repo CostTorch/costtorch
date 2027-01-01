@@ -1,0 +1,4 @@
+BillingCurrency,ContractCommitmentCost,ContractCommitmentId,ContractCommitmentCategory,ContractCommitmentDescription,ContractCommitmentPeriodEnd,ContractCommitmentPeriodStart,ContractCommitmentQuantity,ContractCommitmentType,ContractCommitmentUnit,ContractId,ContractPeriodEnd,ContractPeriodStart
+USD,9007199254740993.1234567890123456789,commit-spend,Spend,Annual spend commitment,2027-01-01T00:00:00Z,2026-01-01T00:00:00Z,,Annual spend,,contract-2026,2027-01-01T00:00:00Z,2026-01-01T00:00:00Z
+,,commit-usage,Usage,Reserved usage commitment,2027-01-01T00:00:00Z,2026-04-01T00:00:00Z,123.4567890123456789,Reserved capacity,Hours,contract-2026,2027-01-01T00:00:00Z,2026-01-01T00:00:00Z
+USD,25.0000000000000000001,commit-spend-2027,Spend,Separate contract,2028-01-01T00:00:00Z,2027-01-01T00:00:00Z,,Annual spend,,contract-2027,2028-01-01T00:00:00Z,2027-01-01T00:00:00Z

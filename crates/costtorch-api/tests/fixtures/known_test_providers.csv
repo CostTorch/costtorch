@@ -1,0 +1,6 @@
+ProviderName,BillingAccountId,BillingCurrency,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeFrequency,EffectiveCost,BilledCost,ServiceName,ServiceCategory,RegionId,ResourceId,Tags
+AWS,acct-real,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,10.00,10.00,Amazon EC2,Compute,us-east-1,i-real,{}
+F64Probe,acct-test,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,1000000.00,1000000.00,TestService,Compute,us-east-1,i-test,{}
+TestProbe,acct-test,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,1000000.00,1000000.00,TestService,Compute,us-east-1,i-test,{}
+FormulaTest,acct-test,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,1000000.00,1000000.00,TestService,Compute,us-east-1,i-test,{}
+Test,acct-test,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,1000000.00,1000000.00,TestService,Compute,us-east-1,i-test,{}

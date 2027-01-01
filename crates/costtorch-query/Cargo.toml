@@ -1,0 +1,39 @@
+[package]
+name = "costtorch-query"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+readme.workspace = true
+description = "SQL query builder, dimension compiler, and filter compiler for CostTorch"
+keywords.workspace = true
+categories.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+costtorch-core = { workspace = true }
+costtorch-ingest = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+tempfile = { workspace = true }
+bigdecimal = { workspace = true }
+serde_json = { workspace = true }
+csv = { workspace = true }
+costtorch-test-utils = { workspace = true }
+
+[dependencies]
+futures-util = { workspace = true }
+tokio = { workspace = true }
+costtorch-core = { workspace = true }
+bigdecimal = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+regex = { workspace = true }

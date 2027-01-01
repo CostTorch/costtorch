@@ -1,0 +1,4 @@
+ProviderName,BillingAccountId,BillingCurrency,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeFrequency,EffectiveCost,BilledCost,ServiceName,ServiceCategory,RegionId,ResourceId,Tags
+AWS,acct-1,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,100.00,100.00,Amazon EC2,Compute,us-east-1,i-001,"{""env"": ""prod"", ""team"": ""platform""}"
+Azure,acct-2,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,200.00,200.00,Virtual Machines,Compute,eastus,/vm-1,"{""env"": ""prod"", ""team"": ""backend""}"
+GCP,acct-3,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,50.00,50.00,Cloud Storage,Storage,us-central1,cs-1,"{""env"": ""staging"", ""team"": ""data""}"

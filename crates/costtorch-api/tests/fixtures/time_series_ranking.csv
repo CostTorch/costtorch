@@ -1,0 +1,9 @@
+ProviderName,BillingAccountId,BillingCurrency,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeFrequency,EffectiveCost,BilledCost,ServiceName,ServiceCategory,RegionId,ResourceId,Tags
+AWS,acct-1,USD,2024-11-01 00:00:00,2024-12-01 00:00:00,Usage,Usage-Based,100.00,100.00,Amazon EC2,Compute,us-east-1,i-cur-ec2-nov,{}
+AWS,acct-1,USD,2024-12-01 00:00:00,2025-01-01 00:00:00,Usage,Usage-Based,90.00,90.00,Amazon EC2,Compute,us-east-1,i-cur-ec2-dec,{}
+AWS,acct-1,USD,2024-11-01 00:00:00,2024-12-01 00:00:00,Usage,Usage-Based,2.00,2.00,Amazon S3,Compute,us-east-1,i-cur-s3-nov,{}
+AWS,acct-1,USD,2024-12-01 00:00:00,2025-01-01 00:00:00,Usage,Usage-Based,1.00,1.00,Amazon S3,Compute,us-east-1,i-cur-s3-dec,{}
+AWS,acct-1,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,10.00,10.00,Amazon EC2,Compute,us-east-1,i-prev-ec2-sep,{}
+AWS,acct-1,USD,2024-10-01 00:00:00,2024-11-01 00:00:00,Usage,Usage-Based,20.00,20.00,Amazon EC2,Compute,us-east-1,i-prev-ec2-oct,{}
+AWS,acct-1,USD,2024-09-01 00:00:00,2024-10-01 00:00:00,Usage,Usage-Based,1000.00,1000.00,Amazon S3,Compute,us-east-1,i-prev-s3-sep,{}
+AWS,acct-1,USD,2024-10-01 00:00:00,2024-11-01 00:00:00,Usage,Usage-Based,900.00,900.00,Amazon S3,Compute,us-east-1,i-prev-s3-oct,{}

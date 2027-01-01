@@ -1,0 +1,33 @@
+# CostTorch example configuration
+#
+# Copy this file to costtorch.toml. The database URL is optional.
+# DATABASE_URL and --database-url take precedence over this value.
+
+# ── Observability ────────────────────────────────────────────────────
+# Uncomment to send traces and metrics to an OpenTelemetry collector.
+# Set these environment variables:
+#
+#   OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+#   RUST_LOG=info
+#
+# Use a collector that accepts OTLP over HTTP.
+
+[database]
+# Matches the host port published by docker-compose.yml (DATABASE_URL overrides this inside Compose).
+url = "postgres://costtorch:costtorch@localhost:5433/costtorch_dev"
+
+# Optional server defaults. Environment variables (COSTTORCH_*) take precedence.
+# [server]
+# bind = "0.0.0.0:8080"
+# access_mode = "private"
+# query_timeout_seconds = 30
+# read_concurrency = 4
+# validation_concurrency = 2
+# assistant_concurrency = 2
+# assistant_timeout_seconds = 120
+# cors_origins = []
+
+# Optional built-in assistant defaults. Supply the API key in COSTTORCH_ASSISTANT_KEY.
+# [assistant]
+# url = "https://api.example.com/v1/chat/completions"
+# model = "gpt-5"

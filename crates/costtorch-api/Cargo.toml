@@ -1,0 +1,64 @@
+[package]
+name = "costtorch-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+readme.workspace = true
+description = "HTTP REST API server for CostTorch"
+keywords.workspace = true
+categories.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+reqwest.workspace = true
+rustls.workspace = true
+webpki-roots.workspace = true
+subtle = { workspace = true }
+url = { workspace = true }
+base64 = { workspace = true }
+roxmltree = { workspace = true }
+saml = { workspace = true }
+openidconnect = { workspace = true }
+aes-gcm = { workspace = true }
+precis-profiles = { workspace = true }
+costtorch-core = { workspace = true }
+costtorch-query = { workspace = true }
+costtorch-ingest = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+rust-embed = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["signal"] }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+sqlx = { workspace = true }
+uuid = { workspace = true }
+csv = { workspace = true }
+flate2 = { workspace = true }
+sha2 = { workspace = true }
+hex.workspace = true
+bigdecimal = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+rand.workspace = true
+rsa = "0.10"
+x509-cert = { version = "0.3", features = ["builder"] }
+costtorch-core = { workspace = true }
+costtorch-ingest = { workspace = true }
+costtorch-query = { workspace = true }
+tower = { workspace = true, features = ["util"] }
+http-body-util = { workspace = true }
+tempfile = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true, features = ["rt", "macros"] }
+costtorch-test-utils = { workspace = true }
+bigdecimal = { workspace = true }

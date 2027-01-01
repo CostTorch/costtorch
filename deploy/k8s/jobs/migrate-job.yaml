@@ -1,0 +1,37 @@
+# Run database migrations before a new application image starts.
+#
+# Replace the default image for each deployment:
+#
+#   COSTTORCH_IMAGE=registry.example.com/costtorch/costtorch:<SHA>
+#   kubectl -n costtorch delete job costtorch-migrate --ignore-not-found
+#   sed "s|registry.example.com/costtorch/costtorch:latest|${COSTTORCH_IMAGE}|" \
+#     deploy/k8s/jobs/migrate-job.yaml | kubectl -n costtorch apply -f -
+#   kubectl -n costtorch wait --for=condition=Complete job/costtorch-migrate --timeout=180s
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: costtorch-migrate
+  namespace: costtorch
+  labels:
+    app.kubernetes.io/name: costtorch
+    app.kubernetes.io/component: migrate
+spec:
+  # A deterministic migration error will not heal through container restarts.
+  # Keep the failed Pod so operators can inspect its logs immediately.
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          # The operator replaces this value with an immutable image reference.
+          image: registry.example.com/costtorch/costtorch:latest
+          imagePullPolicy: Always
+          args: [migrate]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: costtorch-database-url
+                  key: DATABASE_URL

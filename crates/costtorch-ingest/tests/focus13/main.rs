@@ -1,0 +1,30 @@
+//! Database-free FOCUS 1.3 ingestion and validation cases.
+
+mod fixtures;
+mod focus13_adversarial;
+mod focus13_catalog_collection;
+mod focus13_catalog_evidence;
+mod focus13_charge_collection;
+mod focus13_charge_evidence;
+mod focus13_charge_manifest;
+mod focus13_column_presentations;
+mod focus13_contract_collection;
+mod focus13_contract_conformance;
+mod focus13_contract_evidence;
+mod focus13_contract_manifest;
+mod focus13_decoder_budgets;
+mod focus13_entity_collection;
+mod focus13_entity_evidence;
+mod focus13_entity_manifest;
+mod focus13_invoice_collection;
+mod focus13_invoice_evidence;
+mod focus13_local_applicability;
+mod focus13_mechanical_adapters;
+mod focus13_metadata_collection;
+mod focus13_model_corrections;
+mod focus13_period_collection;
+mod focus13_period_evidence;
+mod focus13_schema_evidence;
+mod focus13_tag_collection;
+mod focus13_tag_evidence;
+mod focus13_tag_manifest;

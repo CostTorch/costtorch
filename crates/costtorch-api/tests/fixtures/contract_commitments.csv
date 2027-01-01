@@ -1,0 +1,4 @@
+ContractCommitmentId,BillingAccountId,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeFrequency,CommitmentCost,CommitmentQuantity,CommitmentUnit,CommitmentCategory,CommitmentOrigin,BillingCurrency,ProviderName,ContractCommitmentLifecycleStatus,ContractCommitmentModel
+RI-COMPUTE-3YR-001,123456789012,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,Purchase,Recurring,500.00,730,Hours,Committed,Provider,USD,AWS,Active,Reserved Instance
+SP-COMPUTE-1YR-002,azure-acct-001,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,Purchase,Recurring,300.00,100,USD/Hour,Committed,Provider,USD,Azure,Active,Savings Plan
+RI-EXPIRED-001,123456789012,2026-03-01T00:00:00Z,2026-04-01T00:00:00Z,Purchase,Recurring,150.00,730,Hours,Committed,Provider,USD,AWS,Expired,Reserved Instance

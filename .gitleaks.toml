@@ -1,0 +1,10 @@
+title = "CostTorch gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Pinned upstream FOCUS sample data; CI verifies its SHA-256 before scanning"
+paths = [
+    '''(?:^|/)crates/costtorch-test-utils/fixtures/focus_sample_1000\.csv$''',
+]

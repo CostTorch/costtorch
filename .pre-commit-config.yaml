@@ -1,0 +1,92 @@
+# CostTorch Pre-Commit Hooks
+#
+# Strict quality gates: format, lint, dead-code/unused checks, tests.
+# Run manually:  prek run --all-files
+# Install:       prek install
+
+repos:
+  # ── File-level checks ──────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: ["--allow-multiple-documents"]
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+        # Embedded UI, provider fixtures, and the pinned upstream model are bundled.
+        exclude: ^(ui/js/app\.js|crates/costtorch-test-utils/fixtures/(focus_v13_(vercel|databricks)_sample|focus_sample_1000)\.csv|specifications/focus/1\.3/model-1\.3\.0\.1\.json)$
+      - id: end-of-file-fixer
+        # Applied migrations and pinned upstream sources retain their exact bytes.
+        exclude: ^(vendor/costtorch-generator/.*|ui/third-party-licenses\.txt|ui/js/app\.js|migrations/.*\.sql|specifications/focus/1\.3/(model-1\.3\.0\.1\.json|ERRATA\.md|LICENSE\.md))$
+      - id: trailing-whitespace
+        args: ["--markdown-linebreak-ext=md"]
+        exclude: ^(vendor/costtorch-generator/.*|ui/third-party-licenses\.txt|migrations/.*\.sql|specifications/focus/1\.3/(model-1\.3\.0\.1\.json|ERRATA\.md|LICENSE\.md))$
+
+  # ── Rust formatting ────────────────────────────────────────────────
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --all -- --check
+        language: system
+        files: (^|/)(Cargo\.(toml|lock)|rust-toolchain\.toml|.*\.rs)$
+        pass_filenames: false
+
+      - id: deployment-tests
+        name: deployment integration tests
+        entry: python3 -m unittest discover -s tests/deploy -v
+        language: system
+        files: ^(deploy/|tests/deploy/|\.github/workflows/|Dockerfile$|\.dockerignore$)
+        pass_filenames: false
+
+      - id: focus-fixture-tests
+        name: FOCUS fixture generator tests
+        entry: python3 scripts/test_generate_focus_v13.py
+        language: system
+        files: ^(scripts/(generate_focus_v13|test_generate_focus_v13)\.py|crates/costtorch-test-utils/fixtures/|mise\.toml)
+        pass_filenames: false
+
+      - id: mcp-tests
+        name: MCP protocol tests
+        entry: python3 -m unittest discover -s tests/mcp -v
+        language: system
+        files: ^(scripts/costtorch_mcp\.py|tests/mcp/)
+        pass_filenames: false
+
+      # ── Clippy (strict: dead_code, unused, unreachable, etc.) ───────
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+        language: system
+        files: (^|/)(Cargo\.(toml|lock)|rust-toolchain\.toml|.*\.rs)$
+        pass_filenames: false
+
+      # ── Tests ───────────────────────────────────────────────────────
+      - id: cargo-test
+        name: cargo test
+        entry: cargo test --workspace --all-features --locked
+        language: system
+        files: (^|/)(Cargo\.(toml|lock)|rust-toolchain\.toml|.*\.rs)$
+        pass_filenames: false
+
+      # ── Documentation ───────────────────────────────────────────────
+      - id: cargo-doc
+        name: cargo doc
+        entry: env RUSTDOCFLAGS=-Dwarnings cargo doc --workspace --all-features --locked --no-deps
+        language: system
+        files: (^|/)(Cargo\.(toml|lock)|rust-toolchain\.toml|.*\.rs)$
+        pass_filenames: false
+
+  # ── Spelling ──────────────────────────────────────────────────────
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.48.0
+    hooks:
+      - id: typos
+        args: ["--force-exclude"]
+        # Source text, ISO currency code registries, and synthetic CSV data are not English prose.
+        exclude: ^(specifications/focus/1\.3/(model-1\.3\.0\.1\.json|ERRATA\.md|LICENSE\.md|national-currency-codes\.txt)|crates/costtorch-test-utils/fixtures/[^/]+\.csv)$

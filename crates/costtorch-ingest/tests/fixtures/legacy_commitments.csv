@@ -1,0 +1,3 @@
+ContractCommitmentId,BillingAccountId,BillingPeriodStart,BillingPeriodEnd,ChargeCategory,ChargeClass,ChargeDescription,ChargeFrequency,ChargePeriodStart,ChargePeriodEnd,CommitmentCost,CommitmentQuantity,CommitmentUnit,CommitmentCategory,CommitmentOrigin,BillingCurrency,ProviderName,PublisherName
+RI-COMPUTE-3YR-001,123456789012,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,Purchase,,3-year compute RI us-east-1,Recurring,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,500.00,730,Hours,Committed,Provider,USD,AWS,Amazon Web Services
+SP-COMPUTE-1YR-002,azure-acct-001,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,Purchase,,1-year compute SP,Recurring,2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,300.00,100,USD/Hour,Committed,Provider,USD,Azure,Microsoft Azure

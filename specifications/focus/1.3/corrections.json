@@ -1,0 +1,479 @@
+{
+  "description": "Executable overlay; upstream bytes remain unchanged. before guards every replacement. Errata 1-10 were already incorporated in release model 1.3.0.1.",
+  "corrections": [
+    {
+      "rule_id": "CAU-CommitmentDiscountStatus-C-005-M",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "OR",
+        "Items": [
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "CommitmentDiscountStatus",
+            "Value": "Active"
+          },
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "CommitmentDiscountStatus",
+            "Value": "Expired"
+          },
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "CommitmentDiscountStatus",
+            "Value": "Pending"
+          }
+        ]
+      },
+      "value": {
+        "CheckFunction": "OR",
+        "Items": [
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "CommitmentDiscountStatus",
+            "Value": "Used"
+          },
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "CommitmentDiscountStatus",
+            "Value": "Unused"
+          }
+        ]
+      },
+      "reason": "Official erratum 11: enum is Used/Unused.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/9de5e7418d66c86160cf35ccd24470be4d74ba81/ERRATA.md#version-13"
+    },
+    {
+      "rule_id": "CAU-CommitmentDiscountUnit-C-005-C",
+      "path": "/ValidationCriteria/Dependencies",
+      "before": [
+        "CAU-CommitmentDiscountQuantity-C-000-C"
+      ],
+      "value": [
+        "CAU-CommitmentDiscountQuantity-C-003-C"
+      ],
+      "reason": "Official erratum 12: depend on nullability rather than the composite.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/9de5e7418d66c86160cf35ccd24470be4d74ba81/ERRATA.md#version-13"
+    },
+    {
+      "rule_id": "CAU-CommitmentDiscountUnit-C-006-C",
+      "path": "/ValidationCriteria/Dependencies",
+      "before": [
+        "CAU-CommitmentDiscountQuantity-C-000-C"
+      ],
+      "value": [
+        "CAU-CommitmentDiscountQuantity-C-003-C"
+      ],
+      "reason": "Official erratum 12: depend on nullability rather than the composite.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/9de5e7418d66c86160cf35ccd24470be4d74ba81/ERRATA.md#version-13"
+    },
+    {
+      "rule_id": "CAU-CapacityReservationStatus-C-003-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "AND": {
+          "CheckFunction": "CheckValue",
+          "ColumnName": "CapacityReservationId",
+          "Value": null
+        }
+      },
+      "value": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "CapacityReservationId",
+        "Value": null
+      },
+      "reason": "Official erratum 13: repair malformed condition expression.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/9de5e7418d66c86160cf35ccd24470be4d74ba81/ERRATA.md#version-13"
+    },
+    {
+      "rule_id": "CAU-CapacityReservationStatus-C-004-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "AND": [
+          {
+            "CheckFunction": "CheckNotValue",
+            "ColumnName": "CapacityReservationId",
+            "Value": null
+          },
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "ChargeCategory",
+            "Value": "Usage"
+          }
+        ]
+      },
+      "value": {
+        "CheckFunction": "AND",
+        "Items": [
+          {
+            "CheckFunction": "CheckNotValue",
+            "ColumnName": "CapacityReservationId",
+            "Value": null
+          },
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "ChargeCategory",
+            "Value": "Usage"
+          }
+        ]
+      },
+      "reason": "Official erratum 13: repair malformed conjunction.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/9de5e7418d66c86160cf35ccd24470be4d74ba81/ERRATA.md#version-13"
+    },
+    {
+      "rule_id": "CAU-CommitmentDiscountStatus-C-003-C",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "CommitmentDiscountStatus",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "CommitmentDiscountStatus",
+        "Value": null
+      },
+      "reason": "Official erratum 14: status MUST be null when the ID is null.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/9de5e7418d66c86160cf35ccd24470be4d74ba81/ERRATA.md#version-13"
+    },
+    {
+      "rule_id": "CAU-CommitmentDiscountStatus-C-004-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "CommitmentDiscountId",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "AND",
+        "Items": [
+          {
+            "CheckFunction": "CheckNotValue",
+            "ColumnName": "CommitmentDiscountId",
+            "Value": null
+          },
+          {
+            "CheckFunction": "CheckValue",
+            "ColumnName": "ChargeCategory",
+            "Value": "Usage"
+          }
+        ]
+      },
+      "reason": "Official erratum 15: nonnull ID and Usage are both required.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/9de5e7418d66c86160cf35ccd24470be4d74ba81/ERRATA.md#version-13"
+    },
+    {
+      "rule_id": "CAU-PricingCurrencyEffectiveCost-C-004-M",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "CheckGreaterOrEqualThanValue",
+        "ColumnName": "PricingCurrencyListUnitPrice",
+        "Value": 0
+      },
+      "value": {
+        "CheckFunction": "CheckDecimalValue",
+        "ColumnName": "PricingCurrencyEffectiveCost"
+      },
+      "reason": "Local executable correction: test the specified decimal rather than nullness, an unrelated column, or an empty expression. Normative wording is unchanged.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/pricingcurrencyeffectivecost.md"
+    },
+    {
+      "rule_id": "CAU-EffectiveCost-C-004-M",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "EffectiveCost",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckDecimalValue",
+        "ColumnName": "EffectiveCost"
+      },
+      "reason": "Local executable correction: test the specified decimal rather than nullness, an unrelated column, or an empty expression. Normative wording is unchanged.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/effectivecost.md"
+    },
+    {
+      "rule_id": "CAU-ListCost-C-004-M",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "ListCost",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckDecimalValue",
+        "ColumnName": "ListCost"
+      },
+      "reason": "Local executable correction: test the specified decimal rather than nullness, an unrelated column, or an empty expression. Normative wording is unchanged.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/listcost.md"
+    },
+    {
+      "rule_id": "CAU-ContractedCost-C-004-M",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "ContractedCost",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckDecimalValue",
+        "ColumnName": "ContractedCost"
+      },
+      "reason": "Local executable correction: test the specified decimal rather than nullness, an unrelated column, or an empty expression. Normative wording is unchanged.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/contractedcost.md"
+    },
+    {
+      "rule_id": "CAU-ConsumedQuantity-C-008-C",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {},
+      "value": {
+        "CheckFunction": "CheckDecimalValue",
+        "ColumnName": "ConsumedQuantity"
+      },
+      "reason": "Local executable correction: test the specified decimal rather than nullness, an unrelated column, or an empty expression. Normative wording is unchanged.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/consumedquantity.md"
+    },
+    {
+      "rule_id": "CAU-CommitmentDiscountQuantity-C-009-C",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {},
+      "value": {
+        "CheckFunction": "CheckDecimalValue",
+        "ColumnName": "CommitmentDiscountQuantity"
+      },
+      "reason": "Local executable correction: test the specified decimal rather than nullness, an unrelated column, or an empty expression. Normative wording is unchanged.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/commitmentdiscountquantity.md"
+    },
+    {
+      "rule_id": "CAU-ContractAppliedObject-O-048-M",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "JSONCheckPathNotValue",
+        "ColumnName": "ContractApplied",
+        "Path": "$.Elements[*].ContractCommitmentAppliedCost",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "JSONCheckPathType",
+        "ColumnName": "ContractApplied",
+        "Path": "$.Elements[*].ContractCommitmentAppliedCost",
+        "ExpectedType": "Decimal"
+      },
+      "reason": "Local executable correction: decimal validity permits null under the separate conditional nullability rules.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/contractapplied.md"
+    },
+    {
+      "rule_id": "CAU-ContractAppliedObject-O-057-M",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {
+        "CheckFunction": "JSONCheckPathNotValue",
+        "ColumnName": "ContractApplied",
+        "Path": "$.Elements[*].ContractCommitmentAppliedQuantity",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "JSONCheckPathType",
+        "ColumnName": "ContractApplied",
+        "Path": "$.Elements[*].ContractCommitmentAppliedQuantity",
+        "ExpectedType": "Decimal"
+      },
+      "reason": "Local executable correction: decimal validity permits null under the separate conditional nullability rules.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/contractapplied.md"
+    },
+    {
+      "rule_id": "CAU-EffectiveCost-C-005-C",
+      "path": "/CostTorchMissingEvidence",
+      "before": null,
+      "value": "Purchase intent: whether this purchase covers future eligible charges.",
+      "reason": "Local executable correction: upstream expression omits the normative purchase-intent condition; do not reject ordinary purchases or assume amortization intent.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/effectivecost.md"
+    },
+    {
+      "rule_id": "CAU-PricingCurrencyContractedUnitPrice-C-004-C",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {},
+      "value": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "PricingCurrencyContractedUnitPrice",
+        "Value": null
+      },
+      "reason": "Local executable completion: implement the existing normative scalar or arithmetic requirement, whose upstream expression is empty.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/pricingcurrencycontractedunitprice.md"
+    },
+    {
+      "rule_id": "CAU-PricingCurrencyContractedUnitPrice-C-005-C",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {},
+      "value": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "PricingCurrencyContractedUnitPrice",
+        "Value": null
+      },
+      "reason": "Local executable completion: implement the existing normative scalar or arithmetic requirement, whose upstream expression is empty.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/pricingcurrencycontractedunitprice.md"
+    },
+    {
+      "rule_id": "CAU-PricingCurrencyContractedUnitPrice-C-008-C",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {},
+      "value": {
+        "CheckFunction": "CheckGreaterOrEqualThanValue",
+        "ColumnName": "PricingCurrencyContractedUnitPrice",
+        "Value": 0
+      },
+      "reason": "Local executable completion: implement the existing normative scalar or arithmetic requirement, whose upstream expression is empty.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/pricingcurrencycontractedunitprice.md"
+    },
+    {
+      "rule_id": "CAU-PricingQuantity-C-013-C",
+      "path": "/ValidationCriteria/Requirement",
+      "before": {},
+      "value": {
+        "CheckFunction": "AND",
+        "Items": [
+          {
+            "CheckFunction": "CostTorchConditional",
+            "Condition": {
+              "CheckFunction": "AND",
+              "Items": [
+                {
+                  "CheckFunction": "CheckNotValue",
+                  "ColumnName": "ContractedUnitPrice",
+                  "Value": null
+                },
+                {
+                  "CheckFunction": "CheckNotValue",
+                  "ColumnName": "PricingQuantity",
+                  "Value": null
+                }
+              ]
+            },
+            "Requirement": {
+              "CheckFunction": "ColumnByColumnEqualsColumnValue",
+              "ColumnAName": "PricingQuantity",
+              "ColumnBName": "ContractedUnitPrice",
+              "ResultColumnName": "ContractedCost"
+            }
+          },
+          {
+            "CheckFunction": "CostTorchConditional",
+            "Condition": {
+              "CheckFunction": "AND",
+              "Items": [
+                {
+                  "CheckFunction": "CheckNotValue",
+                  "ColumnName": "ListUnitPrice",
+                  "Value": null
+                },
+                {
+                  "CheckFunction": "CheckNotValue",
+                  "ColumnName": "PricingQuantity",
+                  "Value": null
+                }
+              ]
+            },
+            "Requirement": {
+              "CheckFunction": "ColumnByColumnEqualsColumnValue",
+              "ColumnAName": "PricingQuantity",
+              "ColumnBName": "ListUnitPrice",
+              "ResultColumnName": "ListCost"
+            }
+          }
+        ]
+      },
+      "reason": "Local executable completion: implement the existing normative scalar or arithmetic requirement, whose upstream expression is empty.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/pricingquantity.md"
+    },
+    {
+      "rule_id": "CAU-Tags-C-003-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "Tags",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "Tags",
+        "Value": null
+      },
+      "reason": "Local executable correction: the normative condition says not null, but upstream CheckValue(null) inverts the condition. Additional source-dependent predicates remain unresolved.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/tags.md"
+    },
+    {
+      "rule_id": "CAU-ResourceName-C-005-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "ResourceId",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "ResourceId",
+        "Value": null
+      },
+      "reason": "Local executable correction: the normative condition says not null, but upstream CheckValue(null) inverts the condition. Additional source-dependent predicates remain unresolved.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/resourcename.md"
+    },
+    {
+      "rule_id": "CAU-PricingCurrencyContractedUnitPrice-C-012-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "SkuPriceId",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "SkuPriceId",
+        "Value": null
+      },
+      "reason": "Local executable correction: the normative condition says not null, but upstream CheckValue(null) inverts the condition. Additional source-dependent predicates remain unresolved.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/pricingcurrencycontractedunitprice.md"
+    },
+    {
+      "rule_id": "CAU-ResourceType-C-005-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "CheckFunction": "CheckNotValue",
+        "CheckCondition": "ResourceId",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "ResourceId",
+        "Value": null
+      },
+      "reason": "The model condition misspells the operand key as CheckCondition. Use ColumnName to evaluate the ResourceId null condition stated in the same normative clause; do not infer resource identity or provider history.",
+      "source": "https://focus.finops.org/docs/specification/v1-3/columns/resource-type/"
+    },
+    {
+      "rule_id": "CAU-ResourceId-C-006-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "CheckFunction": "CheckNotValue",
+        "CheckCondition": "ResourceId",
+        "Value": null
+      },
+      "value": {
+        "CheckFunction": "CheckNotValue",
+        "ColumnName": "ResourceId",
+        "Value": null
+      },
+      "reason": "The model condition misspells the operand key as CheckCondition. Use ColumnName to evaluate the ResourceId null condition stated in the same normative clause; do not infer resource identity or provider history.",
+      "source": "https://focus.finops.org/docs/specification/v1-3/columns/resource-id/"
+    },
+    {
+      "rule_id": "CAU-ResourceName-C-004-C",
+      "path": "/ValidationCriteria/Condition",
+      "before": {
+        "CheckFunction": "CheckValue",
+        "ColumnName": "ResourceId",
+        "Value": null
+      },
+      "value": {},
+      "reason": "The normative condition is ResourceId is null OR the resource has no assigned display name. Upstream tests only the first branch and incorrectly skips populated identifiers with an unassigned source name. Defer the complete OR condition to the typed entity source evaluator; missing assignment facts remain Unknown.",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/datasets/cost_and_usage/columns/resourcename.md"
+    }
+  ]
+}

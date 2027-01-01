@@ -1,0 +1,44 @@
+# For local setup, migrations and access modes, see README.md#quick-start.
+services:
+  postgres:
+    image: postgres:18
+    # Match CI capacity for parallel database tests; allocated only as used.
+    shm_size: 1gb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_USER: costtorch
+      POSTGRES_PASSWORD: costtorch
+      POSTGRES_DB: costtorch_dev
+    volumes:
+      - costtorch-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U costtorch"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  costtorch:
+    build:
+      context: .
+      args:
+        COSTTORCH_GIT_SHA: "${COSTTORCH_GIT_SHA:-unknown}"
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DATABASE_URL: postgres://costtorch:costtorch@postgres:5432/costtorch_dev
+      COSTTORCH_BIND: "0.0.0.0:8080"
+      # Uncomment to enable OpenTelemetry export:
+      # OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4318"
+      RUST_LOG: info
+    volumes:
+      - ./costtorch.toml:/etc/costtorch/costtorch.toml:ro
+    command: ["--config", "/etc/costtorch/costtorch.toml", "serve"]
+
+volumes:
+  costtorch-pgdata:

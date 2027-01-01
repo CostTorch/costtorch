@@ -1,0 +1,1491 @@
+{
+  "focus_version": "1.3",
+  "source_commit": "c67b95bd40e6fb43a57f74a53a615c4d6d3c118f",
+  "license": "CC-BY-4.0",
+  "license_url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/license.md",
+  "attribution": "Adapted from FinOps Open Cost and Usage Specification (FOCUS), copyright Joint Development Foundation Projects, LLC, FOCUS Series and contributors. Local rule identifiers, check classifications, and interpretation notes are CostTorch additions.",
+  "interpretation_notes": [
+    "Normative metadata requirements are not included in the upstream model-1.3.0.1.json artifact. This inventory retains each uppercase normative statement, including the repeated TimeSectorEnd ordering statement in the introduction.",
+    "NumericPrecision is the Metadata ID and example property; the NumberPrecision spelling in its SHOULD-presence sentence is treated as an editorial typo.",
+    "DatasetInstanceId and SchemaId follow their Metadata IDs; DatasetInstanceID/SchemaID spellings in some prose are treated as editorial typos. Schema DatasetInstanceId references the unique dataset instance; it is not a uniqueness prohibition on multiple schema versions for that instance.",
+    "RecencyLastUpdated is interpreted as a metadata-root property, required when optional Recency is supplied. Examples using RecencyLastUpdateDate/RecencyLastUpdate, invalid dates, or lowercase z do not replace normative field/format requirements.",
+    "Column DataType is a non-null string, not a normative enum. Recognized FOCUS type names and common uppercase example spellings are checked against values; unknown provider type spellings remain unresolved, never silently accepted.",
+    "ProviderName and PublisherName are deprecated in FOCUS 1.3 and require Deprecated=true when included in Schema.ColumnDefinition.",
+    "Metadata context is distinct from standard metadata. Artifact schema reference, supported dataset inventory, time-series status, and provider lifecycle decisions cannot be inferred from the absence of fields."
+  ],
+  "rules": [
+    {
+      "rule_id": "META-DataGenerator-DataGenerator-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator.md#L7",
+      "statement": "DataGenerator MUST be present in the [Data Generator](#datagenerator) object.",
+      "scope": "data_generator",
+      "field": "DataGenerator",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DataGenerator-DataGenerator-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator.md#L8",
+      "statement": "DataGenerator MUST be of type String.",
+      "scope": "data_generator",
+      "field": "DataGenerator",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DataGenerator-DataGenerator-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator.md#L9",
+      "statement": "DataGenerator MUST conform to [StringHandling](#stringhandling) requirements.",
+      "scope": "data_generator",
+      "field": "DataGenerator",
+      "check": "external",
+      "condition": "always",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-DataGenerator-DataGenerator-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator.md#L10",
+      "statement": "DataGenerator MUST NOT be null.",
+      "scope": "data_generator",
+      "field": "DataGenerator",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DataGenerator-DataGenerator-005",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator.md#L11",
+      "statement": "DataGenerator SHOULD reflect the entity that generated the [*FOCUS dataset*](#glossary:FOCUS-dataset).",
+      "scope": "data_generator",
+      "field": "DataGenerator",
+      "check": "external",
+      "condition": "always",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-DataGenerator-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator_overview.md#L9",
+      "statement": "DataGenerator MUST be present in the [Metadata](#metadata).",
+      "scope": "root",
+      "field": "DataGenerator",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DataGenerator-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator_overview.md#L10",
+      "statement": "DataGenerator MUST be of type Object.",
+      "scope": "root",
+      "field": "DataGenerator",
+      "check": "object",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DataGenerator-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/data_generator/data_generator_overview.md#L11",
+      "statement": "DataGenerator MUST NOT be null.",
+      "scope": "root",
+      "field": "DataGenerator",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceId-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_id.md#L7",
+      "statement": "DatasetInstanceId MUST be present in an object within the [DatasetInstance](#datasetinstance) collection.",
+      "scope": "instances",
+      "field": "DatasetInstanceId",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceId-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_id.md#L8",
+      "statement": "DatasetInstanceId MUST be of type String.",
+      "scope": "instances",
+      "field": "DatasetInstanceId",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceId-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_id.md#L9",
+      "statement": "DatasetInstanceId MUST NOT contain null values.",
+      "scope": "instances",
+      "field": "DatasetInstanceId",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceId-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_id.md#L10",
+      "statement": "DatasetInstanceId MUST be a unique identifier within a data generator.",
+      "scope": "instances",
+      "field": "DatasetInstanceId",
+      "check": "instance_unique",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceId-005",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_id.md#L11",
+      "statement": "DatasetInstanceId SHOULD be a Globally Unique Identifier (GUID).",
+      "scope": "instances",
+      "field": "DatasetInstanceId",
+      "check": "guid",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceName-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_name.md#L7",
+      "statement": "DatasetInstanceName MUST be present in an object within the [DatasetInstance](#datasetinstance) collection.",
+      "scope": "instances",
+      "field": "DatasetInstanceName",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceName-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_name.md#L8",
+      "statement": "DatasetInstanceName MUST be of type String.",
+      "scope": "instances",
+      "field": "DatasetInstanceName",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-DatasetInstanceName-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_name.md#L9",
+      "statement": "DatasetInstanceName MUST NOT be null.",
+      "scope": "instances",
+      "field": "DatasetInstanceName",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_overview.md#L9",
+      "statement": "DatasetInstance MUST be present in the [Metadata](#metadata).",
+      "scope": "root",
+      "field": "DatasetInstance",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_overview.md#L10",
+      "statement": "DatasetInstance MUST be structured as a collection of objects.",
+      "scope": "root",
+      "field": "DatasetInstance",
+      "check": "objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_overview.md#L11",
+      "statement": "DatasetInstance MUST NOT be null.",
+      "scope": "root",
+      "field": "DatasetInstance",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_overview.md#L12",
+      "statement": "DatasetInstance collection MUST contain at least one object for every [*FOCUS dataset*](#glossary:FOCUS-dataset) supported by the data generator.",
+      "scope": "root",
+      "field": "DatasetInstance",
+      "check": "supported_datasets",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_overview.md#L13",
+      "statement": "DatasetInstance collection object MUST NOT be null.",
+      "scope": "root",
+      "field": "DatasetInstance",
+      "check": "no_null_objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-006",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/dataset_instance_overview.md#L14",
+      "statement": "DatasetInstance collection object MUST be associated with one and only one *FOCUS dataset*.",
+      "scope": "root",
+      "field": "DatasetInstance",
+      "check": "dataset_id",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-FocusDatasetId-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/focus_dataset.md#L7",
+      "statement": "FocusDatasetId MUST be present in an object within the [DatasetInstance](#datasetinstance) collection.",
+      "scope": "instances",
+      "field": "FocusDatasetId",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-FocusDatasetId-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/focus_dataset.md#L8",
+      "statement": "FocusDatasetId MUST be of type String.",
+      "scope": "instances",
+      "field": "FocusDatasetId",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-FocusDatasetId-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/focus_dataset.md#L9",
+      "statement": "FocusDatasetId MUST NOT be null.",
+      "scope": "instances",
+      "field": "FocusDatasetId",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-DatasetInstance-FocusDatasetId-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/dataset_instance/focus_dataset.md#L10",
+      "statement": "FocusDatasetId MUST match the Dataset ID of one of the [*FOCUS datasets*](#glossary:FOCUS-dataset) defined in the FOCUS specification.",
+      "scope": "instances",
+      "field": "FocusDatasetId",
+      "check": "dataset_id",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Metadata-001",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/metadata_overview.md#L18",
+      "statement": "Data generators SHOULD provide FOCUS metadata in a format that is accessible programmatically, such as a file, website, API, or table.",
+      "scope": "root",
+      "field": "Metadata",
+      "check": "programmatic",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Metadata-002",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/metadata_overview.md#L19",
+      "statement": "Data generators SHOULD provide documentation on their implementation of the FOCUS metadata.",
+      "scope": "root",
+      "field": "Metadata",
+      "check": "external",
+      "condition": "always",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceComplete-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_complete.md#L7",
+      "statement": "DatasetInstanceComplete MUST be present in an object within the [Recency](#recency) collection when the dataset instance is not a time-series dataset.",
+      "scope": "recencies",
+      "field": "DatasetInstanceComplete",
+      "check": "present",
+      "condition": "non_time_series"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceComplete-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_complete.md#L8",
+      "statement": "DatasetInstanceComplete MUST be of type Boolean.",
+      "scope": "recencies",
+      "field": "DatasetInstanceComplete",
+      "check": "boolean",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceComplete-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_complete.md#L9",
+      "statement": "DatasetInstanceComplete MUST NOT be null.",
+      "scope": "recencies",
+      "field": "DatasetInstanceComplete",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceId-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_id.md#L7",
+      "statement": "DatasetInstanceId MUST be present in an object within the [Recency](#recency) collection.",
+      "scope": "recencies",
+      "field": "DatasetInstanceId",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceId-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_id.md#L8",
+      "statement": "DatasetInstanceId MUST be of type String.",
+      "scope": "recencies",
+      "field": "DatasetInstanceId",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceId-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_id.md#L9",
+      "statement": "DatasetInstanceId MUST NOT be null.",
+      "scope": "recencies",
+      "field": "DatasetInstanceId",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceId-004",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_id.md#L10",
+      "statement": "DatasetInstanceId SHOULD be a Globally Unique Identifier (GUID).",
+      "scope": "recencies",
+      "field": "DatasetInstanceId",
+      "check": "guid",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceLastUpdated-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_last_updated.md#L7",
+      "statement": "DatasetInstanceLastUpdated MUST be present in an object within the [Recency](#recency) collection.",
+      "scope": "recencies",
+      "field": "DatasetInstanceLastUpdated",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceLastUpdated-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_last_updated.md#L8",
+      "statement": "DatasetInstanceLastUpdated MUST be of type Date/Time.",
+      "scope": "recencies",
+      "field": "DatasetInstanceLastUpdated",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceLastUpdated-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_last_updated.md#L9",
+      "statement": "DatasetInstanceLastUpdated MUST conform to [DateTimeFormat](#date/timeformat) requirements.",
+      "scope": "recencies",
+      "field": "DatasetInstanceLastUpdated",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-DatasetInstanceLastUpdated-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/dataset_instance_last_updated.md#L10",
+      "statement": "DatasetInstanceLastUpdated MUST NOT be null.",
+      "scope": "recencies",
+      "field": "DatasetInstanceLastUpdated",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-RecencyLastUpdated-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_last_updated.md#L7",
+      "statement": "RecencyLastUpdated MUST be present in the metadata.",
+      "scope": "root",
+      "field": "RecencyLastUpdated",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-RecencyLastUpdated-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_last_updated.md#L8",
+      "statement": "RecencyLastUpdated MUST be of type Date/Time.",
+      "scope": "root",
+      "field": "RecencyLastUpdated",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-RecencyLastUpdated-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_last_updated.md#L9",
+      "statement": "RecencyLastUpdated MUST NOT be null.",
+      "scope": "root",
+      "field": "RecencyLastUpdated",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-RecencyLastUpdated-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_last_updated.md#L10",
+      "statement": "RecencyLastUpdated MUST conform to [DateTimeFormat](#datetimeformat).",
+      "scope": "root",
+      "field": "RecencyLastUpdated",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-001",
+      "requirement": "may",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L9",
+      "statement": "Recency MAY be present in the [Metadata](#metadata).",
+      "scope": "root",
+      "field": "Recency",
+      "check": "optional",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L10",
+      "statement": "Recency MUST be structured as a collection of objects.",
+      "scope": "root",
+      "field": "Recency",
+      "check": "objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L11",
+      "statement": "Recency MUST NOT be null.",
+      "scope": "root",
+      "field": "Recency",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L12",
+      "statement": "Recency collection MUST NOT contain null objects.",
+      "scope": "root",
+      "field": "Recency",
+      "check": "no_null_objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-005",
+      "requirement": "may",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L13",
+      "statement": "Recency collection MAY contain one and only one object for every [DatasetInstance](#datasetinstance) object.",
+      "scope": "root",
+      "field": "Recency",
+      "check": "recency_unique",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-006",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L14",
+      "statement": "Recency collection object MUST be associated with one and only one DatasetInstance object.",
+      "scope": "root",
+      "field": "Recency",
+      "check": "instance_reference",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-007",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L15",
+      "statement": "Recency collection object MUST be retrievable without inspection of the contents of [*dataset instance artifacts*](#glossary:dataset-instance-artifact).",
+      "scope": "root",
+      "field": "Recency",
+      "check": "external",
+      "condition": "always",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Recency-008",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/recency_overview.md#L16",
+      "statement": "Recency collection object SHOULD be updated when the data generator updates the corresponding *dataset instance artifact*.",
+      "scope": "root",
+      "field": "Recency",
+      "check": "external",
+      "condition": "always",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorComplete-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_complete.md#L7",
+      "statement": "TimeSectorComplete MUST be present in the [TimeSectors](#timesectors) subsection of the [Recency](#recency) metadata section.",
+      "scope": "sectors",
+      "field": "TimeSectorComplete",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorComplete-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_complete.md#L8",
+      "statement": "TimeSectorComplete MUST be of type Boolean.",
+      "scope": "sectors",
+      "field": "TimeSectorComplete",
+      "check": "boolean",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorComplete-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_complete.md#L9",
+      "statement": "TimeSectorComplete MUST not be null.",
+      "scope": "sectors",
+      "field": "TimeSectorComplete",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorEnd-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_end.md#L3",
+      "statement": "The Time Sector End is the datetime of the end of the time sector. The EndTime MUST be later than the StartTime.",
+      "scope": "sectors",
+      "field": "TimeSectorEnd",
+      "check": "sector_bounds",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorEnd-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_end.md#L7",
+      "statement": "TimeSectorEnd MUST be present in the [TimeSectors](#timesectors) subsection of the [Recency](#recency) metadata section.",
+      "scope": "sectors",
+      "field": "TimeSectorEnd",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorEnd-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_end.md#L8",
+      "statement": "TimeSectorEnd MUST be of type Date/Time.",
+      "scope": "sectors",
+      "field": "TimeSectorEnd",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorEnd-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_end.md#L9",
+      "statement": "TimeSectorEnd MUST NOT be null.",
+      "scope": "sectors",
+      "field": "TimeSectorEnd",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorEnd-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_end.md#L10",
+      "statement": "TimeSectorEnd MUST conform to [DateTimeFormat](#date/timeformat).",
+      "scope": "sectors",
+      "field": "TimeSectorEnd",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorEnd-006",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_end.md#L12",
+      "statement": "TimeSectorEnd MUST be later than TimeSectorStart.",
+      "scope": "sectors",
+      "field": "TimeSectorEnd",
+      "check": "sector_bounds",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorLastUpdated-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_last_updated.md#L7",
+      "statement": "TimeSectorLastUpdated MUST be present in [TimeSectors](#timesectors) subsection of the [Recency](#recency) metadata section.",
+      "scope": "sectors",
+      "field": "TimeSectorLastUpdated",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorLastUpdated-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_last_updated.md#L8",
+      "statement": "TimeSectorLastUpdated MUST be of type Date/Time.",
+      "scope": "sectors",
+      "field": "TimeSectorLastUpdated",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorLastUpdated-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_last_updated.md#L9",
+      "statement": "TimeSectorLastUpdated MUST NOT be null.",
+      "scope": "sectors",
+      "field": "TimeSectorLastUpdated",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorLastUpdated-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_last_updated.md#L10",
+      "statement": "TimeSectorLastUpdated MUST conform to [DateTimeFormat](#date/timeformat).",
+      "scope": "sectors",
+      "field": "TimeSectorLastUpdated",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorStart-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_start.md#L7",
+      "statement": "TimeSectorStart MUST be present in the [TimeSectors](#timesectors) subsection of the [Recency](#recency) metadata section.",
+      "scope": "sectors",
+      "field": "TimeSectorStart",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorStart-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_start.md#L8",
+      "statement": "TimeSectorStart MUST be of type Date/Time.",
+      "scope": "sectors",
+      "field": "TimeSectorStart",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorStart-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_start.md#L9",
+      "statement": "TimeSectorStart MUST NOT be null.",
+      "scope": "sectors",
+      "field": "TimeSectorStart",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-TimeSectorStart-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sector_start.md#L10",
+      "statement": "TimeSectorStart MUST conform to [DateTimeFormat](#date/timeformat).",
+      "scope": "sectors",
+      "field": "TimeSectorStart",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sectors_overview.md#L9",
+      "statement": "TimeSectors MUST be present in an object within the [Recency](#recency) collection when the associated *FOCUS dataset* is defined as a time series dataset.",
+      "scope": "recencies",
+      "field": "TimeSectors",
+      "check": "present",
+      "condition": "time_series"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sectors_overview.md#L10",
+      "statement": "TimeSectors MUST be structured as a collection of objects.",
+      "scope": "recencies",
+      "field": "TimeSectors",
+      "check": "objects",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sectors_overview.md#L11",
+      "statement": "TimeSectors MUST NOT be null.",
+      "scope": "recencies",
+      "field": "TimeSectors",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sectors_overview.md#L12",
+      "statement": "TimeSectors collection MUST contain at least one object.",
+      "scope": "recencies",
+      "field": "TimeSectors",
+      "check": "nonempty",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sectors_overview.md#L13",
+      "statement": "TimeSectors collection MUST NOT contain null objects.",
+      "scope": "recencies",
+      "field": "TimeSectors",
+      "check": "no_null_objects",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Recency-TimeSectors-006",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/recency/time_sectors/time_sectors_overview.md#L14",
+      "statement": "TimeSectors collection object MUST be updated, if already present, or added to the collection whenever the data generator updates or provides new dataset artifacts.",
+      "scope": "recencies",
+      "field": "TimeSectors",
+      "check": "external",
+      "condition": "if_present",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/column_definition_overview.md#L9",
+      "statement": "ColumnDefinition MUST be present in an object within the [Schema](#schema) collection.",
+      "scope": "schemas",
+      "field": "ColumnDefinition",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/column_definition_overview.md#L10",
+      "statement": "ColumnDefinition MUST be structured as a collection of objects.",
+      "scope": "schemas",
+      "field": "ColumnDefinition",
+      "check": "objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/column_definition_overview.md#L11",
+      "statement": "ColumnDefinition MUST NOT be null.",
+      "scope": "schemas",
+      "field": "ColumnDefinition",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/column_definition_overview.md#L12",
+      "statement": "ColumnDefinition collection MUST contain one and only one object for every column provided in *dataset instance artifacts* that reference the parent Schema object.",
+      "scope": "schemas",
+      "field": "ColumnDefinition",
+      "check": "exact_columns",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/column_definition_overview.md#L13",
+      "statement": "ColumnDefinition collection MUST NOT contain null objects.",
+      "scope": "schemas",
+      "field": "ColumnDefinition",
+      "check": "no_null_objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-ColumnName-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/columnname.md#L7",
+      "statement": "ColumnName MUST be present in an object within the [ColumnDefinition](#columndefinition) collection.",
+      "scope": "columns",
+      "field": "ColumnName",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-ColumnName-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/columnname.md#L8",
+      "statement": "ColumnName MUST be of type String.",
+      "scope": "columns",
+      "field": "ColumnName",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-ColumnName-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/columnname.md#L9",
+      "statement": "ColumnName MUST NOT be null.",
+      "scope": "columns",
+      "field": "ColumnName",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-DataType-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/datatype.md#L7",
+      "statement": "DataType MUST be present in an object within the [ColumnDefinition](#columndefinition) collection.",
+      "scope": "columns",
+      "field": "DataType",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-DataType-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/datatype.md#L8",
+      "statement": "DataType MUST be of type String.",
+      "scope": "columns",
+      "field": "DataType",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-DataType-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/datatype.md#L9",
+      "statement": "DataType MUST NOT contain null values.",
+      "scope": "columns",
+      "field": "DataType",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-Deprecated-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/deprecated.md#L7",
+      "statement": "Deprecated MUST be present in an object within the [ColumnDefinition](#columndefinition) collection when the column is planned for removal.",
+      "scope": "columns",
+      "field": "Deprecated",
+      "check": "present",
+      "condition": "deprecated_column"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-Deprecated-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/deprecated.md#L8",
+      "statement": "Deprecated MUST be of type Boolean.",
+      "scope": "columns",
+      "field": "Deprecated",
+      "check": "boolean",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-Deprecated-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/deprecated.md#L9",
+      "statement": "Deprecated MUST NOT contain null values.",
+      "scope": "columns",
+      "field": "Deprecated",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-Deprecated-004",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/deprecated.md#L10",
+      "statement": "Deprecated SHOULD only be \"true\" if the column is deprecated.",
+      "scope": "columns",
+      "field": "Deprecated",
+      "check": "deprecated",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-Deprecated-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/deprecated.md#L11",
+      "statement": "Deprecated MUST be \"true\" when the data generator removes a column at a future date, or the column has been identified for deprecation for the FOCUS version identified in the schema definition.",
+      "scope": "columns",
+      "field": "Deprecated",
+      "check": "deprecated",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-NumberScale-001",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/numberscale.md#L7",
+      "statement": "NumberScale SHOULD be present in an object within the [ColumnDefinition](#columndefinition) collection when the column is of Decimal data type.",
+      "scope": "columns",
+      "field": "NumberScale",
+      "check": "present",
+      "condition": "decimal_column"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-NumberScale-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/numberscale.md#L8",
+      "statement": "NumberScale MUST be of type Integer.",
+      "scope": "columns",
+      "field": "NumberScale",
+      "check": "integer",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-NumberScale-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/numberscale.md#L9",
+      "statement": "NumberScale MUST conform to [NumericFormat](#numericformat) requirements.",
+      "scope": "columns",
+      "field": "NumberScale",
+      "check": "integer",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-NumberScale-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/numberscale.md#L10",
+      "statement": "NumberScale MUST NOT be null.",
+      "scope": "columns",
+      "field": "NumberScale",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-NumericPrecision-001",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/numericprecision.md#L7",
+      "statement": "NumberPrecision SHOULD be present in an object within the [ColumnDefinition](#columndefinition) collection when the column is of Decimal data type.",
+      "scope": "columns",
+      "field": "NumericPrecision",
+      "check": "present",
+      "condition": "decimal_column"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-NumericPrecision-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/numericprecision.md#L8",
+      "statement": "NumericPrecision MUST be of type Integer.",
+      "scope": "columns",
+      "field": "NumericPrecision",
+      "check": "integer",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-NumericPrecision-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/numericprecision.md#L9",
+      "statement": "NumericPrecision MUST NOT contain null values.",
+      "scope": "columns",
+      "field": "NumericPrecision",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-PreviousColumnName-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/previouscolumnname.md#L7",
+      "statement": "PreviousColumnName MUST be present in an object within the [ColumnDefinition](#columndefinition) collection when the column was renamed.",
+      "scope": "columns",
+      "field": "PreviousColumnName",
+      "check": "present",
+      "condition": "renamed_column"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-PreviousColumnName-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/previouscolumnname.md#L9",
+      "statement": "PreviousColumnName MUST be of type String.",
+      "scope": "columns",
+      "field": "PreviousColumnName",
+      "check": "string",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-PreviousColumnName-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/previouscolumnname.md#L10",
+      "statement": "PreviousColumnName MUST not be null.",
+      "scope": "columns",
+      "field": "PreviousColumnName",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-PreviousColumnName-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/previouscolumnname.md#L11",
+      "statement": "PreviousColumnName MUST be the name used in previous versions of the schema.",
+      "scope": "columns",
+      "field": "PreviousColumnName",
+      "check": "external",
+      "condition": "if_present",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-PreviousColumnName-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/previouscolumnname.md#L12",
+      "statement": "PreviousColumnName MUST NOT be present in schema versions created after the rename.",
+      "scope": "columns",
+      "field": "PreviousColumnName",
+      "check": "external",
+      "condition": "if_present",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-ProviderTagPrefixes-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/providertagprefixes.md#L7",
+      "statement": "ProviderTagPrefixes MUST be present in an object within the [ColumnDefinition](#columndefinition) collection when [ColumnName](#columnname) is \"Tags\".",
+      "scope": "columns",
+      "field": "ProviderTagPrefixes",
+      "check": "present",
+      "condition": "tags_column"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-ProviderTagPrefixes-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/providertagprefixes.md#L8",
+      "statement": "ProviderTagPrefixes MUST be of type Collection of Strings.",
+      "scope": "columns",
+      "field": "ProviderTagPrefixes",
+      "check": "strings",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-ProviderTagPrefixes-003",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/providertagprefixes.md#L9",
+      "statement": "ProviderTagPrefixes SHOULD be easily associated with the data generator who generated the [*dataset instance*](#glossary:dataset-instance) and the corresponding [*dataset instance artifacts*](#glossary:dataset-instance-artifact).",
+      "scope": "columns",
+      "field": "ProviderTagPrefixes",
+      "check": "external",
+      "condition": "if_present",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-StringEncoding-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/stringencoding.md#L7",
+      "statement": "StringEncoding MUST be present in an object within the [ColumnDefinition](#columndefinition) collection when this information is required in order to successfully read the data.",
+      "scope": "columns",
+      "field": "StringEncoding",
+      "check": "present",
+      "condition": "encoding_required"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-StringEncoding-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/stringencoding.md#L8",
+      "statement": "StringEncoding MUST be of type String.",
+      "scope": "columns",
+      "field": "StringEncoding",
+      "check": "string",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-StringEncoding-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/stringencoding.md#L9",
+      "statement": "StringEncoding MUST NOT be null.",
+      "scope": "columns",
+      "field": "StringEncoding",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-StringMaxLength-001",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/stringmaxlength.md#L7",
+      "statement": "StringMaxLength SHOULD be present in an object within the [ColumnDefinition](#columndefinition) collection when the column is of String data type.",
+      "scope": "columns",
+      "field": "StringMaxLength",
+      "check": "present",
+      "condition": "string_column"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-StringMaxLength-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/stringmaxlength.md#L8",
+      "statement": "StringMaxLength MUST be of type Integer.",
+      "scope": "columns",
+      "field": "StringMaxLength",
+      "check": "integer",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-ColumnDefinition-StringMaxLength-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/column_definition/stringmaxlength.md#L9",
+      "statement": "StringMaxLength MUST NOT be null.",
+      "scope": "columns",
+      "field": "StringMaxLength",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-CreationDate-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/creation_date.md#L7",
+      "statement": "CreationDate MUST be present in an object within the [Schema](#schema) collection.",
+      "scope": "schemas",
+      "field": "CreationDate",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-CreationDate-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/creation_date.md#L8",
+      "statement": "CreationDate MUST be of type Date/Time.",
+      "scope": "schemas",
+      "field": "CreationDate",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-CreationDate-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/creation_date.md#L9",
+      "statement": "CreationDate MUST conform to [DateTimeFormat](#date/timeformat).",
+      "scope": "schemas",
+      "field": "CreationDate",
+      "check": "datetime",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-CreationDate-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/creation_date.md#L10",
+      "statement": "CreationDate MUST NOT be null.",
+      "scope": "schemas",
+      "field": "CreationDate",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-DataGeneratorVersion-001",
+      "requirement": "may",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/data_generator_version.md#L7",
+      "statement": "DataGeneratorVersion MAY be present in an object within the [Schema](#schema) collection.",
+      "scope": "schemas",
+      "field": "DataGeneratorVersion",
+      "check": "optional",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-DataGeneratorVersion-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/data_generator_version.md#L8",
+      "statement": "DataGeneratorVersion MUST be of type String.",
+      "scope": "schemas",
+      "field": "DataGeneratorVersion",
+      "check": "string",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-DataGeneratorVersion-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/data_generator_version.md#L9",
+      "statement": "DataGeneratorVersion MUST conform to [StringHandling](#stringhandling) requirements.",
+      "scope": "schemas",
+      "field": "DataGeneratorVersion",
+      "check": "external",
+      "condition": "if_present",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-DataGeneratorVersion-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/data_generator_version.md#L10",
+      "statement": "DataGeneratorVersion MUST NOT be null.",
+      "scope": "schemas",
+      "field": "DataGeneratorVersion",
+      "check": "not_null",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-DataGeneratorVersion-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/data_generator_version.md#L11",
+      "statement": "DataGeneratorVersion MUST be changed when [FocusVersion](#focusversion) is changed.",
+      "scope": "schemas",
+      "field": "DataGeneratorVersion",
+      "check": "generator_version_change",
+      "condition": "if_present"
+    },
+    {
+      "rule_id": "META-Schema-DataGeneratorVersion-006",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/data_generator_version.md#L12",
+      "statement": "Data generators MUST document what changes are present in the DataGeneratorVersion.",
+      "scope": "schemas",
+      "field": "DataGeneratorVersion",
+      "check": "external",
+      "condition": "if_present",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-DatasetInstanceId-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/dataset_instance_id.md#L7",
+      "statement": "DatasetInstanceId MUST be present in an object within the [Schema](#schema) collection.",
+      "scope": "schemas",
+      "field": "DatasetInstanceId",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-DatasetInstanceId-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/dataset_instance_id.md#L8",
+      "statement": "DatasetInstanceID MUST be of type String.",
+      "scope": "schemas",
+      "field": "DatasetInstanceId",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-DatasetInstanceId-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/dataset_instance_id.md#L9",
+      "statement": "DatasetInstanceID MUST NOT be null.",
+      "scope": "schemas",
+      "field": "DatasetInstanceId",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-DatasetInstanceId-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/dataset_instance_id.md#L10",
+      "statement": "DatasetInstanceID MUST be a unique identifier within a data generator.",
+      "scope": "schemas",
+      "field": "DatasetInstanceId",
+      "check": "instance_unique",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-FocusVersion-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/focus_version.md#L7",
+      "statement": "FocusVersion MUST be present in an object within the [Schema](#schema) collection.",
+      "scope": "schemas",
+      "field": "FocusVersion",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-FocusVersion-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/focus_version.md#L8",
+      "statement": "FocusVersion MUST be of type String.",
+      "scope": "schemas",
+      "field": "FocusVersion",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-FocusVersion-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/focus_version.md#L9",
+      "statement": "FocusVersion MUST NOT be null.",
+      "scope": "schemas",
+      "field": "FocusVersion",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-FocusVersion-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/focus_version.md#L10",
+      "statement": "FocusVersion MUST match one of the published versions of the FOCUS specification.",
+      "scope": "schemas",
+      "field": "FocusVersion",
+      "check": "published_version",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-FocusVersion-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/focus_version.md#L11",
+      "statement": "FocusVersion MUST match the version of the FOCUS specification that the [*dataset instance artifact*](#glossary:dataset-instance-artifact) conforms to.",
+      "scope": "schemas",
+      "field": "FocusVersion",
+      "check": "artifact_version",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-SchemaId-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_id.md#L7",
+      "statement": "SchemaId MUST be present in an object within the [Schema](#schema) collection.",
+      "scope": "schemas",
+      "field": "SchemaId",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-SchemaId-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_id.md#L8",
+      "statement": "SchemaId MUST be of type String.",
+      "scope": "schemas",
+      "field": "SchemaId",
+      "check": "string",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-SchemaId-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_id.md#L9",
+      "statement": "SchemaID MUST NOT be null.",
+      "scope": "schemas",
+      "field": "SchemaId",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-SchemaId-004",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_id.md#L10",
+      "statement": "SchemaId SHOULD be a Globally Unique Identifier (GUID).",
+      "scope": "schemas",
+      "field": "SchemaId",
+      "check": "guid",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-001",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L9",
+      "statement": "Schema MUST be present in the [Metadata](#metadata).",
+      "scope": "root",
+      "field": "Schema",
+      "check": "present",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-002",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L10",
+      "statement": "Schema MUST be structured as a collection of objects.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-003",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L11",
+      "statement": "Schema MUST NOT be null.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "not_null",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-004",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L12",
+      "statement": "Schema collection MUST contain at least one object for every [DatasetInstance](#datasetinstance) object.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "instance_schema_coverage",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-005",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L13",
+      "statement": "Schema collection MUST NOT contain null objects.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "no_null_objects",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-006",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L14",
+      "statement": "Schema collection object MUST be associated with one and only one DatasetInstance object.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "instance_reference",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-007",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L15",
+      "statement": "Schema collection object MUST be added to the collection whenever the structure of the [*dataset instance artifacts*](#glossary:dataset-instance-artifact) changes (including, but not limited to, additions or removals of columns, modifications to any ColumnDefinition, or updates to the FOCUSVersion or DataGeneratorVersion).",
+      "scope": "root",
+      "field": "Schema",
+      "check": "schema_history",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-008",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L16",
+      "statement": "Schema collection object MUST be referenced by *dataset instance artifacts* that conform to the structure defined by that Schema collection object.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "artifact_reference",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-009",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L17",
+      "statement": "Schema collection object MUST define the exact structure of the *dataset instance artifacts* that reference it.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "exact_schema",
+      "condition": "always"
+    },
+    {
+      "rule_id": "META-Schema-010",
+      "requirement": "must",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L18",
+      "statement": "Schema collection object MUST be retrievable independently from the *dataset instance artifacts* that conform to the structure defined by that Schema collection object.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "external",
+      "condition": "always",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-011",
+      "requirement": "should",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L19",
+      "statement": "Schema collection object SHOULD be provided separately from the *dataset instance artifacts* that conform to the structure defined by that Schema collection object.",
+      "scope": "root",
+      "field": "Schema",
+      "check": "external",
+      "condition": "always",
+      "evidence": "Provider documentation, historical metadata/artifacts, or independently checked delivery facts are required; a supplied URL alone is not proof."
+    },
+    {
+      "rule_id": "META-Schema-012",
+      "requirement": "may",
+      "source": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/c67b95bd40e6fb43a57f74a53a615c4d6d3c118f/specification/metadata/schema/schema_overview.md#L20",
+      "statement": "Schema collection object MAY be provided through the structure and/or schema of the delivery mechanism (e.g., database tables).",
+      "scope": "root",
+      "field": "Schema",
+      "check": "optional",
+      "condition": "always"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+# Private, single-node storage for reproducible synthetic FOCUS demo files.
+# This has no replica redundancy: restore retained storage and receipt evidence
+# after a disaster. Do not rewrite missing published keys. It is not a billing archive.
+# Provision costtorch-garage-rpc out of band before applying this manifest.
+# Garage v2.4.1; pin the verified multi-platform index instead of a mutable tag.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: costtorch-garage-config
+  namespace: costtorch
+data:
+  garage.toml: |
+    metadata_dir = "/var/lib/garage/meta"
+    data_dir = "/var/lib/garage/data"
+    db_engine = "sqlite"
+    metadata_fsync = true
+    data_fsync = true
+    replication_factor = 1
+    consistency_mode = "consistent"
+    rpc_bind_addr = "127.0.0.1:3901"
+    rpc_public_addr = "127.0.0.1:3901"
+
+    [s3_api]
+    s3_region = "garage"
+    api_bind_addr = "0.0.0.0:3900"
+    advertise_endpoint = "http://costtorch-garage.costtorch.svc.cluster.local:3900"
+    advertise_path_style = true
+
+    [admin]
+    api_bind_addr = "0.0.0.0:3903"
+    metrics_require_token = true
+---
+# These choices contain environment-variable names, never credential values.
+# The API receives reader.json; only the publisher receives writer.json.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: costtorch-garage-profiles
+  namespace: costtorch
+data:
+  reader.json: |
+    [{
+      "id": "garage-demo",
+      "label": "Garage demo FOCUS files",
+      "endpoint": "http://costtorch-garage.costtorch.svc.cluster.local:3900",
+      "region": "garage",
+      "allow_http": true,
+      "path_style": true,
+      "allowed_buckets": ["costtorch-demo-focus"],
+      "credentials": {
+        "type": "environment",
+        "access_key_id_env": "COSTTORCH_GARAGE_READ_ACCESS_KEY_ID",
+        "secret_access_key_env": "COSTTORCH_GARAGE_READ_SECRET_ACCESS_KEY"
+      }
+    }]
+  writer.json: |
+    [{
+      "id": "garage-demo-writer",
+      "label": "Garage demo publisher",
+      "endpoint": "http://costtorch-garage.costtorch.svc.cluster.local:3900",
+      "region": "garage",
+      "allow_http": true,
+      "path_style": true,
+      "allowed_buckets": ["costtorch-demo-focus"],
+      "credentials": {
+        "type": "environment",
+        "access_key_id_env": "COSTTORCH_GARAGE_WRITE_ACCESS_KEY_ID",
+        "secret_access_key_env": "COSTTORCH_GARAGE_WRITE_SECRET_ACCESS_KEY"
+      }
+    }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: costtorch-garage
+  namespace: costtorch
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: costtorch-garage
+  ports:
+    - name: s3
+      port: 3900
+      targetPort: s3
+---
+# Governing StatefulSet identity; exposes no admin or RPC service ports.
+apiVersion: v1
+kind: Service
+metadata:
+  name: costtorch-garage-headless
+  namespace: costtorch
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: costtorch-garage
+  ports:
+    - name: s3
+      port: 3900
+      targetPort: s3
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: costtorch-garage
+  namespace: costtorch
+spec:
+  serviceName: costtorch-garage-headless
+  replicas: 1
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: costtorch-garage
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: costtorch-garage
+        app.kubernetes.io/component: demo-storage
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: garage
+          image: dxflrs/garage@sha256:9c96caa2612d3411acc5b0e6701fb238dbfba33e533a6d7d3d811a4b12d0d020
+          imagePullPolicy: IfNotPresent
+          command: ["/garage", "server", "--single-node"]
+          env:
+            - name: GARAGE_RPC_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: costtorch-garage-rpc
+                  key: RPC_SECRET
+          ports:
+            - name: s3
+              containerPort: 3900
+            - name: health
+              containerPort: 3903
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: health
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: health
+            periodSeconds: 5
+            timeoutSeconds: 3
+          # Process availability, independent of cluster/storage quorum.
+          livenessProbe:
+            tcpSocket:
+              port: s3
+            periodSeconds: 15
+            timeoutSeconds: 3
+          volumeMounts:
+            - name: config
+              mountPath: /etc/garage.toml
+              subPath: garage.toml
+              readOnly: true
+            - name: garage-data
+              mountPath: /var/lib/garage
+            - name: temporary
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: costtorch-garage-config
+        - name: temporary
+          emptyDir:
+            sizeLimit: 64Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: garage-data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        # Replace with your own StorageClass with reclaimPolicy: Retain.
+        storageClassName: retained-storage
+        resources:
+          requests:
+            storage: 20Gi
+---
+# Only namespace-local CostTorch readers and the daily publisher can reach S3.
+# RPC is loopback-only. Admin/health has no Service; kubelet probes remain local.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: costtorch-garage-private
+  namespace: costtorch
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: costtorch-garage
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: costtorch
+              app.kubernetes.io/component: api
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: costtorch
+              app.kubernetes.io/component: demo-publish-daily
+      ports:
+        - protocol: TCP
+          port: 3900
+  egress: []

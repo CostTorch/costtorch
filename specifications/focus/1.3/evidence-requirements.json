@@ -1,0 +1,1520 @@
+{
+  "description": "Reviewed classification of all 303 upstream rules with no executable Requirement. Mechanical gaps are not reclassified as missing external evidence. External evidence does not authorize a pass; typed source inputs must be checked. Permissions with embedded MUST clauses remain mechanical obligations.",
+  "rules": {
+    "DiscountHandling-A-001-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "All applicable discounts SHOULD be applied to each row they pertain to and SHOULD NOT be negated in a separate row."
+    },
+    "DiscountHandling-A-003-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "Multiple discounts MAY apply to a row, but they MUST apply to the entire charge covered by that row."
+    },
+    "DiscountHandling-A-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "If a discount only applies to a portion of a charge, then the discounted portion of the charge MUST be split into a separate row."
+    },
+    "DiscountHandling-A-006-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "Rows with a commitment discount applied to them MUST include a CommitmentDiscountId."
+    },
+    "DiscountHandling-A-007-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "If a service provider applies a discount that cannot be represented by a FOCUS column, they SHOULD include additional columns to identify the source of the discount."
+    },
+    "DiscountHandling-A-009-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "The BilledCost MUST be 0 for any row where the commitment covers the entire cost for the charge period."
+    },
+    "DiscountHandling-A-010-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "The EffectiveCost MUST include the portion of the amortized purchase cost that applies to this row."
+    },
+    "DiscountHandling-A-011-C": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "The sum of the EffectiveCost for all rows where CommitmentDiscountStatus is \"Used\" or \"Unused\" for each CommitmentDiscountId over the entire commitment period MUST be the same as the total BilledCost of the commitment discount."
+    },
+    "DiscountHandling-A-012-C": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "The CommitmentDiscountId and ResourceId MUST be set to the ID assigned to the commitment discount."
+    },
+    "DiscountHandling-A-013-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ChargeCategory MUST be set to \"Purchase\" on rows that represent a purchase of a commitment discount."
+    },
+    "DiscountHandling-A-014-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CommitmentDiscountStatus MUST be \"Used\" for ChargeCategory \"Usage\" rows that received a reduced price from a commitment."
+    },
+    "DiscountHandling-A-015-C": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "CommitmentDiscountId MUST be set to the ID assigned to the discount."
+    },
+    "DiscountHandling-A-016-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ResourceId MUST be set to the ID of the resource that received the discount."
+    },
+    "DiscountHandling-A-017-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "If a commitment is not fully utilized, the service provider MUST include a row that represents the unused portion of the commitment for that charge period."
+    },
+    "DiscountHandling-A-018-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "These rows MUST be represented with CommitmentDiscountStatus set to \"Unused\" and ChargeCategory set to \"Usage\"."
+    },
+    "DiscountHandling-A-019-C": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "Such rows MUST have their CommitmentDiscountId and ResourceId set to the ID assigned to the commitment discount."
+    },
+    "DiscountHandling-A-020-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "Credits that are applied after the fact MUST use a ChargeCategory of \"Credit\"."
+    },
+    "DateTimeFormat-A-001-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Date/time values MUST be in UTC (Coordinated Universal Time) to avoid ambiguity and ensure consistency across different time zones."
+    },
+    "DateTimeFormat-A-002-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Date/time values format MUST be aligned with ISO 8601 standard, which provides a globally recognized format for representing dates and times (see ISO 8601-1:2019 governing document for details)."
+    },
+    "DateTimeFormat-A-004-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Date/time values MUST Include the date and time components, separated with the letter \u2018T\u2019."
+    },
+    "DateTimeFormat-A-005-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Date/time values MUST Use two-digit hours (HH), minutes (mm), and seconds (ss)."
+    },
+    "DateTimeFormat-A-006-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Date/time values MUST End with the \u2018Z\u2019 indicator to denote UTC (Coordinated Universal Time)."
+    },
+    "DateTimeFormat-A-007-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Custom date/time-related columns SHOULD also follow the same formatting requirements."
+    },
+    "StringHandling-A-001-M": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "String values MUST be valid Unicode strings."
+    },
+    "StringHandling-A-002-O": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "Custom string value capturing columns SHOULD adopt the same requirements over time."
+    },
+    "StringHandling-A-003-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider/end-user string values and mutability policy, with historical versions where required.",
+      "normative_requirement": "String values MUST maintain the original casing, spacing, and other relevant consistency factors as specified by data generators and end-users."
+    },
+    "StringHandling-A-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "Charges to mutable entities (e.g., resource names) MUST be accurately reflected in corresponding charges incurred after the change."
+    },
+    "StringHandling-A-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "Charges to mutable entities MUST NOT alter charges incurred before the change, preserving data integrity and auditability for all charge records."
+    },
+    "StringHandling-A-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "Immutable string values that refer to the same entity (e.g., resource identifiers, region identifiers, etc.) MUST remain consistent and unchanged across all billing periods."
+    },
+    "StringHandling-A-007-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Empty strings and strings consisting solely of spaces SHOULD NOT be used in not-nullable string columns."
+    },
+    "StringHandling-A-008-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "When a record is provided after a change to a mutable string value and the ChargeClass is \u201cCorrection\u201d, the record MAY contain the altered value."
+    },
+    "NullHandling-A-001-C": {
+      "kind": "external_evidence",
+      "evidence": "Source null intent and transport/schema null encoding; a real zero or text value cannot be inferred to be a placeholder.",
+      "normative_requirement": "Columns MUST use NULL when there isn\u2019t a value that can be specified for a nullable column."
+    },
+    "NullHandling-A-002-M": {
+      "kind": "external_evidence",
+      "evidence": "Source null intent and transport/schema null encoding; a real zero or text value cannot be inferred to be a placeholder.",
+      "normative_requirement": "Columns MUST NOT use empty strings or placeholder values such as 0 for numeric columns or \u201cNot Applicable\u201d for string columns to represent a null or not having a value, regardless of whether the column allows nulls or not."
+    },
+    "JsonObjectFormat-A-001-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "JsonObjectFormat columns MUST contain a serialized JSON string, consistent with the ECMA 404 definition of an object."
+    },
+    "JsonObjectFormat-A-003-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Object keys MUST be unique within an object."
+    },
+    "JsonObjectFormat-A-004-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Object values MUST be one of the following types: number, string, `true`, `false`, array, object, or `null`."
+    },
+    "JsonObjectFormat-A-006-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Array elements MUST all use the same, consistent type."
+    },
+    "JsonObjectFormat-A-007-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Array elements MUST NOT be repeated."
+    },
+    "JsonObjectFormat-A-008-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Array elements MUST NOT be null."
+    },
+    "JsonObjectFormat-A-009-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "JsonObjectFormat columns MUST conform to all requirements of the corresponding column definition, which may specify or restrict the shape or contents of the Object."
+    },
+    "JsonObjectFormat-A-010-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "Data Generator-defined custom columns whose contents contain a JSON object MUST have their object schema documented by the data generator."
+    },
+    "JsonObjectFormat-A-011-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "JsonObjectFormat objects SHOULD NOT exceed 3 levels of nesting."
+    },
+    "KeyValueFormat-A-001-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Key-Value Format columns MUST contain a serialized JSON string, consistent with the ECMA 404 definition of an object."
+    },
+    "KeyValueFormat-A-002-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Keys in a key-value pair MUST be unique within an object."
+    },
+    "KeyValueFormat-A-003-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Values in a key-value pair MUST be one of the following types: number, string, true, false, or null."
+    },
+    "KeyValueFormat-A-004-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Values in a key-value pair MUST NOT be an object or an array."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-001-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "A FOCUS dataset MUST include the following columns when the data generator supports data generator-calculated split cost allocation: AllocatedMethodId, AllocatedResourceId, AllocatedResourceName, AllocatedTags."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-002-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "A FOCUS dataset SHOULD include the following column when the data generator supports data generator-calculated split cost allocation: AllocatedMethodDetails."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-003-C": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "Allocated charge records in a FOCUS dataset MUST sum up to the origin charge record for all aggregatable metric columns."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "For each allocated charge records in a FOCUS dataset, all dimension columns and non-aggregatable metric columns MUST match the values of the origin charge record."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "Allocated charge records MUST include the same keys and values present in the Tags column for the origin charge."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-006-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Allocated charge records MUST satisfy normative requirements for all columns."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-007-C": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "The method used for allocating origin charges to create allocated charges MUST be documented by the data generator and accessible to practitioners."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-008-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "A FOCUS dataset MAY contain records for concepts not related to resource usage, if documented in the split cost allocation method."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-009-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "A FOCUS dataset MAY contain records for the unused or unallocated usage from the origin charge as separate allocated charges, if it aligns to the data generator's documented allocation method."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-010-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "Allocated charge records MAY contain apportioned costs for the unused or unallocated usage from the origin charge, if it aligns to the data generator's documented allocation method."
+    },
+    "DataGeneratorCalculatedSplitCostAllocationHandling-A-011-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "Split cost allocation is RECOMMENDED to be applied to charges on an opt-in basis."
+    },
+    "InvoiceHandling-A-001-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "All costs that appear on any invoice issued to a BillingAccountId MUST be included in the FOCUS dataset."
+    },
+    "InvoiceHandling-A-002-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "If an invoice-level charge appears on a customer invoice but cannot be expressed using existing FOCUS columns, data generators MUST include provider-defined columns (e.g., x_ChargeSubType) to capture the non-FOCUS-defined details needed to support invoice charges reconciliation using the FOCUS dataset."
+    },
+    "InvoiceHandling-A-003-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "Informational line items that have zero monetary impact and are included solely for transparency MAY be excluded. Examples include: Tax exemption notifications, SLA credit details when the credit is already applied to the charged amount."
+    },
+    "InvoiceHandling-A-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "If such informational items are excluded, data generators MUST document this in their FOCUS implementation guide and ensure the sum of included charges still equals the invoice total."
+    },
+    "ColumnHandling-A-001-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Column IDs MUST use Pascal case."
+    },
+    "ColumnHandling-A-002-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Column IDs MUST NOT use abbreviations."
+    },
+    "ColumnHandling-A-003-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Column IDs MUST be alphanumeric with no special characters."
+    },
+    "ColumnHandling-A-004-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Column IDs SHOULD NOT use acronyms."
+    },
+    "ColumnHandling-A-005-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Column IDs SHOULD NOT exceed 50 characters to accommodate column length restrictions of various data repositories."
+    },
+    "ColumnHandling-A-006-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Columns that have an ID and a Name MUST have the Id or Name suffix in the Column ID."
+    },
+    "ColumnHandling-A-007-O": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Column display names MAY avoid the Name suffix if there are no other columns with the same name prefix."
+    },
+    "ColumnHandling-A-008-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Columns with the Category suffix MUST be normalized."
+    },
+    "ColumnHandling-A-010-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Custom columns MUST be prefixed with a consistent x_ prefix to identify them as external, custom columns and distinguish them from FOCUS columns to avoid conflicts in future releases."
+    },
+    "ColumnHandling-A-011-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Custom columns SHOULD follow the same rules listed above for FOCUS columns."
+    },
+    "ColumnHandling-A-012-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "All FOCUS columns SHOULD be first in the provided dataset."
+    },
+    "ColumnHandling-A-013-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Custom columns SHOULD be listed after all FOCUS columns and SHOULD NOT be intermixed."
+    },
+    "ColumnHandling-A-014-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "Columns MAY be sorted alphabetically, but custom columns SHOULD be after all FOCUS columns."
+    },
+    "ColumnHandling-A-015-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "Column display names MUST be consistent with their Column IDs, with spaces inserted between words (e.g., Column ID \"BillingAccountName\" and display name \"Billing Account Name\")."
+    },
+    "UnitFormat-A-001-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Units SHOULD be expressed as a single unit of measure adhering to one of the following three formats."
+    },
+    "UnitFormat-A-002-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Units MAY be expressed with a unit quantity or time interval. If a unit quantity or time interval is used, the unit quantity or time interval MUST be expressed as a whole number."
+    },
+    "UnitFormat-A-003-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Unit values and components of columns using the Unit Format MUST use a capitalization scheme that is consistent with the capitalization scheme used in this attribute if that term is listed in this section."
+    },
+    "UnitFormat-A-004-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Units SHOULD be composed of the list of recommended units listed in this section unless the unit value covers a dimension not listed in the recommended unit set, or if the unit covers a count-based unit distinct from recommended values in the count dimension listed in this section."
+    },
+    "NumericFormat-A-001-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Custom numeric value capturing columns SHOULD adopt the same format requirements over time."
+    },
+    "NumericFormat-A-002-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Columns with a Numeric value format MUST contain a single numeric value."
+    },
+    "NumericFormat-A-003-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Numeric values MUST be expressed as an integer value, a decimal value, or a value expressed in scientific notation."
+    },
+    "NumericFormat-A-004-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Fractional notation MUST NOT be used."
+    },
+    "NumericFormat-A-005-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Numeric values expressed using scientific notation MUST be expressed using E notation \"mEn\" with a real number m and an integer n indicating a value of \"m x 10^n\"."
+    },
+    "NumericFormat-A-006-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "The sign of the exponent MUST only be expressed as part of the exponent value if n is negative."
+    },
+    "NumericFormat-A-007-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Numeric values MUST NOT be expressed with mathematical symbols, functions, or operators."
+    },
+    "NumericFormat-A-008-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Numeric values MUST NOT contain qualifiers or additional characters (e.g., currency symbols, units of measure, etc.)."
+    },
+    "NumericFormat-A-009-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Numeric values MUST NOT contain commas or punctuation marks except for a single decimal point (\".\") if required to express a decimal value."
+    },
+    "NumericFormat-A-010-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Numeric values MUST NOT include a character to represent a sign for a positive value."
+    },
+    "NumericFormat-A-011-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "A negative sign (-) MUST indicate a negative value."
+    },
+    "NumericFormat-A-012-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Columns with a Numeric value format MUST present one of the following values as the \"Data type\" in the column definition."
+    },
+    "NumericFormat-A-013-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Providers SHOULD define precision and scale for Numeric Format columns using one of the following precision values in a data definition document that providers publish."
+    },
+    "CurrencyFormat-A-001-C": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "Currency-related columns MUST be represented as a three-letter alphabetic code as dictated in the governing document ISO 4217:2015 when the value is presented in national currency (e.g., USD, EUR)."
+    },
+    "CurrencyFormat-A-002-C": {
+      "kind": "external_evidence",
+      "evidence": "Explicit classification of each currency value as national or virtual, with the provider definition for virtual currencies.",
+      "normative_requirement": "Currency-related columns MUST conform to StringHandling requirements when the value is presented in virtual currency (e.g., credits, tokens)."
+    },
+    "CurrencyFormat-A-003-O": {
+      "kind": "external_evidence",
+      "evidence": "Explicit classification of each currency value as national or virtual, with the provider definition for virtual currencies.",
+      "normative_requirement": "Custom currency-related columns SHOULD also follow the same formatting requirements."
+    },
+    "CCT-ContractPeriodStart-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "ContractPeriodStart MUST be the inclusive start bound of the effective period of the contract."
+    },
+    "CCT-ContractCommitmentPeriodEnd-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "ContractCommitmentPeriodEnd MUST be the exclusive end bound of the effective period of the contract commitment."
+    },
+    "CCT-ContractCommitmentDescription-C-004-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ContractCommitmentDescription maximum length SHOULD be provided in the corresponding FOCUS Metadata Schema."
+    },
+    "CCT-ContractCommitmentCost-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "ContractCommitmentCost MUST be denominated in the BillingCurrency."
+    },
+    "CCT-BillingCurrency-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "BillingCurrency MUST match the currency used in the invoice generated by the invoice issuer."
+    },
+    "CCT-ContractPeriodEnd-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "ContractPeriodEnd MUST be the exclusive end bound of the effective period of the contract."
+    },
+    "CCT-ContractId-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "ContractId MUST be a unique identifier within the service provider."
+    },
+    "CCT-ContractId-C-006-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ContractId SHOULD be a fully-qualified identifier."
+    },
+    "CCT-ContractCommitmentPeriodStart-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "ContractCommitmentPeriodStart MUST be the inclusive start bound of the effective period of the contract commitment."
+    },
+    "CCT-ContractCommitmentId-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "ContractCommitmentId MUST be a unique identifier within the service provider."
+    },
+    "CCT-ContractCommitmentId-C-006-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ContractCommitmentId SHOULD be a fully-qualified identifier."
+    },
+    "CCT-ContractCommitmentId-C-008-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "ContractCommitmentId MAY be equal to ContractId."
+    },
+    "CCT-ContractCommitmentType-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ContractCommitmentType MUST be a consistent, readable display value."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-005-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Allocation property key MUST match the spelling and casing specified for the FOCUS-defined property."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-006-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Allocation property value MUST be of the type specified for that property."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-007-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Allocation properties MUST adhere to additional normative requirements specific to that property."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-008-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "Data generator-defined allocation properties MAY be included in \"Elements\"."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-010-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "AllocatedMethodDetails root object MAY contain additional data generator-defined items, in addition to \"Elements\"."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-014-M": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "Values for all \"AllocatedRatio\" properties across all allocated charges related to a single origin charge MUST sum up to 1 (100%)."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-017-M": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "Values for \"UsageUnit\" MUST capture the unit or component of data generator's documented AllocationMethod that was used to determine the \"AllocatedRatio\" value."
+    },
+    "CAU-AllocatedMethodDetailsObject-O-022-O": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "Values for \"UsageQuantity\" SHOULD capture the quantity or volume of the \"UsageUnit\" measured by the data generator that was used to determine the \"AllocatedRatio\" value."
+    },
+    "CAU-ContractAppliedObject-O-002-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "ContractApplied root object MAY contain custom objects, in addition to \"Elements\"."
+    },
+    "CAU-ContractAppliedObject-O-005-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "\"Elements\" objects MUST contain key-value pairs (contract application properties)."
+    },
+    "CAU-ContractAppliedObject-O-006-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Contract application property keys SHOULD conform to PascalCase format."
+    },
+    "CAU-ContractAppliedObject-O-008-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "\"Elements\" objects MAY contain custom key-value pairs, representing additional datapoints provided by the data generator."
+    },
+    "CAU-ContractAppliedObject-O-011-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "Contract application property custom key-value pairs MUST be documented by the type generator."
+    },
+    "CAU-ContractAppliedObject-O-012-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Contract application property custom key-value pairs MUST NOT be nested."
+    },
+    "CAU-ContractAppliedObject-O-014-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Contract application property key MUST match the spelling and casing specified for the FOCUS-defined property."
+    },
+    "CAU-ContractAppliedObject-O-015-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Contract application property value MUST be of the type specified for that property."
+    },
+    "CAU-ContractAppliedObject-O-016-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Contract application property MUST adhere to additional normative requirements specific to that property."
+    },
+    "CAU-ContractAppliedObject-O-023-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "\"ContractId\" MUST be null when a *charge* is not related to a *contract commitment*."
+    },
+    "CAU-ContractAppliedObject-O-024-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "\"ContractId\" MUST NOT be null when a *charge* is related to a *contract commitment*."
+    },
+    "CAU-ContractAppliedObject-O-026-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "\"ContractId\" MUST be a unique identifier within the service provider."
+    },
+    "CAU-ContractAppliedObject-O-027-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "\"ContractId\" SHOULD be a fully-qualified identifier."
+    },
+    "CAU-ContractAppliedObject-O-033-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "\"ContractCommitmentId\" MUST be null when a *charge* is not related to a *contract commitment*."
+    },
+    "CAU-ContractAppliedObject-O-034-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "\"ContractCommitmentId\" MUST NOT be null when a *charge* is related to a *contract commitment*."
+    },
+    "CAU-ContractAppliedObject-O-036-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "\"ContractCommitmentId\" MUST be a unique identifier within the service provider."
+    },
+    "CAU-ContractAppliedObject-O-037-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "\"ContractCommitmentId\" SHOULD be a fully-qualified identifier."
+    },
+    "CAU-ContractAppliedObject-O-040-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "\"ContractCommitmentId\" MAY be equal to \"ContractId\"."
+    },
+    "CAU-ContractAppliedObject-O-047-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "\"ContractCommitmentAppliedCost\" MAY be null in all other cases."
+    },
+    "CAU-ContractAppliedObject-O-049-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "\"ContractCommitmentAppliedCost\" MUST be denominated in the BillingCurrency."
+    },
+    "CAU-ContractAppliedObject-O-056-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "\"ContractCommitmentAppliedQuantity\" MAY be null in all other cases."
+    },
+    "CAU-ContractAppliedObject-O-058-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "\"ContractCommitmentAppliedQuantity\" MUST be denominated in the \"ContractCommitmentAppliedUnit\"."
+    },
+    "CAU-AllocatedResourceName-C-006-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "AllocatedResourceName MAY duplicate AllocatedResourceId when a separate display name is not applicable."
+    },
+    "CAU-CapacityReservationStatus-C-007-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CapacityReservationStatus MUST be \"Unused\" when the charge represents the unused portion of a capacity reservation."
+    },
+    "CAU-CapacityReservationStatus-C-008-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CapacityReservationStatus MUST be \"Used\" when the charge represents the used portion of a capacity reservation."
+    },
+    "CAU-PricingCategory-C-005-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "PricingCategory MAY be null in all other cases."
+    },
+    "CAU-PricingCategory-C-008-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "PricingCategory MUST be \"Standard\" when pricing is predetermined at the agreed upon rate for the billing account."
+    },
+    "CAU-PricingCategory-C-009-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "PricingCategory MUST be \"Committed\" when the charge is subject to an existing commitment discount and is not the purchase of the commitment discount."
+    },
+    "CAU-PricingCategory-C-010-C": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "PricingCategory MUST be \"Dynamic\" when pricing is determined by the service provider and may change over time, regardless of predetermined agreement pricing."
+    },
+    "CAU-PricingCategory-C-011-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "PricingCategory MUST be \"Other\" when there is a pricing model but none of the allowed values apply."
+    },
+    "CAU-RegionId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "RegionId MUST NOT be null when a resource or service is operated in or managed from a distinct region."
+    },
+    "CAU-RegionId-C-005-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "RegionId MAY be null when a resource or service is not operated in or managed from a distinct region."
+    },
+    "CAU-CapacityReservationId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CapacityReservationId MUST be null when a charge is not related to a capacity reservation."
+    },
+    "CAU-CapacityReservationId-C-006-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CapacityReservationId SHOULD NOT be null when a charge is related to a capacity reservation."
+    },
+    "CAU-CapacityReservationId-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "CapacityReservationId MUST be a unique identifier within the service provider."
+    },
+    "CAU-CapacityReservationId-C-009-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "CapacityReservationId SHOULD be a fully-qualified identifier."
+    },
+    "CAU-CommitmentDiscountId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CommitmentDiscountId MUST be null when a charge is not related to a commitment discount."
+    },
+    "CAU-CommitmentDiscountId-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CommitmentDiscountId MUST NOT be null when a charge is related to a commitment discount."
+    },
+    "CAU-CommitmentDiscountId-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "CommitmentDiscountId MUST be a unique identifier within the service provider."
+    },
+    "CAU-CommitmentDiscountId-C-008-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "CommitmentDiscountId SHOULD be a fully-qualified identifier."
+    },
+    "CAU-CommitmentDiscountUnit-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "CommitmentDiscountUnit MUST remain consistent over time for a given CommitmentDiscountId."
+    },
+    "CAU-CommitmentDiscountUnit-C-009-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "CommitmentDiscountUnit MUST represent the unit used to measure the commitment discount."
+    },
+    "CAU-CommitmentDiscountUnit-C-010-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "When accounting for commitment discount flexibility, the CommitmentDiscountUnit value SHOULD reflect this consideration."
+    },
+    "CAU-HostProviderName-C-004-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "HostProviderName MAY be NULL when the associated ServiceName does not involve deployment on any underlying infrastructure (e.g., professional services, software licenses)."
+    },
+    "CAU-HostProviderName-C-005-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "HostProviderName MAY be NULL when the information about the entity providing the underlying infrastructure cannot be uniquely determined (e.g., when the ChargeCategory is \"Tax\" or \"Adjustment\")."
+    },
+    "CAU-HostProviderName-C-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "HostProviderName MUST NOT be null in all other cases."
+    },
+    "CAU-HostProviderName-C-008-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "HostProviderName MUST reflect the name of the host provider when explicitly selected by the customer."
+    },
+    "CAU-HostProviderName-C-009-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "HostProviderName MUST reflect the name of the host provider when the service provider exposes the underlying hosting provider."
+    },
+    "CAU-HostProviderName-C-010-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "HostProviderName MUST equal ServiceProviderName in all other cases."
+    },
+    "CAU-PricingUnit-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "PricingUnit MUST be semantically equal to the corresponding pricing measurement unit provided in provider-published price list."
+    },
+    "CAU-PricingUnit-C-009-C": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "PricingUnit MUST be semantically equal to the corresponding pricing measurement unit provided in invoice, when the invoice includes a pricing measurement unit."
+    },
+    "CAU-ChargeClass-C-003-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ChargeClass MUST be null when the row does not represent a correction or when it represents a correction within the current billing period."
+    },
+    "CAU-ChargeClass-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "ChargeClass MUST NOT be null when the row represents a correction to a previously invoiced billing period."
+    },
+    "CAU-PricingQuantity-C-006-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "PricingQuantity MAY be null in all other cases."
+    },
+    "CAU-PricingQuantity-C-009-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "The product of PricingQuantity and a unit price (e.g., ContractedUnitPrice) MUST match the corresponding cost metric (e.g., ContractedCost) when the unit price is not null and ChargeClass is not \"Correction\"."
+    },
+    "CAU-PricingQuantity-C-010-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Discrepancies in PricingQuantity, unit prices (e.g., ContractedUnitPrice), or costs (e.g., ContractedCost) MAY exist when ChargeClass is \"Correction\"."
+    },
+    "CAU-PricingQuantity-C-013-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Cost metric (e.g., ContractedCost) MUST equal the product of the corresponding unit price (e.g., ContractedUnitPrice) and PricingQuantity when the unit price is not null and PricingQuantity is not null."
+    },
+    "CAU-AllocatedResourceId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AllocatedResourceId MUST be null when a *charge* is not related to a data generator-calculated split cost allocation."
+    },
+    "CAU-AllocatedResourceId-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AllocatedResourceId MUST be null when a *charge* represents the unallocated portion of the origin *charge* after split cost allocation."
+    },
+    "CAU-AllocatedResourceId-C-006-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AllocatedResourceId MUST NOT be null when a *charge* represents the allocated portion of the origin *charge*."
+    },
+    "CAU-AllocatedResourceId-C-008-O": {
+      "kind": "external_evidence",
+      "evidence": "Source allocated-resource entity identities within each ResourceId and ChargePeriod namespace. Repeated billing rows for the same entity do not violate identifier uniqueness, so row duplication cannot decide this rule.",
+      "normative_requirement": "AllocatedResourceId SHOULD be a locally unique identifier within the associated ResourceId and ChargePeriod."
+    },
+    "CAU-AllocatedResourceId-C-009-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "AllocatedResourceId MAY NOT be unique across ResourceId or ChargePeriod values."
+    },
+    "CAU-BillingPeriodEnd-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "BillingPeriodEnd MUST be the exclusive end bound of the billing period."
+    },
+    "CAU-Tags-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Tags MUST include all user-defined and provider-defined tags."
+    },
+    "CAU-Tags-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Tags MUST only include finalized tags."
+    },
+    "CAU-Tags-C-006-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Tags SHOULD include tag keys with corresponding non-null values for a given resource."
+    },
+    "CAU-Tags-C-007-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "Tags MAY include tag keys with a null value for a given *resource* depending on the data generator's tag finalization process."
+    },
+    "CAU-Tags-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Tag keys that do not support corresponding values, MUST have a corresponding true (boolean) value set."
+    },
+    "CAU-Tags-C-009-O": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator SHOULD publish tag finalization methods and semantics within their respective documentation."
+    },
+    "CAU-Tags-C-010-C": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator MUST NOT alter tag values unless applying true (boolean) to valueless tags."
+    },
+    "CAU-Tags-C-012-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Provider-defined tag keys MUST be prefixed with a predetermined, provider-specified tag key prefix that is unique to each corresponding provider-specified tag scheme."
+    },
+    "CAU-Tags-C-013-O": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator SHOULD publish all provider-specified tag key prefixes within their respective documentation."
+    },
+    "CAU-Tags-C-015-C": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator MUST prefix all but one user-defined tag scheme with a predetermined, provider-specified tag key prefix that is unique to each corresponding user-defined tag scheme when the data generator has more than one user-defined tag scheme."
+    },
+    "CAU-Tags-C-016-C": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator MUST NOT prefix tag keys when the data generator has only one user-defined tag scheme."
+    },
+    "CAU-Tags-C-017-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator MUST NOT allow reserved tag key prefixes to be used as prefixes for any user-defined tag keys within a prefixless user-defined tag scheme."
+    },
+    "CAU-EffectiveCost-C-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "EffectiveCost MUST be denominated in the BillingCurrency."
+    },
+    "CAU-EffectiveCost-C-007-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "The sum of EffectiveCost in a given billing period MAY differ from the sum of the invoices received for the same billing period for a billing account."
+    },
+    "CAU-EffectiveCost-C-009-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "EffectiveCost of a charge calculated based on other charges (e.g., when the ChargeCategory is \"Tax\") MUST be calculated based on the EffectiveCost of those related charges."
+    },
+    "CAU-EffectiveCost-C-010-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "EffectiveCost of a charge unrelated to other charges (e.g., when the ChargeCategory is \"Credit\") MUST match the BilledCost."
+    },
+    "CAU-EffectiveCost-C-012-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "The sum of EffectiveCost where ChargeCategory is \"Usage\" MUST equal the sum of BilledCost where ChargeCategory is \"Purchase\"."
+    },
+    "CAU-EffectiveCost-C-013-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "The sum of EffectiveCost where ChargeCategory is \"Usage\" MUST equal the sum of EffectiveCost where ChargeCategory is \"Usage\" and CommitmentDiscountStatus is \"Used\", plus the sum of EffectiveCost where ChargeCategory is \"Usage\" and CommitmentDiscountStatus is \"Unused\"."
+    },
+    "CAU-BillingCurrency-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "BillingCurrency MUST match the currency used in the invoice generated by the invoice issuer."
+    },
+    "CAU-SkuPriceId-C-006-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "SkuPriceId MAY be null in all other cases."
+    },
+    "CAU-SkuPriceId-C-009-M": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "SkuPriceId MUST remain consistent over time."
+    },
+    "CAU-SkuPriceId-C-010-M": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "SkuPriceId MUST remain consistent across billing accounts or contracts."
+    },
+    "CAU-SkuPriceId-C-012-C": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceId MUST be associated with a given resource or service when ChargeCategory is \"Usage\" or \"Purchase\"."
+    },
+    "CAU-SkuPriceId-C-013-M": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceId MUST reference a SKU Price in a provider-supplied price list, enabling the lookup of detailed information about the SKU Price."
+    },
+    "CAU-SkuPriceId-C-014-C": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceId MUST support the lookup of the ListUnitPrice when the provider publishes unit prices exclusive of discounts."
+    },
+    "CAU-SkuPriceId-C-015-C": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceId MUST support the verification of the given ContractedUnitPrice when the provider supports negotiated pricing concepts."
+    },
+    "CAU-SkuMeter-C-006-O": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "SkuMeter SHOULD remain consistent over time for a given SkuId."
+    },
+    "CAU-SubAccountId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "SubAccountId MUST be null when a charge is not related to a sub account."
+    },
+    "CAU-SubAccountId-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "SubAccountId MUST NOT be null when a charge is related to a sub account."
+    },
+    "CAU-AllocatedMethodDetails-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AllocatedMethodDetails MUST be null when a charge is not related to a data generator-calculated split cost allocation."
+    },
+    "CAU-AllocatedMethodDetails-C-006-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AllocatedMethodDetails SHOULD NOT be null when a charge is related to a data generator-calculated split cost allocation."
+    },
+    "CAU-AllocatedMethodId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AllocatedMethodId MUST be null when a *charge* is not related to a data generator-calculated split cost allocation."
+    },
+    "CAU-AllocatedMethodId-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AllocatedMethodId MUST NOT be null when a *charge* is related to a data generator-calculated split cost allocation."
+    },
+    "CAU-AllocatedMethodId-C-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Origin-charge lineage, original values, allocation method and the complete set of allocated rows for each origin.",
+      "normative_requirement": "Data generator documentation of a split cost allocation method MUST make reference to a single AllocatedMethodId value."
+    },
+    "CAU-ChargePeriodEnd-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "ChargePeriodEnd MUST be the exclusive end bound of the effective period of the charge."
+    },
+    "CAU-BilledCost-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "BilledCost MUST be 0 for charges where payments are received by a third party (e.g., marketplace transactions)."
+    },
+    "CAU-BilledCost-C-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "BilledCost MUST be denominated in the BillingCurrency."
+    },
+    "CAU-BilledCost-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "The sum of the BilledCost for a given InvoiceId MUST match the sum of the payable amount provided in the corresponding invoice with the same id generated by the InvoiceIssuerName."
+    },
+    "CAU-ChargeDescription-C-004-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ChargeDescription maximum length SHOULD be provided in the corresponding FOCUS Metadata Schema."
+    },
+    "CAU-PricingCurrencyListUnitPrice-C-006-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "PricingCurrencyListUnitPrice MAY be null in all other cases."
+    },
+    "CAU-PricingCurrencyListUnitPrice-C-009-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "PricingCurrencyListUnitPrice MUST be denominated in the PricingCurrency."
+    },
+    "CAU-PricingCurrencyListUnitPrice-C-010-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Discrepancies in PricingCurrencyListUnitPrice, ListCost, or PricingQuantity MAY be addressed independently when ChargeClass is \"Correction\"."
+    },
+    "CAU-AllocatedTags-C-003-C": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "AllocatedTags MUST be null when a *charge* is not related to a data generator-calculated split cost allocation."
+    },
+    "CAU-AllocatedTags-C-006-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "AllocatedTags MUST NOT include resource tags already present in Tags."
+    },
+    "CAU-AllocatedTags-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "AllocatedTags MUST include all applicable user-defined and data generator-defined tags for the AllocatedResourceId."
+    },
+    "CAU-AllocatedTags-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Tag keys that do not support corresponding values MUST have a corresponding true (boolean) value set."
+    },
+    "CAU-AllocatedTags-C-009-C": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator MUST NOT alter tag values unless applying true (boolean) to valueless tags."
+    },
+    "CAU-AllocatedTags-C-011-M": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator-defined tag keys MUST be prefixed with a predetermined, data generator-specified tag key prefix that is unique to each corresponding provider-specified tag scheme."
+    },
+    "CAU-AllocatedTags-C-012-O": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator SHOULD publish all data generator-specified tag key prefixes within their respective documentation."
+    },
+    "CAU-AllocatedTags-C-014-C": {
+      "kind": "external_evidence",
+      "evidence": "Original provider and user tag records, scheme ownership/prefixes, valueless-tag semantics and finalization policy.",
+      "normative_requirement": "Data generator MUST prefix all user-defined tags scheme with a predetermined, data generator-specified tag key prefix that is unique to each corresponding user-defined tag scheme when the data generator has more than one user-defined tag scheme."
+    },
+    "CAU-CommitmentDiscountName-C-006-C": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "CommitmentDiscountName MUST NOT be null when a display name can be assigned to a commitment discount."
+    },
+    "CAU-CommitmentDiscountName-C-007-C": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "CommitmentDiscountName MAY be null when a display name cannot be assigned to a commitment discount."
+    },
+    "CAU-ContractedUnitPrice-C-007-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "ContractedUnitPrice MAY be null in all other cases."
+    },
+    "CAU-ContractedUnitPrice-C-010-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "ContractedUnitPrice MUST be denominated in the BillingCurrency."
+    },
+    "CAU-ContractedUnitPrice-C-012-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Discrepancies in ContractedUnitPrice, ContractedCost, or PricingQuantity MAY exist when ChargeClass is \"Correction\"."
+    },
+    "CAU-ResourceName-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ResourceName MUST be null when ResourceId is null or when the resource does not have an assigned display name."
+    },
+    "CAU-ResourceName-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ResourceName MUST NOT be null when ResourceId is not null and the resource has an assigned display name."
+    },
+    "CAU-ResourceName-C-006-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ResourceName MUST NOT duplicate ResourceId when the resource is not provisioned interactively or only has a system-generated ResourceId."
+    },
+    "CAU-ListCost-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "ListCost MUST be denominated in the BillingCurrency."
+    },
+    "CAU-ListCost-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ListCost of a charge calculated based on other charges (e.g., when the ChargeCategory is \"Tax\") MUST be calculated based on the ListCost of those related charges."
+    },
+    "CAU-ListCost-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ListCost of a charge unrelated to other charges (e.g., when the ChargeCategory is \"Credit\") MUST match the BilledCost."
+    },
+    "CAU-ListCost-C-010-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Discrepancies in ListCost, ListUnitPrice, or PricingQuantity MAY exist when ChargeClass is \"Correction\"."
+    },
+    "CAU-PricingCurrencyEffectiveCost-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "PricingCurrencyEffectiveCost MUST be 0 in the event of prepaid purchases or purchases that are applicable to previous usage."
+    },
+    "CAU-PricingCurrencyEffectiveCost-C-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "PricingCurrencyEffectiveCost MUST be denominated in the PricingCurrency."
+    },
+    "CAU-ListUnitPrice-C-009-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "ListUnitPrice MUST be denominated in the BillingCurrency."
+    },
+    "CAU-ListUnitPrice-C-011-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Discrepancies in ListUnitPrice, ListCost, or PricingQuantity MAY exist when ChargeClass is \"Correction\"."
+    },
+    "CAU-BillingAccountId-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "BillingAccountId MUST be a unique identifier within an invoice issuer."
+    },
+    "CAU-BillingAccountId-C-005-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "BillingAccountId SHOULD be a fully-qualified identifier."
+    },
+    "CAU-ChargePeriodStart-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "ChargePeriodStart MUST be the inclusive start bound of the effective period of the charge."
+    },
+    "CAU-SkuId-C-006-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "SkuId MAY be null in all other cases."
+    },
+    "CAU-SkuId-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "SkuId MUST remain consistent across billing accounts or contracts."
+    },
+    "CAU-SkuId-C-009-M": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuId MUST remain consistent across PricingCategory values."
+    },
+    "CAU-SkuId-C-010-M": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuId MUST remain consistent regardless of any other factors that might impact the price but do not affect the functionality of the SKU."
+    },
+    "CAU-SkuId-C-011-C": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuId MUST be associated with a given resource or service when ChargeCategory is \"Usage\" or \"Purchase\"."
+    },
+    "CAU-SkuId-C-012-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "SkuId MAY equal SkuPriceId."
+    },
+    "CAU-ConsumedQuantity-C-008-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "ConsumedQuantity MUST be a valid decimal value when not null."
+    },
+    "CAU-CommitmentDiscountQuantity-C-009-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "CommitmentDiscountQuantity MUST be a valid decimal value when not null."
+    },
+    "CAU-CommitmentDiscountQuantity-C-011-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CommitmentDiscountQuantity MUST be the quantity of CommitmentDiscountUnit, paid fully or partially upfront, that is eligible for consumption over the commitment discount's term when ChargeFrequency is \"One-Time\"."
+    },
+    "CAU-CommitmentDiscountQuantity-C-012-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CommitmentDiscountQuantity MUST be the quantity of CommitmentDiscountUnit that is eligible for consumption for each charge period that corresponds with the purchase when ChargeFrequency is \"Recurring\"."
+    },
+    "CAU-CommitmentDiscountQuantity-C-014-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CommitmentDiscountQuantity MUST be the metered quantity of CommitmentDiscountUnit that is consumed in a given charge period when CommitmentDiscountStatus is \"Used\"."
+    },
+    "CAU-CommitmentDiscountQuantity-C-015-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "CommitmentDiscountQuantity MUST be the remaining, unused quantity of CommitmentDiscountUnit in a given charge period when CommitmentDiscountStatus is \"Unused\"."
+    },
+    "CAU-ServiceName-C-006-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ServiceName MUST be associated with the ServiceCategory \"Other\" when no suitable ServiceCategory is available."
+    },
+    "CAU-ServiceName-C-009-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ServiceName SHOULD be associated with the ServiceSubcategory \"Other\" when no suitable ServiceSubcategory is available."
+    },
+    "CAU-BillingPeriodStart-C-004-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative contract or billing/charge period boundaries and their inclusivity semantics.",
+      "normative_requirement": "BillingPeriodStart MUST be the inclusive start bound of the billing period."
+    },
+    "CAU-BillingAccountType-C-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "BillingAccountType MUST be a consistent, readable display value."
+    },
+    "CAU-ContractApplied-C-002-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ContractApplied MUST NOT be null when one or more *contract commitments* are applied to the *charge*."
+    },
+    "CAU-InvoiceId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "InvoiceId MUST be null when the charge is not associated either with an invoice or with a pre-generated provisional invoice."
+    },
+    "CAU-InvoiceId-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "InvoiceId MUST NOT be null when the charge is associated with either an issued invoice or a pre-generated provisional invoice."
+    },
+    "CAU-InvoiceId-C-006-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "InvoiceId MAY be generated prior to an invoice being issued."
+    },
+    "CAU-InvoiceId-C-007-C": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "InvoiceId MUST be associated with the related charge and BillingAccountId when a pre-generated invoice or provisional invoice exists."
+    },
+    "CAU-InvoiceId-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Issued or provisional invoice records, their account/issuer identity, amounts, currencies and complete line-item scope.",
+      "normative_requirement": "The sum of BilledCost for a given InvoiceId MUST match the sum of the payable amount provided in the corresponding invoice with the same id generated by the InvoiceIssuerName."
+    },
+    "CAU-PricingCurrencyContractedUnitPrice-C-004-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "PricingCurrencyContractedUnitPrice MUST be null when ChargeCategory is \"Tax\"."
+    },
+    "CAU-PricingCurrencyContractedUnitPrice-C-005-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "PricingCurrencyContractedUnitPrice MUST NOT be null when ChargeCategory is \"Usage\" or \"Purchase\" and ChargeClass is not \"Correction\"."
+    },
+    "CAU-PricingCurrencyContractedUnitPrice-C-006-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "PricingCurrencyContractedUnitPrice MAY be null in all other cases."
+    },
+    "CAU-PricingCurrencyContractedUnitPrice-C-008-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "PricingCurrencyContractedUnitPrice MUST be a non-negative decimal value."
+    },
+    "CAU-PricingCurrencyContractedUnitPrice-C-009-C": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "PricingCurrencyContractedUnitPrice MUST be denominated in the PricingCurrency."
+    },
+    "CAU-PricingCurrencyContractedUnitPrice-C-010-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Discrepancies in PricingCurrencyContractedUnitPrice, ContractedCost, or PricingQuantity MAY exist when ChargeClass is \"Correction\"."
+    },
+    "CAU-AvailabilityZone-C-003-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "AvailabilityZone MUST be null when a charge is not specific to an availability zone."
+    },
+    "CAU-ResourceId-C-004-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ResourceId MUST be null when a charge is not related to a resource."
+    },
+    "CAU-ResourceId-C-005-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ResourceId MUST NOT be null when a charge is related to a resource."
+    },
+    "CAU-ResourceId-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider source entity registry, namespace and identifier assignment history; repeated records alone do not establish identity uniqueness.",
+      "normative_requirement": "ResourceId MUST be a unique identifier within the service provider."
+    },
+    "CAU-ResourceId-C-008-O": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "ResourceId SHOULD be a fully-qualified identifier."
+    },
+    "CAU-ContractedCost-C-005-M": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "ContractedCost MUST be denominated in the BillingCurrency."
+    },
+    "CAU-ContractedCost-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ContractedCost of a charge calculated based on other charges (e.g., when the ChargeCategory is \"Tax\") MUST be calculated based on the ContractedCost of those related charges."
+    },
+    "CAU-ContractedCost-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "ContractedCost of a charge unrelated to other charges (e.g., when the ChargeCategory is \"Credit\") MUST match the BilledCost."
+    },
+    "CAU-ContractedCost-C-009-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "The product of ContractedUnitPrice and PricingQuantity MUST match the ContractedCost when ContractedUnitPrice is not null, PricingQuantity is not null, and ChargeClass is not \"Correction\"."
+    },
+    "CAU-ContractedCost-C-010-C": {
+      "kind": "removed",
+      "evidence": "Upstream historical rule removed in FOCUS1.3; inventoried as NotApplicable, not enforced.",
+      "normative_requirement": "Discrepancies in ContractedCost, ContractedUnitPrice, or PricingQuantity MAY exist when ChargeClass is \"Correction\"."
+    },
+    "CAU-SkuPriceDetails-C-002-O": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "SkuPriceDetails property keys SHOULD conform to PascalCase format."
+    },
+    "CAU-SkuPriceDetails-C-007-M": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceDetails MUST be associated with a given SkuPriceId."
+    },
+    "CAU-SkuPriceDetails-C-008-M": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceDetails MUST NOT include properties that are not applicable to the corresponding SkuPriceId."
+    },
+    "CAU-SkuPriceDetails-C-009-O": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceDetails SHOULD include all FOCUS-defined SKU Price properties listed below that are applicable to the corresponding SkuPriceId."
+    },
+    "CAU-SkuPriceDetails-C-010-C": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceDetails MUST include the FOCUS-defined SKU Price property when an equivalent property is included as a custom property."
+    },
+    "CAU-SkuPriceDetails-C-011-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "SkuPriceDetails MAY include properties that are already captured in other dedicated columns."
+    },
+    "CAU-SkuPriceDetails-C-013-O": {
+      "kind": "external_evidence",
+      "evidence": "Complete versioned source history and entity identity across the specified time, account, or commitment scope.",
+      "normative_requirement": "Existing SkuPriceDetails properties SHOULD remain consistent over time."
+    },
+    "CAU-SkuPriceDetails-C-014-O": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "Existing SkuPriceDetails properties SHOULD NOT be removed."
+    },
+    "CAU-SkuPriceDetails-C-015-O": {
+      "kind": "permission",
+      "evidence": "A permission alone does not impose an obligation.",
+      "normative_requirement": "Additional SkuPriceDetails properties MAY be added over time."
+    },
+    "CAU-SkuPriceDetails-C-016-O": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "Property key SHOULD remain consistent across comparable SKUs having that property, and the values for this key SHOULD remain in a consistent format."
+    },
+    "CAU-SkuPriceDetails-C-017-C": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Property key MUST begin with the string \"x_\" unless it is a FOCUS-defined property."
+    },
+    "CAU-SkuPriceDetails-C-018-C": {
+      "kind": "external_evidence",
+      "evidence": "Authoritative charge-level source semantics: relationship, purchase/discount intent, coverage or classification stated by this requirement; the dataset columns do not establish these facts independently.",
+      "normative_requirement": "Property value MUST represent the value for a single PricingUnit when the property holds a numeric value."
+    },
+    "CAU-SkuPriceDetails-C-020-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Property key MUST match the spelling and casing specified for the FOCUS-defined property."
+    },
+    "CAU-SkuPriceDetails-C-021-M": {
+      "kind": "mechanical",
+      "evidence": "Raw dataset values and declared capabilities; an absent implementation must remain Unsupported.",
+      "normative_requirement": "Property value MUST be of the type specified for that property."
+    },
+    "CAU-SkuPriceDetails-C-022-C": {
+      "kind": "external_evidence",
+      "evidence": "Source monetary denomination or measurement definition associating each value with its declared currency or unit.",
+      "normative_requirement": "Property value MUST represent the value for a single PricingUnit, denominated in the unit of measure specified for that property when the property holds a numeric value."
+    },
+    "CAU-SkuPriceDetails-C-023-C": {
+      "kind": "external_evidence",
+      "evidence": "Versioned provider price catalog and SKU property/identifier semantics, including pricing agreements where applicable.",
+      "normative_requirement": "SkuPriceDetails SHOULD include all custom SKU Price properties that are applicable to the corresponding SkuPriceId when there is no equivalent FOCUS-defined property."
+    },
+    "CAU-SubAccountType-C-006-M": {
+      "kind": "external_evidence",
+      "evidence": "Provider documentation or metadata declaring this field meaning, naming policy and schema.",
+      "normative_requirement": "SubAccountType MUST be a consistent, readable display value."
+    }
+  }
+}
