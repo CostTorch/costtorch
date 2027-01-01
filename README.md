@@ -1,37 +1,24 @@
 # CostTorch
 
-[Documentation](https://docs.costtorch.dev/) · [Glossary](https://docs.costtorch.dev/glossary.html) · [Website](https://costtorch.dev/)
+CostTorch is a self-hosted cloud cost explorer. Import billing data into PostgreSQL®, compare spend across providers, and trace a total back to the rows that contributed to it. Use the web interface, HTTP API, or CLI.
 
-CostTorch is an open-source, self-hosted cloud cost explorer built on PostgreSQL® and the [FinOps Open Cost and Usage Specification (FOCUS™)](https://focus.finops.org/).
+CostTorch reads [FinOps Open Cost and Usage Specification (FOCUS™)](https://focus.finops.org/) 1.0–1.5 exports from local files and S3-compatible storage. The CLI accepts CSV and JSON Lines, including gzip files. Convert provider-native exports to FOCUS before you import them. [Dataset support and validation limits](docs/reference/focus-validation.md) vary by version.
 
-Import FOCUS cost and usage data from files or S3-compatible storage, explore spend by dimension, and trace results back to deliveries. CostTorch includes a CLI, API and web UI.
+## Get started
 
-## Quick Start
+- **[Explore sample costs with Docker® Compose](docs/getting-started/quick-start.md).** Import 1,000 sample rows and verify the total. You don't need a cloud account or a local Rust or Node.js® installation.
+- **[Import your own export](docs/getting-started/import.md).** Use a separate database and require authentication before you serve billing data. Both `demo` and `public_read` allow anonymous reads.
 
-Use Docker® with Compose v2 on Linux® containers (amd64 or arm64). Use an empty Compose database and ports 5433 and 8080 free. The first build downloads public dependencies and compiles Rust locally; no registry account, Kubernetes® cluster or Node.js® install is required.
+## Documentation
 
-```bash
-git clone https://github.com/CostTorch/costtorch.git
-cd costtorch
-cp -n costtorch.example.toml costtorch.toml
-docker compose build costtorch
-docker compose up -d --wait postgres
-docker compose run --rm costtorch migrate
-docker compose run --rm -v "$PWD/crates/costtorch-test-utils/fixtures:/samples:ro" \
-  costtorch ingest /samples/focus_sample_1000.csv
-docker compose run --rm -d --name costtorch-tutorial -p 127.0.0.1:8080:8080 \
-  -e COSTTORCH_ACCESS_MODE=demo costtorch --config /etc/costtorch/costtorch.toml serve
-curl --fail --retry 5 --retry-connrefused http://localhost:8080/api/v1/health
-```
+[Documentation site](https://docs.costtorch.dev/) · [Guides and reference](docs/index.md) · [Glossary](docs/glossary.md) · [Configuration](docs/reference/configuration.md) · [S3 ingestion](docs/reference/ingestion-and-s3.md) · [Shared costs](docs/how-to/allocate-shared-costs.md) · [Audit a calculation](docs/how-to/audit-calculations.md)
 
-Open <http://localhost:8080/explore> and select September 2024. Import the sample only once. To stop, run `docker stop costtorch-tutorial` and `docker compose stop postgres`. The database volume is retained.
+## Contribute
 
-**Demo mode allows anonymous reads.** Use only sample data in a separate database. Both host ports bind to loopback. For private deployments, configure [distinct reader and writer keys](docs/reference/configuration.md#access-sso-and-scim).
-
-[Development](docs/how-to/development.md) · [Configuration](docs/reference/configuration.md) · [Validation limits](docs/reference/focus-validation.md) · [Auditing](AUDITING.md) · [Kubernetes example](deploy/k8s/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+See [Contributing](CONTRIBUTING.md) for development and testing instructions. Use [CostTorch Generator](https://github.com/CostTorch/costtorch-generator) to create synthetic data for [bug reports](https://github.com/CostTorch/costtorch/issues/new/choose). [Report security vulnerabilities privately](SECURITY.md).
 
 ## License
 
-CostTorch is licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). See [third-party notices](THIRD_PARTY.md) and [release checks](docs/how-to/release.md).
+[Apache License 2.0](LICENSE). See [third-party notices](THIRD_PARTY.md).
 
 FOCUS™ is a trademark of Joint Development Foundation Projects, LLC. CostTorch is independent and does not claim certification or endorsement. See [trademark notices](docs/notices.md).

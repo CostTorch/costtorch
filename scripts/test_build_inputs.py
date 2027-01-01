@@ -7,7 +7,7 @@ import tomllib
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DOCKERFILE = (ROOT / "Dockerfile").read_text()
 BUILDER = DOCKERFILE.split(" AS builder\n", 1)[1].split("\nFROM ", 1)[0]
 
@@ -21,13 +21,12 @@ class BuildInputTests(unittest.TestCase):
         self.assertLess(check, BUILDER.index("&& tar -xf /tmp/zig.tar.xz"))
 
     def test_only_api_and_cli_rebuild_for_ui_or_revision_changes(self):
-        build = "cargo zigbuild --locked --release --target $(uname -m)-unknown-linux-musl -p costtorch-cli -p costtorch-generate"
+        build = "cargo zigbuild --locked --release --target $(uname -m)-unknown-linux-musl -p costtorch-cli"
         clean = "cargo clean --locked --release --target $(uname -m)-unknown-linux-musl"
         manifests, upstream, final, _ = BUILDER.split(build)
         self.assertIn(f"{clean} --workspace", upstream)
         self.assertIn(f"{clean} -p costtorch-api -p costtorch-cli", final)
         self.assertIn("COPY specifications/ specifications/", upstream)
-        self.assertIn("COPY vendor/costtorch-generator/ vendor/costtorch-generator/", manifests)
         workspace = tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]
         for member in workspace["members"]:
             with self.subTest(member=member):
@@ -43,9 +42,9 @@ class BuildInputTests(unittest.TestCase):
                  if line and not line.startswith("#")]
         self.assertEqual(rules[0], "**")
         self.assertEqual({rule for rule in rules if rule.startswith("!")}, {
-            "!Cargo.toml", "!Cargo.lock", "!crates/", "!tools/costtorch-generate/",
-            "!LICENSE", "!THIRD_PARTY.md", "!vendor/costtorch-generator/",
-            "!specifications/", "!migrations/", "!ui/", "!deploy/k8s/publish-demo-daily.sh",
+            "!Cargo.toml", "!Cargo.lock", "!crates/",
+            "!LICENSE", "!THIRD_PARTY.md",
+            "!specifications/", "!migrations/", "!ui/",
         })
         exclusions = rules[max(i for i, rule in enumerate(rules) if rule.startswith("!")) + 1:]
         self.assertIn("**/.env", exclusions)
@@ -70,19 +69,18 @@ class BuildInputTests(unittest.TestCase):
 
         includes = re.compile(r'include_(?:str|bytes)!\(\s*"([^"\n]+)"\s*,?\s*\)')
         missing = []
-        for directory in (ROOT / "crates", ROOT / "tools"):
-            for rust in directory.rglob("*.rs"):
-                for name in includes.findall(rust.read_text()):
-                    required = (rust.parent / name).resolve()
-                    self.assertTrue(required.is_file(), f"Missing source file: {required}")
-                    available = any(
-                        (required == original and copied == required)
-                        or (original.is_dir() and required.is_relative_to(original)
-                            and copied / required.relative_to(original) == required)
-                        for original, copied in copies
-                    )
-                    if not available:
-                        missing.append(str(required.relative_to(ROOT)))
+        for rust in (ROOT / "crates").rglob("*.rs"):
+            for name in includes.findall(rust.read_text()):
+                required = (rust.parent / name).resolve()
+                self.assertTrue(required.is_file(), f"Missing source file: {required}")
+                available = any(
+                    (required == original and copied == required)
+                    or (original.is_dir() and required.is_relative_to(original)
+                        and copied / required.relative_to(original) == required)
+                    for original, copied in copies
+                )
+                if not available:
+                    missing.append(str(required.relative_to(ROOT)))
         self.assertFalse(missing, f"Embedded files absent from builder: {sorted(set(missing))}")
 
 

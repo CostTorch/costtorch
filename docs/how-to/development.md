@@ -1,100 +1,67 @@
-# Set Up a Development Environment
+# Set up a development environment
 
-Run the Rust API, PostgreSQL® 18, and the Vite web interface locally with live reload.
+Use this setup to change the Rust server or React interface. To try CostTorch without installing development tools, follow the [sample tutorial](../getting-started/quick-start.md).
 
 ## Prerequisites
 
-- Docker® with Docker Compose
-- Python 3.11 or later as `python3` (the deployment tests use `tomllib`)
-- [mise](https://mise.jdx.dev/) activated in your shell. Review the [pinned tools and tasks](../../mise.toml) before trusting them.
-- Git
+Install Git, Docker® with Compose v2 or later, Python 3.11 or later (`python3`), and [mise](https://mise.jdx.dev/). Activate mise in your shell. Run commands from the repository root.
 
-## 1. Install Toolchains and Dependencies
+## Install the tools
 
-```bash
+Review [mise.toml](../../mise.toml) before you trust it. Install `cargo-watch` only if you plan to use the live development server.
+
+```sh
 mise trust
 mise install
 cargo install cargo-watch --locked
 npm ci
 ```
 
-## 2. Start PostgreSQL and the Dev Servers
+## Run the application
 
-```bash
+Use a separate local database for development. `mise run dev` defaults to read-only demo mode, which permits anonymous reads. Don't load private exports.
+
+```sh
 mise run db:up
-mise run db:migrate
+mise run db:seed
 mise run dev
 ```
 
-Leave `mise run dev` running. Axum restarts on changes in read-only [demo mode](sso-and-scim.md) by default. Vite proxies `/api` to Axum and listens on loopback.
+`db:seed` applies migrations and imports the bundled sample. To start without sample data, use `mise run db:migrate` instead. The development tasks append `/costtorch_dev` to the base `DATABASE_URL` in `mise.toml`.
 
-- API health: <http://localhost:8080/api/v1/health>
-- Vite UI: <http://localhost:5173/explore>
+Open [Cost Explorer](http://localhost:5173/explore) and select September 2024. Vite proxies `/api` to the [local server](http://127.0.0.1:8080/api/v1/health). Press **Ctrl+C** to exit, then run `mise run db:down` to stop Compose without deleting the database volume.
 
-## 3. Load Sample Data
+## Run tests
 
-In another terminal, choose one sample set. To load the public FOCUS™ sample and synthetic fixtures:
+- `mise run check` checks Rust formatting, Clippy, documentation, and unit tests without PostgreSQL®.
+- `python3 -m unittest discover -s scripts` checks scripts, fixtures, and distribution inputs.
+- `mise run db:up` and `mise run test:e2e` run PostgreSQL tests. Use `mise run test:all` to include unit tests. Both commands require `psql` and a database role with `CREATEDB`. The [test runner](../../scripts/database_tests.py) removes only the test databases it creates.
+- `npm run ui:test` rebuilds and tests the UI. For browser tests, install Chrome or Chromium and run `npm run ui:browser` after the build.
+- For dependency changes, install `cargo-audit` and `cargo-deny`, then run `cargo audit --deny warnings` and `cargo deny check`.
 
-```bash
-mise run data:download
-mise run db:seed
-```
+Before opening a pull request, run the [contribution checks](../../CONTRIBUTING.md#run-checks).
 
-Or generate a small, reproducible dataset. Like `db:seed`, target `costtorch_dev` explicitly: mise's `DATABASE_URL` has no database name.
+## Change the schema
 
-```bash
-cargo run --locked -p costtorch-generate -- all \
-  --output generated/dev --accounts 1 --provider aws --density 2 --seed 1
-cargo run --locked -p costtorch-cli -- --database-url "${DATABASE_URL}/costtorch_dev" ingest generated/dev/
-```
+SQLx verifies migration checksums in `_sqlx_migrations`. Add a new file to `migrations/` instead of changing an applied migration.
 
-## 4. Run Tests and Quality Gates
-
-Start with the [baseline checks](../../CONTRIBUTING.md#quality-gates). For older system Python versions, use `mise exec python@3.13 -- prek run --all-files`.
-
-| Change | Additional checks |
-| --- | --- |
-| Database, migrations, ingestion, query or API | `mise run db:up && mise run test:e2e` |
-| Web UI | `npm run ui:test`; optionally `npm run ui:browser` with Chrome or Chromium |
-| Dependencies or policy | `cargo audit --deny warnings && cargo deny check` (requires `cargo-audit` and `cargo-deny`) |
-
-`mise run test:all` adds ordinary tests to `test:e2e`. Both need PostgreSQL, `psql` on `PATH` and `CREATEDB` for [isolated test databases and cleanup](../../scripts/database_tests.py). `mise run ci` combines `test:all`, Rust static checks and `ui:test`.
-
-To run just the charge manifest cases without PostgreSQL:
-
-```bash
-cargo test --locked -p costtorch-ingest --test focus13 focus13_charge_manifest
-```
-
-## Working on the docs
-
-Run `npm ci --prefix docs`, then `mise run docs:dev` for live editing. Run
-`mise run docs:build` to check links and `mise run docs:preview` to inspect the result.
-See [contributing](../../CONTRIBUTING.md#documentation) for generated references.
-
-## Working on the Web UI
-
-Edit React in [`frontend/`](../../frontend/), not the compiled bundle. Commit the rebuilt and tested assets in [`ui/`](../../ui/) with your source changes. The Rust binary embeds them via `rust-embed`; operators don't need Node.js®.
-
-## Working on the Database Schema
-
-`migrations/` is append-only because SQLx verifies checksums in `_sqlx_migrations`. Never modify an applied migration file.
-
-When adding a new FOCUS column:
+When adding a new FOCUS™ column:
 
 1. Add the production and staging columns in a new numbered migration.
 2. Update the dataset's staging transform.
 3. For Cost and Usage, add the header to [`KNOWN_FOCUS_COLUMNS`](../../crates/costtorch-ingest/src/focus_csv.rs) so the pipeline doesn't treat it as an extension. Update [`FocusRecord`](../../crates/costtorch-core/src/focus.rs) if Rust parses it.
 4. Add ingestion and query integration tests.
 
-## Stopping Local Services
+## Update the documentation
 
-Stop `mise run dev` with Ctrl+C, then run `mise run db:down` to stop Compose and preserve the PostgreSQL volume. `mise run db:reset` deletes the entire volume, including any other databases on it.
+Use Node.js® 22. Run `npm ci --prefix docs` and `mise run docs:dev` for the local site. After changing CLI commands, API routes, or TOML keys, run `mise run docs:generate` and review the generated files. Run `mise run docs:build` to check navigation, links, images, and notices.
 
-## Updating the generator
+## Test generator compatibility
 
-[CostTorch Generator](../../vendor/costtorch-generator/README.md) owns the Rust library, CLI, known-output fixtures and generation tests. CostTorch owns the launcher, integration tests, optional workload catalog producer, storage publisher and ingestion worker. The generator is a pinned local path dependency. No upstream account is needed to build or test.
+[CostTorch Generator](https://github.com/CostTorch/costtorch-generator) is a separate project. Only tests depend on it. To generate your own synthetic files, install its CLI:
 
-1. Make changes upstream, not under `vendor/`. Review the upstream source and license and record the checksum manifest digest and version in [THIRD_PARTY.md](../../THIRD_PARTY.md).
-2. In a separate scratch Cargo project, add the upstream package as a Git dependency pinned to a full commit ID and run `cargo vendor`. Replace only the generator package directory with the resulting snapshot, including its Cargo checksum file.
-3. Match the exact version in the workspace `Cargo.toml`, refresh `Cargo.lock` if necessary, and review the diff. Run `python3 -m unittest discover -s scripts` and all quality gates including PostgreSQL tests. A changed historical receipt hash is a compatibility break, not a fixture refresh. Keep old layouts available for retries.
+```sh
+cargo install --locked --version 0.1.0 costtorch-generator
+```
+
+When you update the test dependency in [the CLI manifest](../../crates/costtorch-cli/Cargo.toml), commit the updated lockfile. Run `cargo test --locked -p costtorch-cli` and the PostgreSQL tests to check that generated data still imports, reconciles, and validates.

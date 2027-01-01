@@ -10,32 +10,24 @@
 fn generate_datasets() -> tempfile::TempDir {
     let dir = tempfile::tempdir().expect("Failed to create temp dir");
 
-    let status = std::process::Command::new(env!("CARGO_BIN_EXE_costtorch-generate"))
-        .args([
-            "all",
-            "--output",
-            dir.path().to_str().unwrap(),
-            "--accounts",
-            "2",
-            "--months",
-            "3",
-            "--start",
-            "2025-06",
-            "--services",
-            "4",
-            "--density",
-            "10",
-            "--seed",
-            "12345",
-        ])
-        .output()
-        .expect("Failed to run costtorch-generate");
-
-    assert!(
-        status.status.success(),
-        "costtorch-generate failed: {}",
-        String::from_utf8_lossy(&status.stderr)
-    );
+    costtorch_generate::cli::run_from([
+        "all",
+        "--output",
+        dir.path().to_str().unwrap(),
+        "--accounts",
+        "2",
+        "--months",
+        "3",
+        "--start",
+        "2025-06",
+        "--services",
+        "4",
+        "--density",
+        "10",
+        "--seed",
+        "12345",
+    ])
+    .expect("generate dataset");
 
     dir
 }
@@ -149,29 +141,26 @@ fn explicit_scenario_selection_replays_in_request_order_with_exact_regional_pric
     let dir = tempfile::tempdir().expect("tempdir");
     let generate = |filename: &str, providers: &[&str]| {
         let output = dir.path().join(filename);
-        let result = std::process::Command::new(env!("CARGO_BIN_EXE_costtorch-generate"))
-            .args(["cost-usage", "--output"])
-            .arg(&output)
-            .args([
-                "--accounts",
-                "1",
-                "--months",
-                "1",
-                "--services",
-                "2",
-                "--density",
-                "1",
-                "--seed",
-                "42",
-            ])
-            .args(providers.iter().flat_map(|slug| ["--provider", *slug]))
-            .output()
-            .expect("run generator");
-        assert!(
-            result.status.success(),
-            "{}",
-            String::from_utf8_lossy(&result.stderr)
-        );
+        let args = [
+            "cost-usage",
+            "--output",
+            output.to_str().unwrap(),
+            "--accounts",
+            "1",
+            "--months",
+            "1",
+            "--services",
+            "2",
+            "--density",
+            "1",
+            "--seed",
+            "42",
+        ];
+        costtorch_generate::cli::run_from(
+            args.into_iter()
+                .chain(providers.iter().flat_map(|slug| ["--provider", *slug])),
+        )
+        .expect("generate selection");
         output
     };
     let output = generate("selected.csv", &["magalu", "pinecone"]);
@@ -229,16 +218,9 @@ fn explicit_scenario_selection_replays_in_request_order_with_exact_regional_pric
 
 #[test]
 fn test_provider_filter_selects_a_subset_and_rejects_unknown_slugs() {
-    let run = |args: &[&str]| {
-        std::process::Command::new(env!("CARGO_BIN_EXE_costtorch-generate"))
-            .args(args)
-            .output()
-            .expect("Failed to run costtorch-generate")
-    };
-
     let dir = tempfile::tempdir().expect("tempdir");
     let output = dir.path().join("cost_and_usage.csv");
-    let status = run(&[
+    costtorch_generate::cli::run_from([
         "cost-usage",
         "--output",
         output.to_str().unwrap(),
@@ -256,12 +238,8 @@ fn test_provider_filter_selects_a_subset_and_rejects_unknown_slugs() {
         "snowflake",
         "--provider",
         "coreweave",
-    ]);
-    assert!(
-        status.status.success(),
-        "costtorch-generate failed: {}",
-        String::from_utf8_lossy(&status.stderr)
-    );
+    ])
+    .expect("generate selection");
     let parsed =
         costtorch_ingest::focus_csv::parse_focus_csv(&output).expect("parse filtered output");
     let providers: std::collections::BTreeSet<&str> = parsed
@@ -275,7 +253,7 @@ fn test_provider_filter_selects_a_subset_and_rejects_unknown_slugs() {
         "filtered providers share a currency"
     );
 
-    let unknown = run(&[
+    let unknown = costtorch_generate::cli::run_from([
         "cost-usage",
         "--output",
         dir.path().join("other.csv").to_str().unwrap(),
@@ -284,8 +262,9 @@ fn test_provider_filter_selects_a_subset_and_rejects_unknown_slugs() {
         "--seed",
         "1",
     ]);
-    assert!(!unknown.status.success(), "unknown provider slug must fail");
-    let stderr = String::from_utf8_lossy(&unknown.stderr);
+    let stderr = unknown
+        .expect_err("unknown provider slug must fail")
+        .to_string();
     assert!(
         stderr.contains("unknown provider 'not-a-provider'") && stderr.contains("snowflake"),
         "error should list known slugs: {stderr}"
@@ -424,34 +403,26 @@ fn test_anomaly_does_not_change_row_count() {
     let dir = tempfile::tempdir().expect("tempdir");
     let output = dir.path().join("cost_and_usage.csv");
 
-    let status = std::process::Command::new(env!("CARGO_BIN_EXE_costtorch-generate"))
-        .args([
-            "cost-usage",
-            "--output",
-            output.to_str().unwrap(),
-            "--accounts",
-            "1",
-            "--months",
-            "2",
-            "--services",
-            "2",
-            "--density",
-            "9",
-            "--seed",
-            "123",
-            "--scenario",
-            "enterprise-steady",
-            "--anomaly",
-            "1:3x",
-        ])
-        .output()
-        .expect("Failed to run costtorch-generate");
-
-    assert!(
-        status.status.success(),
-        "costtorch-generate failed: {}",
-        String::from_utf8_lossy(&status.stderr)
-    );
+    costtorch_generate::cli::run_from([
+        "cost-usage",
+        "--output",
+        output.to_str().unwrap(),
+        "--accounts",
+        "1",
+        "--months",
+        "2",
+        "--services",
+        "2",
+        "--density",
+        "9",
+        "--seed",
+        "123",
+        "--scenario",
+        "enterprise-steady",
+        "--anomaly",
+        "1:3x",
+    ])
+    .expect("generate dataset");
 
     let parsed = costtorch_ingest::focus_csv::parse_focus_csv(&output)
         .expect("Failed to parse generated cost_and_usage.csv");

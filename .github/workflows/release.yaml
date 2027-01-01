@@ -38,7 +38,7 @@ jobs:
         run: |
           printf '%s\n' "$GHCR_TOKEN" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
 
-      - name: Build container image and extract release binaries
+      - name: Build container image and extract the release binary
         env:
           IMAGE: ghcr.io/${{ github.repository_owner }}/costtorch
           ARCH: ${{ matrix.arch }}
@@ -63,13 +63,12 @@ jobs:
             image_ref="costtorch:local-${ARCH}"
           fi
 
-          # Extract static binaries and notices from the built image for GitHub Releases.
+          # Extract the static binary and notices from the built image for GitHub Releases.
           cid=$(docker create "${image_ref:-${image_lower}:${tag_ref}-${ARCH}}")
           trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
           stage="costtorch-${tag_ref}-${TARGET}"
           mkdir -p "$stage"
           docker cp "$cid:/usr/local/bin/costtorch" "$stage/costtorch"
-          docker cp "$cid:/usr/local/bin/costtorch-generate" "$stage/costtorch-generate"
           cp LICENSE THIRD_PARTY.md "$stage/"
           tar -czf "${stage}.tar.gz" "$stage"
 

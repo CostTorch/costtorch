@@ -1,6 +1,6 @@
-# Allocate Shared Costs
+# Allocate shared costs
 
-Create, validate, and publish a shared-cost allocation dimension through the HTTP API. This recipe assigns shared networking spend to teams in proportion to their direct spend, and also shows how to use custom telemetry weights.
+Create, validate, and publish a shared-cost allocation dimension through the HTTP API. This example assigns shared networking spend to teams in proportion to their direct spend. Replace the dates, team names, and service category with values from your export.
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ Create, validate, and publish a shared-cost allocation dimension through the HTT
 - An API key with `publisher` or `administrator`/`writer` permissions exported as `COSTTORCH_TOKEN`
 - `curl` and `jq`
 
-## 1. Write the Allocation Definition
+## 1. Write the allocation definition
 
 Save this payload as `allocation-draft.json`:
 
@@ -46,7 +46,7 @@ Save this payload as `allocation-draft.json`:
 
 Rules run top to bottom: the first matching rule captures a shared cost row, and unmatched rows stay with their base-dimension owner.
 
-## 2. Validate and Preview the Draft
+## 2. Validate and preview the draft
 
 Validate the structure without writing to the database:
 
@@ -79,9 +79,9 @@ jq '{
 
 Check the returned buckets and fallback counts before staging a draft.
 
-## 3. Stage, Validate, and Promote via a Change-Set
+## 3. Publish the allocation
 
-Deployed servers publish dimensions through durable `/api/v1/change-sets` drafts (direct `POST /dimensions/apply` is retired).
+Create a change set to publish the dimension and chart together.
 
 1. **Create the draft:**
 
@@ -124,7 +124,7 @@ Deployed servers publish dimensions through durable `/api/v1/change-sets` drafts
 
    Poll `GET /api/v1/validation-runs/${VALIDATION_ID}` until `.data.status` is `"passed"`.
 
-3. **Promote the validated draft:**
+3. **Publish the validated draft:**
 
    ```bash
    curl --fail-with-body \
@@ -136,7 +136,7 @@ Deployed servers publish dimensions through durable `/api/v1/change-sets` drafts
 
 You can also do steps 2–3 visually under **Dimensions → New allocation** and **Dimensions → Drafts** in the web UI.
 
-## 4. Query the Published Allocation
+## 4. Query the published allocation
 
 Use the allocation dimension as the sole grouping dimension:
 
@@ -155,9 +155,9 @@ curl --fail-with-body \
   http://localhost:8080/api/v1/query | jq .
 ```
 
-Each time bucket reconciles exactly to the unallocated source total because the recipient with the largest combined weight absorbs the rounding difference. Ties go to the last recipient in name order. This prevents a tiny recipient's share from being swamped by rounding error.
+Each time bucket reconciles exactly to the unallocated source total because the recipient with the largest combined weight absorbs the rounding difference. Ties go to the last recipient in name order. This keeps the rounding adjustment small relative to the recipient's share.
 
-## Optional: Use Telemetry Weights
+## Use telemetry weights (optional)
 
 To weight a shared pool by business or infrastructure telemetry (such as request counts), upload positive exact-decimal records first:
 

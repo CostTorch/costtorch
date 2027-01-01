@@ -1,27 +1,18 @@
-# Contributing to CostTorch
+# Contribute to CostTorch
 
-Contributions are accepted under [Apache-2.0](LICENSE) Section 5. Record any third-party materials and their licenses in [THIRD_PARTY.md](THIRD_PARTY.md).
+Read the [code of conduct](CODE_OF_CONDUCT.md). Discuss breaking schema or API changes in an issue before you implement them. To report a vulnerability, follow the [security policy](SECURITY.md) instead.
 
-Propose breaking schema changes before implementation. Update the generator upstream, not under `vendor/`.
+## Prepare a change
 
-## Quality Gates
+1. [Set up a development environment](docs/how-to/development.md). Use synthetic data in tests, issues, and screenshots. Never share customer exports or credentials.
+2. Add a test that demonstrates the behavior. Keep older FOCUS™ exports readable. For schema changes, add a migration instead of editing an existing one.
+3. Edit web sources in `frontend/` and commit the rebuilt `ui/` assets. Submit changes to synthetic data generation in [CostTorch Generator](https://github.com/CostTorch/costtorch-generator).
+4. Update the [documentation](docs/index.md) where readers need it. Use a tutorial for a first experience, a how-to guide for a task, reference for exact behavior, and explanation for design decisions.
 
-Run `mise run check` and `prek run --all-files`. Database, migration, ingest, query, and API changes also require `mise run test:e2e`; UI changes require `npm run ui:test` and committed `ui/` output.
+## Run checks
 
-Report security issues via [SECURITY.md](SECURITY.md) and billing bugs with a **synthetic** reproducer, never a customer export.
+Run `prek run --all-files` for formatting, linting, unit tests, documentation, and Python checks. For database, migration, ingestion, query, or API changes, also run `mise run db:up` and `mise run test:e2e`. For web changes, run `npm run ui:test`.
 
-## Documentation
+In your pull request, explain the problem, how you verified the fix, and any compatibility impact. Contributions are licensed under [Apache-2.0, section 5](LICENSE). Record third-party materials and licenses in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-Edit the Markdown in [docs/](docs/). Use Node.js® 22, `npm ci --prefix docs` and
-`mise run docs:dev` for live editing. Run `mise run docs:build` (includes a
-static link check) and `mise run docs:preview` before publishing. The lockfile
-overrides VitePress 1.x’s Vite 5 dependency to use the patched Vite 6 line.
-Do not commit the site output. The Pages workflow deploys from main; DNS,
-the custom domain and HTTPS are managed separately in the domains stack.
-
-Run `mise run docs:generate` and commit the results after changing clap help,
-versioned API routes or TOML keys. CI checks the generated files. Capture
-screenshots only from the synthetic UX test with `UX_SCREENSHOTS` set, never
-a customer deployment. Use the symbol on first prominent trademark use and
-check [owner notices](docs/notices.md); leave code, identifiers, upstream
-material and filenames intact.
+FOCUS™ is a trademark of Joint Development Foundation Projects, LLC.

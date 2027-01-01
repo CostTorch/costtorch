@@ -93,7 +93,6 @@ class QualityWorkflowTests(unittest.TestCase):
         self.assertIn("python3 -m unittest discover -s scripts", ui)
         self.assertIn('diff -qr "$original_ui/committed" ui', ui)
         self.assertIn("COPY ui/ ui/", (ROOT / "Dockerfile").read_text())
-        self.assertIn("python3 -m unittest discover -s tests/deploy -v", ui)
         self.assertNotIn("chromium", ui)
         self.assertNotIn("npm run ui:browser", ui)
 

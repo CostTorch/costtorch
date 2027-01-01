@@ -10,7 +10,7 @@ curl --fail-with-body http://127.0.0.1:8080/api/v1/health
 
 **Live** checks the process. **Ready** checks that the server is not draining and can query the database. **Health** uses the readiness check and includes build information. If only liveness succeeds, check database connectivity, pool pressure and shutdown state before restarting anything. Readiness alone does not establish that migrations or imports are current.
 
-For OpenTelemetry® export, configure [the OTLP endpoint](../reference/configuration.md#observability-demo-enrichment) and check for the service name `costtorch`. Monitor import freshness, rejection counts, readiness failures and query timeouts. Avoid putting account identifiers or authorization headers in alerts.
+For OpenTelemetry® export, configure [the OTLP endpoint](../reference/configuration.md#observability) and check for the service name `costtorch`. Monitor import freshness, rejection counts, readiness failures and query timeouts. Avoid putting account identifiers or authorization headers in alerts.
 
 ## The chart is empty or looks wrong
 

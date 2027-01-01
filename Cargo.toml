@@ -1,7 +1,5 @@
 [workspace]
 resolver = "2"
-# Keep the upstream snapshot out of workspace lint, test and formatting targets.
-exclude = ["vendor/costtorch-generator"]
 members = [
     "crates/costtorch-core",
     "crates/costtorch-focus-spec",
@@ -10,7 +8,6 @@ members = [
     "crates/costtorch-api",
     "crates/costtorch-cli",
     "crates/costtorch-test-utils",
-    "tools/costtorch-generate",
 ]
 
 [workspace.package]
@@ -126,9 +123,6 @@ anyhow = "1"
 # Configuration
 toml = "1"
 
-# Crypto
-# (sha2 removed — fingerprint computation moved to PostgreSQL digest())
-
 # UUID
 uuid = { version = "1", features = ["v4", "serde"] }
 
@@ -167,4 +161,3 @@ costtorch-ingest = { version = "0.1.0", path = "crates/costtorch-ingest" }
 costtorch-query = { version = "0.1.0", path = "crates/costtorch-query" }
 costtorch-api = { version = "0.1.0", path = "crates/costtorch-api" }
 costtorch-test-utils = { version = "0.1.0", path = "crates/costtorch-test-utils" }
-costtorch-generate = { package = "costtorch-generator", version = "=0.1.0", path = "vendor/costtorch-generator" }

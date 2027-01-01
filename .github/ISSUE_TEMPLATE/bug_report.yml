@@ -27,7 +27,7 @@ body:
     id: reproduce
     attributes:
       label: Minimal reproduction
-      description: Steps or a minimal FOCUS™ CSV that reproduces the issue. Use `cargo run -p costtorch-generate` to generate test data.
+      description: Include the steps and a synthetic FOCUS™ file or the command you used to generate it.
       placeholder: |
         1. ...
         2. ...
@@ -46,7 +46,7 @@ body:
     attributes:
       label: Environment
       description: OS, PostgreSQL® version, FOCUS data source / provider.
-      placeholder: "Linux®, PostgreSQL 18, AWS CUR 2.0"
+      placeholder: "Linux®, PostgreSQL 18, AWS FOCUS 1.2 CSV"
     validations:
       required: false
   - type: markdown

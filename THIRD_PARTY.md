@@ -4,10 +4,9 @@ CostTorch's original code and documentation are licensed under
 [Apache-2.0](LICENSE). See [trademark notices](docs/notices.md) for brand ownership and the documentation site’s credits.
 The following materials retain their own notices:
 
-- [CostTorch Generator](vendor/costtorch-generator/README.md) is a source snapshot
-  of version 0.1.0 under [Apache-2.0](vendor/costtorch-generator/LICENSE).
-  Builds use this [checksummed snapshot](vendor/costtorch-generator/.cargo-checksum.json).
-  SHA-256 of the checksum manifest: `6f6f08b72b9221db9a3b8e12910f3016fb9b23c4b21c934aeec1dec5cf2e6887`.
+- [CostTorch Generator](https://github.com/CostTorch/costtorch-generator)
+  is an Apache-2.0 test dependency. CostTorch doesn't bundle the generator
+  in the application, container image, or release archives.
 - [FOCUS™ specification, model and errata](specifications/focus/1.3/README.md):
   copyright Joint Development Foundation Projects, LLC, FinOps Open Cost and
   Usage Specification (FOCUS) Series and its contributors,

@@ -7,8 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
-- Apache-2.0 licensing across CostTorch and vendored `costtorch-generator`, third-party attribution inventory (`THIRD_PARTY.md`), security policy (`SECURITY.md`), and release checklist (`docs/how-to/release.md`).
-- Portable GitHub Actions CI, Dependabot configuration, Gitleaks secret-scan rules, and tag-triggered GHCR/release workflow.
-- Local Docker® Compose quick start and PostgreSQL® 18 / FOCUS™ 1.0–1.5 ingestion, query, shared-cost allocation, invoice reconciliation, and embedded React UI.
 
-FOCUS™ is a trademark of Joint Development Foundation Projects, LLC. See [trademark notices](docs/notices.md).
+- Import FOCUS™ 1.0–1.5 exports from files or S3-compatible storage into PostgreSQL.
+- Explore spend, allocate shared costs, and reconcile invoices in the web interface or through the API.
+- Validate FOCUS 1.3 datasets without a database.
+
+### Changed
+
+- The local setup uses Docker® Compose and a bundled sample. `mise run db:seed` imports only that sample, not the contents of `data/`.
+
+### Removed
+
+- The development container and cluster-specific demo deployment, including the image's daily publisher wrapper. The CLI no longer includes `demo-data`. The `demo` access mode still supports read-only sample databases.
+- The bundled `costtorch-generate` binary and vendored source. Install [CostTorch Generator](https://github.com/CostTorch/costtorch-generator) separately.
+- The standalone workload catalog script, sample preparation shortcuts, and destructive `data:clean` and `db:reset` tasks.
+
+FOCUS™ is a trademark of Joint Development Foundation Projects, LLC.

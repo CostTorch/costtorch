@@ -47,7 +47,7 @@ Thumbs.db
 *.kubeconfig
 *.dump
 
-# pi (local MCP config with API keys)
+# Local tool credentials
 .pi/
 
 # Database
@@ -55,7 +55,7 @@ Thumbs.db
 *.db-shm
 *.db-wal
 
-# Sample data (downloaded by mise tasks)
+# Local input files
 /data/
 
 # Node — build-time only. React/Vite sources live in frontend/; compiled ui/
