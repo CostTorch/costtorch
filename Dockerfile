@@ -1,5 +1,5 @@
 # Build the release binary on the target architecture.
-FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100.0-bookworm@sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 AS builder
+FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.101.0-bookworm@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19 AS builder
 ARG BUILDARCH
 ARG TARGETARCH
 RUN test "$BUILDARCH" = "$TARGETARCH" && test "$(rustc --version | cut -d' ' -f2)" = "1.100.0"
