@@ -82,16 +82,14 @@ fn full_and_portfolio_files_conform_for_complete_and_cutover_days() {
 fn standalone_daily_command_emits_the_strict_portfolio_bundle() {
     let dir = tempfile::tempdir().unwrap();
     let output = dir.path().join("day");
-    let result = std::process::Command::new(env!("CARGO_BIN_EXE_costtorch-generate"))
-        .args(["daily", "--date", "2026-10-13", "--output"])
-        .arg(&output)
-        .output()
-        .unwrap();
-    assert!(
-        result.status.success(),
-        "{}",
-        String::from_utf8_lossy(&result.stderr)
-    );
+    costtorch_generate::cli::run_from([
+        "daily",
+        "--date",
+        "2026-10-13",
+        "--output",
+        output.to_str().unwrap(),
+    ])
+    .unwrap();
     let (config, plan) = fixture();
     let start = date(13).and_time(chrono::NaiveTime::MIN).and_utc();
     let files = generate_portfolio_since(&plan, date(13), config.as_of, start).unwrap();

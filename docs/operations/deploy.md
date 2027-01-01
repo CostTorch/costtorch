@@ -8,7 +8,6 @@ The [sample](../getting-started/quick-start.md) is anonymous. A private installa
 | --- | --- |
 | Local evaluation | [Docker® Compose walkthrough](../getting-started/quick-start.md) with public data only |
 | Private host | Run the compiled binary against a managed PostgreSQL® database using the steps below |
-| Kubernetes® cluster | Adapt the [example manifests](../../deploy/k8s/README.md) with a pinned image, secrets and a separate migration job |
 
 ## Private host
 
@@ -34,12 +33,8 @@ docker compose run --rm --service-ports \
 
 Do not use `public_read` for confidential data: it permits anonymous analytics. Reserve `demo` for synthetic or public samples. Check [configuration precedence](../reference/configuration.md) before relying on file defaults.
 
-## Kubernetes rollout
-
-Verify your context and namespace. Review each manifest separately; the directory contains mutually exclusive examples. Provision retained storage and backups, database and access secrets, and run the migration job with the same immutable image as the Deployment. Only after success, roll out the API and verify the ClusterIP service via port forwarding. Configure network policy and TLS before exposing it. Follow the [private installation checklist](../../deploy/k8s/README.md#private-installation) for exact resource names.
-
 ## Upgrades and migrations
 
 Rehearse on an isolated restore. Record the current revision, applied migrations, active delivery counts and totals by currency. Suspend ingestion and writers, drain jobs, take a consistent backup and run pending migrations once with the new image. Do not edit historical migrations.
 
-Check readiness, authentication, revision, receipt history and the same totals before resuming imports. If the migration fails, keep writers stopped. Fix forward or restore to a separate environment. Never assume a binary rollback is schema-compatible. In particular, read the [migration 019 cutover](../../deploy/k8s/README.md#existing-installations-migration-019) before crossing that boundary.
+Check readiness, authentication, revision, receipt history and the same totals before resuming imports. If the migration fails, keep writers stopped. Fix forward or restore to a separate environment. Never assume a binary rollback is schema-compatible. Before migration 019, stop the old API and all writers. Verify migration 019 succeeded and reconcile counts and amounts against the backup before restarting. Never run a pre-019 binary against a migrated database.

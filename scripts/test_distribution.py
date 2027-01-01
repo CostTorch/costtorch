@@ -1,5 +1,4 @@
 """Check the inputs shipped with a source release, without remote access."""
-import hashlib
 import json
 from pathlib import Path
 import tomllib
@@ -9,28 +8,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DistributionTests(unittest.TestCase):
-    def test_generator_is_a_local_unmodified_snapshot(self):
-        workspace = tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]
-        generator = workspace["dependencies"]["costtorch-generate"]
-        self.assertNotIn("git", generator)
-        folder = ROOT / generator["path"]
-        checksums = json.loads((folder / ".cargo-checksum.json").read_text())["files"]
-        for name, digest in checksums.items():
-            with self.subTest(name=name):
-                self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), digest)
-        self.assertEqual({f.relative_to(folder).as_posix() for f in (folder / "src").rglob("*")
-                          if f.is_file()}, {name for name in checksums if name.startswith("src/")})
+    def test_generator_is_only_a_test_dependency(self):
+        manifest = tomllib.loads((ROOT / "crates/costtorch-cli/Cargo.toml").read_text())
+        self.assertIn("costtorch-generator", manifest["dev-dependencies"])
+        self.assertNotIn("costtorch-generator", manifest["dependencies"])
+        self.assertNotIn("costtorch-generate", (ROOT / "Dockerfile").read_text())
+        self.assertNotIn("costtorch-generate", (ROOT / ".github/workflows/release.yaml").read_text())
 
     def test_license_metadata_agrees(self):
         workspace = tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]
-        vendor = tomllib.loads((ROOT / "vendor/costtorch-generator/Cargo.toml").read_text())
         workspace_license = workspace["package"]["license"]
         self.assertEqual(workspace_license, "Apache-2.0")
-        self.assertEqual(vendor["package"]["license"], workspace_license)
-        for path in (ROOT / "LICENSE", ROOT / "vendor/costtorch-generator/LICENSE"):
-            license_text = path.read_text()
-            self.assertIn("Apache License", license_text)
-            self.assertIn("Version 2.0, January 2004", license_text)
+        license_text = (ROOT / "LICENSE").read_text()
+        self.assertIn("Apache License", license_text)
+        self.assertIn("Version 2.0, January 2004", license_text)
         self.assertEqual(json.loads((ROOT / "package.json").read_text())["license"],
                          workspace_license)
 

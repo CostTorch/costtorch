@@ -102,8 +102,7 @@ def main():
     inventory = api_inventory()
     files = {
         "reference/cli.md": "# Command line\n\n" + HEADER
-        + "These are the compiled help screens. Start with [importing data](../getting-started/import.md). "
-        + "Never run demo maintenance commands against a real billing database.\n\n"
+        + "These are the compiled help screens. Start with [importing data](../getting-started/import.md).\n\n"
         + "".join(cli_help(args.binary.resolve())).rstrip() + "\n",
         "reference/settings.md": "".join(settings()),
         "reference/routes.md": "".join(routes(inventory)),

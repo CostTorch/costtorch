@@ -105,11 +105,8 @@ jobs:
           mv ui "$original_ui/committed"
           npm run ui:test
           diff -qr "$original_ui/committed" ui
-      - name: Test workflow, fixture, deployment, and MCP contracts
-        run: |
-          python3 -m unittest discover -s scripts -v
-          python3 -m unittest discover -s tests/deploy -v
-          python3 -m unittest discover -s tests/mcp -v
+      - name: Test scripts and build inputs
+        run: python3 -m unittest discover -s scripts -v
       - name: Validate Compose and Dockerfile
         run: |
           docker compose config --quiet

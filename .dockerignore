@@ -4,17 +4,13 @@
 !Cargo.lock
 !LICENSE
 !THIRD_PARTY.md
-!vendor/costtorch-generator/
 !crates/
-!tools/costtorch-generate/
 !specifications/
 !migrations/
 !ui/
-!deploy/k8s/publish-demo-daily.sh
 
 # No integration suites or local state inside the allowed trees.
 crates/*/tests/
-tools/costtorch-generate/tests/
 **/target/
 **/node_modules/
 **/.git

@@ -6,7 +6,7 @@ typos = "1.48.0"
 node = "22"
 postgres = "18.4"
 
-# ── Environment ──────────────────────────────────────────────────────
+# Environment
 # Shared DATABASE_URL for all dev/test tasks. Overridable per-invocation:
 #   mise run test:e2e DATABASE_URL=postgres://...
 #
@@ -15,7 +15,7 @@ postgres = "18.4"
 [env]
 DATABASE_URL = "postgres://costtorch:costtorch@localhost:5433"
 
-# ── Test tasks ────────────────────────────────────────────────────────
+# Test tasks
 
 [tasks.test]
 description = "Run unit tests (no database required)"
@@ -55,68 +55,18 @@ description = "Run the Vite dev server with /api proxied to the Axum server on :
 run = "npm run ui:dev"
 
 [tasks.ci]
-description = "Full CI gate: format + clippy + UI tests + all tests (requires PostgreSQL)"
+description = "Local checks: format + clippy + UI tests + all tests (requires PostgreSQL)"
 depends = ["ui:test"]
 run = "mise run check:static && mise run test:all"
 
-# ── Data download tasks ───────────────────────────────────────────────
-
-[tasks."data:download"]
-description = "Prepare official and synthetic FOCUS samples, including both FOCUS 1.3 datasets"
-run = """
-mkdir -p data
-BASE="https://raw.githubusercontent.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data/adbdd17a132984d6e8583c149c236d2199c3f5bc/FOCUS-1.0"
-
-echo "Downloading official FOCUS 1K sample (AWS+Microsoft+Oracle)..."
-curl -sfL -o data/focus_sample_1000.csv "${BASE}/focus_sample.csv"
-
-echo "Generating synthetic FOCUS 1.3 samples (Vercel, Databricks, MongoDB, Snowflake)..."
-python3 scripts/generate_focus_v13.py --rows 2000 --output-dir data
-cp crates/costtorch-test-utils/fixtures/focus_v13_contract_commitment.csv data/
-
-echo "Done."
-ls -lh data/
-"""
-
-[tasks."data:download:large"]
-description = "Download larger alternative FOCUS samples for separate benchmarks; do not ingest overlapping sample sizes together"
-run = """
-mkdir -p data/alternatives
-BASE="https://raw.githubusercontent.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data/adbdd17a132984d6e8583c149c236d2199c3f5bc/FOCUS-1.0"
-curl -sfL -o data/alternatives/focus_sample_10000.csv "${BASE}/focus_sample_10000.csv"
-curl -sfL -o data/alternatives/focus_sample_100000.csv.gz "${BASE}/focus_sample_100000.csv.gz"
-echo "Downloaded alternative sample sizes. Use each in a separate empty database."
-"""
-
-[tasks."data:test"]
-description = "Verify deterministic FOCUS 1.3 sample generation and bundled provider fixtures"
-run = "python3 scripts/test_generate_focus_v13.py"
-
-[tasks."data:clean"]
-description = "Remove all downloaded sample data"
-run = "rm -rf data/"
-
-[tasks."data:generate"]
-description = "Generate coherent FOCUS 1.4 synthetic datasets (all 4) into ./generated/ via costtorch-generate. Custom volumes: cargo run -p costtorch-generate -- all --months 12 --density 200 --seed 1"
-run = "cargo run -p costtorch-generate -- all"
-
-[tasks."data:catalog"]
-description = "Generate an LLM-driven workload catalog (workloads.json) for realistic workload names/tags. Set OPENAI_API_KEY for LLM mode, or omit for built-in fallback."
-run = """
-python3 scripts/generate_workloads.py --count 30 --output workloads.json
-echo ""
-echo "Now generate data using this catalog:"
-echo "  cargo run -p costtorch-generate -- all --catalog workloads.json --seed 1"
-"""
-
-# ── Dev server ────────────────────────────────────────────────────────
+# Dev server
 
 [tasks.dev]
 description = "Start PostgreSQL, Axum API auto-reload, and Vite HMR UI"
 depends = ["db:up"]
 run = """
 export DATABASE_URL="${DATABASE_URL}/costtorch_dev"
-# Development is read-only by default; explicit private credentials override this.
+# Use only sample data in the development database.
 export COSTTORCH_BIND="${COSTTORCH_BIND:-127.0.0.1:8080}"
 export COSTTORCH_ACCESS_MODE="${COSTTORCH_ACCESS_MODE:-demo}"
 test -d node_modules || npm ci
@@ -128,9 +78,7 @@ echo "UI:  http://localhost:5173 (Vite HMR, /api proxied to Axum)"
 npm run ui:dev
 """
 
-# ── Docker / Database tasks ──────────────────────────────────────────
-# Uses `docker compose` — works on macOS (Docker Desktop) and Fedora
-# (docker-compose-plugin). No podman wrapper needed.
+# Docker / Database tasks
 
 [tasks."db:up"]
 description = "Start PostgreSQL container (idempotent, no-op if running)"
@@ -140,28 +88,17 @@ run = "docker compose up -d --wait postgres"
 description = "Stop PostgreSQL container"
 run = "docker compose down"
 
-[tasks."db:reset"]
-description = "Stop PostgreSQL, remove data volume, and start fresh"
-run = """
-docker compose down -v
-docker compose up -d --wait postgres
-echo "Database ready. Run 'mise run db:migrate' to create tables."
-"""
-
 [tasks."db:migrate"]
 description = "Run pending database migrations"
 run = """
 export DATABASE_URL="${DATABASE_URL}/costtorch_dev"
-cargo run -p costtorch-cli -- migrate
+cargo run --locked -p costtorch-cli -- migrate
 """
 
 [tasks."db:seed"]
-description = "Run migrations then ingest all FOCUS sample data from data/"
-run = """
-export DATABASE_URL="${DATABASE_URL}/costtorch_dev"
-cargo run -p costtorch-cli -- migrate
-cargo run -p costtorch-cli -- ingest data/
-"""
+description = "Import the bundled 1,000-row FOCUS sample into the development database"
+depends = ["db:migrate"]
+run = 'cargo run --locked -p costtorch-cli -- --database-url "${DATABASE_URL}/costtorch_dev" ingest crates/costtorch-test-utils/fixtures/focus_sample_1000.csv'
 
 [tasks."db:psql"]
 description = "Open psql shell in the database container"

@@ -22,7 +22,6 @@ workspace = true
 costtorch-core = { workspace = true }
 costtorch-api = { workspace = true }
 costtorch-ingest = { workspace = true }
-costtorch-generate.workspace = true
 clap = { workspace = true }
 csv = { workspace = true }
 tokio = { workspace = true }
@@ -36,18 +35,15 @@ anyhow = { workspace = true }
 sqlx = { workspace = true }
 toml = { workspace = true }
 flate2 = { workspace = true }
-chrono = { workspace = true }
-bigdecimal = { workspace = true }
 serde_json = { workspace = true }
 serde = { workspace = true }
 sha2 = { workspace = true }
 hex.workspace = true
 rustls.workspace = true
-object_store = { workspace = true }
-futures-util = { workspace = true }
-url = { workspace = true }
 
 [dev-dependencies]
-tokio = { workspace = true, features = ["process"] }
+costtorch-generator = "=0.1.0"
+bigdecimal.workspace = true
+chrono.workspace = true
 costtorch-test-utils = { workspace = true }
 tempfile.workspace = true

@@ -583,9 +583,7 @@ dependencies = [
  "costtorch-test-utils",
  "csv",
  "flate2",
- "futures-util",
  "hex",
- "object_store",
  "opentelemetry",
  "opentelemetry-otlp",
  "opentelemetry_sdk",
@@ -600,7 +598,6 @@ dependencies = [
  "tracing",
  "tracing-opentelemetry",
  "tracing-subscriber",
- "url",
 ]
 
 [[package]]
@@ -633,28 +630,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "costtorch-generate"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "bigdecimal",
- "chrono",
- "costtorch-core",
- "costtorch-generator",
- "costtorch-ingest",
- "costtorch-test-utils",
- "csv",
- "hex",
- "serde_json",
- "sha2 0.11.1",
- "sqlx",
- "tempfile",
- "tokio",
-]
-
-[[package]]
 name = "costtorch-generator"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7a28937b373744a61f9b79f66e0d455046fd5c3a9cbb87fdeeff66a883a6156a"
 dependencies = [
  "anyhow",
  "bigdecimal",

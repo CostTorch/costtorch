@@ -1,12 +1,10 @@
-# FOCUS™ Support and Validation
-
-New to the specification? Start with [the data model](../concepts/data-model.md) and [glossary](../glossary.md).
+# FOCUS™ support and validation
 
 CostTorch accepts FOCUS 1.0–1.5 datasets encoded as CSV or JSON Lines (`.jsonl` / `.ndjson`, optionally `.gz`). Provider-native billing schemas (such as raw AWS CUR) and Parquet decoding are out of scope.
 
-## Supported Datasets & Ingestion Compatibility
+## Supported datasets
 
-| Dataset | Storage & Query Support |
+| Dataset | Storage and query support |
 | --- | --- |
 | **Cost and Usage** | FOCUS 1.0–1.5 columns, `extended_attributes` JSONB for custom columns, immutable delivery archive |
 | **Contract Commitment** | Official FOCUS 1.3 contract IDs, periods (no fabricated billing periods), `contract_commitment_cost` & `contract_commitment_quantity` |
@@ -14,7 +12,7 @@ CostTorch accepts FOCUS 1.0–1.5 datasets encoded as CSV or JSON Lines (`.jsonl
 | **Invoice Detail** | Invoice-level billed costs and tie-out against `cost_lines` |
 | **[SKU Price](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/datasets/sku_price/dataset.md) (1.5 preview)** | Catalog and negotiated rates in `sku_prices` are reference data only. Prices aren't charges and never contribute to spend totals. |
 
-### What Ingestion Checks
+### Ingestion checks
 
 - **Version hints:** Headers such as `ServiceProviderName` and `ContractApplied` indicate at least 1.3, and `AllocatedServiceName` indicates 1.5. A hint isn't a verified export version. Older mappings still apply, including `ServiceSubcategory` to `service_sub_category`.
 - **Ambiguous exports:** A 1.5 file without any new conditional columns may have only a 1.3 header hint. Without a declaration, structural checks can report missing legacy `ProviderName` and `PublisherName`. For Cost and Usage, an explicit 1.5 export profile selects the 1.5 required headers during ingestion without changing the observed hint.
@@ -34,14 +32,14 @@ The [1.5 Cost and Usage specification](https://github.com/FinOps-Open-Cost-and-U
 
 **Privacy:** Never include secrets such as API keys, access tokens, or passwords. Even pseudonymous IDs and requester details can be personal data. Minimize them before ingestion and restrict access to query results, exports, and immutable delivery archives.
 
-**Split example (#52):** A provider splits a €100 Compute charge 60/40. Both rows keep `ServiceName = Compute` and use the same `AllocatedMethodId`. Grouping `effective_cost` by `allocated_service` shows €60 for Analytics and €40 for Search; grouping by `service` shows €100 for Compute. Ingest the two allocated rows **instead of** the original €100 row, not alongside it.
+**Split charge example:** A provider splits a €100 Compute charge 60/40. Both rows keep `ServiceName = Compute` and use the same `AllocatedMethodId`. Grouping `effective_cost` by `allocated_service` shows €60 for Analytics and €40 for Search; grouping by `service` shows €100 for Compute. Ingest the two allocated rows **instead of** the original €100 row, not alongside it.
 
-### Synthetic Data
+### Synthetic data
 
-- **Synthetic provider fixtures:** The [fixture inventory](../../crates/costtorch-test-utils/fixtures/README.md) covers all 21 data generators in the [FOCUS provider directory](https://focus.finops.org/docs/implementation/get-started/get-started-with-focus-datasets/). The 19 generated CSVs target the listed versions, from Magalu Cloud (1.0) to Pinecone (1.4). Vercel and Databricks use legacy synthetic files; Vercel intentionally lacks `BillingAccountId` for rejection testing. Run `mise run data:download` to prepare local samples. Don't load overlapping samples together.
-- **FOCUS 1.4 scenarios:** `costtorch-generate` lets you select any of the 21 providers with `--provider <slug>` (for example, `--provider pinecone --provider magalu`). These synthetic scenarios do not indicate which versions providers export. The managed historical demo (`costtorch demo-data`) retains its original 19 providers.
+- **Synthetic provider fixtures:** The [fixture inventory](../../crates/costtorch-test-utils/fixtures/README.md) covers all 21 data generators in the [FOCUS provider directory](https://focus.finops.org/docs/implementation/get-started/get-started-with-focus-datasets/). The 19 generated CSVs target the listed versions, from Magalu Cloud (1.0) to Pinecone (1.4). Vercel and Databricks use legacy synthetic files; Vercel intentionally lacks `BillingAccountId` for rejection testing. Don't load overlapping samples together.
+- **FOCUS 1.4 scenarios:** `costtorch-generate` lets you select any of the 21 providers with `--provider <slug>` (for example, `--provider pinecone --provider magalu`). These synthetic scenarios do not indicate which versions providers export.
 
-## Standalone FOCUS 1.3 Validator (`costtorch-focus-spec`)
+## Standalone FOCUS 1.3 validator (`costtorch-focus-spec`)
 
 Check a complete FOCUS 1.3 dataset instance without a database:
 
@@ -61,7 +59,7 @@ costtorch validate export.csv \
   - `--metadata`: JSON assembling FOCUS `DataGenerator`, `DatasetInstance`, `Schema`, and optional `Recency` sections.
   - `--context`: Provider capability declarations (`ApplicabilityCriteria` names), `column_display_names` (checks word boundaries), and `metadata.artifact_schema_id` / `time_series` bindings. Omitted capabilities remain `unknown`; `false` must reflect an explicit declaration.
 
-## Dataset Availability and Evidence Sidecars
+## Dataset availability and evidence files
 
 Use `costtorch validate-collection collection.json` to validate a declared availability inventory (which doesn't assume Cost and Usage and Contract Commitment share a period or delivery):
 
@@ -89,7 +87,7 @@ Use `costtorch validate-collection collection.json` to validate a declared avail
 - Limits: 64 MiB per artifact/sidecar, 256 MiB aggregate decoded input, 512 MiB table allocation budget.
 - `completeness: "complete"` fails if a required dataset is missing; `"partial"` leaves missing datasets `unknown` (and keeps the overall collection `incomplete`).
 
-### Optional Source Evidence Sidecars
+### Optional source evidence files
 
 Add any of these keys to `collection.json` to bind independent source facts to the exact collection scope, instance IDs, and artifact SHA-256s:
 
@@ -105,11 +103,13 @@ Add any of these keys to `collection.json` to bind independent source facts to t
 
 Evidence sidecars are strictly validation inputs—not an alternate billing ingestion format.
 
-## Reproducible Reference Bundle
+## Reproducible reference bundle
+
+This example requires the [separate generator CLI](../how-to/development.md#test-generator-compatibility).
 
 Generate a deterministic fictional-provider FOCUS 1.3 bundle (with metadata, context, and evidence sidecars) and validate it end-to-end:
 
 ```bash
-cargo run -p costtorch-generate -- reference --focus-version 1.3 --output generated/reference13
-cargo run -p costtorch-cli -- validate-collection generated/reference13/collection.json
+costtorch-generate reference --focus-version 1.3 --output generated/reference13
+cargo run --locked -p costtorch-cli -- validate-collection generated/reference13/collection.json
 ```

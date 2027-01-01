@@ -1,13 +1,10 @@
 """MCP protocol, routing and credential boundary tests with no external calls."""
-import importlib.util
 import json
 import unittest
 from unittest.mock import patch
-from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("costtorch_mcp", Path(__file__).parents[2] / "scripts/costtorch_mcp.py")
-mcp = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(mcp)
+import costtorch_mcp as mcp
+
 
 class Response:
     def __enter__(self):

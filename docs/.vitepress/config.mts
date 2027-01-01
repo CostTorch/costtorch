@@ -44,29 +44,26 @@ export default defineConfig({
     socialLinks: [{ icon: 'github', link: repo, ariaLabel: 'CostTorch on GitHub' }],
     editLink: { pattern: repo + '/edit/main/docs/:path' },
     sidebar: [
-      group('Getting started', {
+      group('Tutorials', {
         'getting-started/quick-start': 'Run the sample',
         'getting-started/explore': 'Explore your first bill',
+      }),
+      group('How-to guides', {
         'getting-started/import': 'Import your own data',
-      }),
-      group('Concepts', {
-        'concepts/data-model': 'FOCUS™ data model',
-        'concepts/metrics': 'Costs, quantities and periods',
-        'reference/currency-safety': 'Currency safety',
-        glossary: 'Glossary',
-      }),
-      group('Guides', {
         'how-to/dimensions': 'Define a grouping',
         'how-to/allocate-shared-costs': 'Allocate shared costs',
         'how-to/audit-calculations': 'Audit a calculation',
-      }),
-      group('Operations', {
         'operations/deploy': 'Deploy and upgrade',
         'how-to/sso-and-scim': 'Connect SSO and SCIM',
         'operations/troubleshooting': 'Monitor and troubleshoot',
-        'reference/demo-s3-data': 'Synthetic demo pipeline',
+        'how-to/development': 'Set up development',
+        'how-to/release': 'Publish a release',
       }),
       group('Reference', {
+        glossary: 'Glossary',
+        'reference/currency-safety': 'Currency rules',
+        'reference/dependency-advisory-exceptions': 'Advisory exceptions',
+        notices: 'Licenses and trademarks',
         'reference/cli': 'Command line',
         'reference/api': 'REST API and queries',
         'reference/routes': 'API routes',
@@ -75,12 +72,11 @@ export default defineConfig({
         'reference/ingestion-and-s3': 'Ingestion and S3',
         'reference/focus-validation': 'FOCUS™ support and validation',
       }),
-      group('Contributing', {
+      group('Explanation', {
+        'concepts/data-model': 'FOCUS™ data model',
+        'concepts/metrics': 'Costs, quantities and periods',
+        'explanation/auditing': 'How totals are calculated',
         'contributing/architecture': 'Architecture and trust',
-        'how-to/development': 'Development and testing',
-        'how-to/release': 'Release checks',
-        'reference/dependency-advisory-exceptions': 'Advisory exceptions',
-        notices: 'Licenses and trademarks',
       }),
     ],
     footer: {

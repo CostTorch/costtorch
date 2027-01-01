@@ -1,4 +1,4 @@
-# For local setup, migrations and access modes, see README.md#quick-start.
+# For local setup, migrations and access modes, see docs/tutorials/explore-sample-costs.md.
 services:
   postgres:
     image: postgres:18

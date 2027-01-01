@@ -1,6 +1,7 @@
 # CostTorch example configuration
 #
-# Copy this file to costtorch.toml. The database URL is optional.
+# Copy this file to costtorch.toml for local use. If you use a TOML file,
+# include [database].url even when DATABASE_URL overrides it.
 # DATABASE_URL and --database-url take precedence over this value.
 
 # ── Observability ────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-# Dependency Advisory Exceptions
+# Dependency advisory exceptions
 
 All exceptions below are scoped to specific advisory IDs. Both `cargo audit --deny warnings` and `cargo deny check` continue fetching live advisory databases and fail on every other advisory or unused exception.
 
@@ -9,7 +9,7 @@ All exceptions below are scoped to specific advisory IDs. Both `cargo audit --de
 - **Advisory:** [RUSTSEC-2023-0071](https://rustsec.org/advisories/RUSTSEC-2023-0071) — RSA private-key recovery via timing side channel (no upstream patched `rsa` release yet)
 - **Configured in:** [`deny.toml`](../../deny.toml) and [`.cargo/audit.toml`](../../.cargo/audit.toml)
 
-### Why It Isn't Reachable in Production
+### Why the affected operation isn't used in production
 
 CostTorch never loads, generates, signs with, or decrypts with an RSA private key in production:
 
@@ -18,7 +18,7 @@ CostTorch never loads, generates, signs with, or decrypts with an RSA private ke
 - **Tracker encryption** in both SAML and OIDC uses AES-256-GCM, independent of RSA.
 - **Test-only RSA signing** in `costtorch-api` generates ephemeral local keys for in-process tests only.
 
-### Reassessment & Removal Triggers
+### When to review the exception
 
 Reassess or remove this exception **before**:
 - Enabling signed SAML AuthnRequests, signed SP metadata, SAML SLO, encrypted assertions/NameIDs, or `private_key_jwt`
