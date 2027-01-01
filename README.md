@@ -8,7 +8,7 @@ Import FOCUS cost and usage data from files or S3-compatible storage, explore sp
 
 ## Quick Start
 
-Use Docker® with Compose v2 on Linux® containers (amd64 or arm64). Use an empty Compose database and ports 5433 and 8080 free. The first build downloads public dependencies and compiles Rust locally; no registry account, Kubernetes cluster or Node.js install is required.
+Use Docker® with Compose v2 on Linux® containers (amd64 or arm64). Use an empty Compose database and ports 5433 and 8080 free. The first build downloads public dependencies and compiles Rust locally; no registry account, Kubernetes® cluster or Node.js® install is required.
 
 ```bash
 git clone https://github.com/CostTorch/costtorch.git
@@ -28,7 +28,7 @@ Open <http://localhost:8080/explore> and select September 2024. Import the sampl
 
 **Demo mode allows anonymous reads.** Use only sample data in a separate database. Both host ports bind to loopback. For private deployments, configure [distinct reader and writer keys](docs/reference/configuration.md#access-sso-and-scim).
 
-[Development](docs/how-to/development.md) · [Configuration](docs/reference/configuration.md) · [Validation limits](docs/reference/focus-validation.md) · [Auditing](AUDITING.md) · [Kubernetes® example](deploy/k8s/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Development](docs/how-to/development.md) · [Configuration](docs/reference/configuration.md) · [Validation limits](docs/reference/focus-validation.md) · [Auditing](AUDITING.md) · [Kubernetes example](deploy/k8s/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## License
 

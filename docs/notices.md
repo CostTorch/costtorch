@@ -13,13 +13,13 @@ The unmodified mixed-provider CSV comes from the [FOCUS Sample Data project](htt
 ## Product names
 
 - Kubernetes® is a registered trademark, and CloudNativePG™ and FinOps Foundation™ are trademarks, of LF Projects, LLC. See the [LF Projects policy](https://lfprojects.org/policies/trademark-policy/).
-- OpenTelemetry® is a registered trademark of [The Linux Foundation](https://www.linuxfoundation.org/trademark-list/).
 - Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
+- OpenTelemetry® is a registered trademark of [The Linux Foundation](https://www.linuxfoundation.org/trademark-list/).
 - **Docker®:** Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries. Docker, Inc. and other parties may also have trademark rights in other terms used herein. See the [Docker trademark guidelines](https://www.docker.com/legal/trademark-guidelines/).
 - Postgres® and PostgreSQL® are registered trademarks of the PostgreSQL Community Association of Canada. References to the software are factual uses under its [trademark policy](https://www.postgresql.org/about/policies/trademarks/).
 - Amazon Web Services, AWS and Amazon S3 are trademarks of Amazon.com, Inc. or its affiliates. See the [AWS trademark guidelines](https://aws.amazon.com/trademark-guidelines/).
 - Microsoft and Azure are trademarks of the Microsoft group of companies. Google Cloud is a trademark of Google LLC. Oracle is a registered trademark of Oracle and/or its affiliates.
-- GitHub® is a registered trademark of GitHub, Inc. Rust and Cargo are trademarks of the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/). Node.js is a trademark of OpenJS Foundation.
+- GitHub® is a registered trademark of GitHub, Inc. Rust and Cargo are trademarks of the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/). [Node.js®](https://nodejs.org/en/about/branding) is a registered trademark of the OpenJS Foundation.
 - Other company, service and product names belong to their respective owners.
 
 ## Project and site

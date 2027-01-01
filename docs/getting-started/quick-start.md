@@ -4,7 +4,7 @@ Start with 1,000 public sample records, not your company's bill. This walkthroug
 
 ## Start a local demo
 
-Use Docker® with Compose v2 on Linux® containers (amd64 or arm64). Use an empty Compose database and ports 5433 and 8080 free. The first build downloads public dependencies and compiles Rust locally; no registry account, Kubernetes cluster or Node.js install is required.
+Use Docker® with Compose v2 on Linux® containers (amd64 or arm64). Use an empty Compose database and ports 5433 and 8080 free. The first build downloads public dependencies and compiles Rust locally; no registry account, Kubernetes® cluster or Node.js® install is required.
 
 ```bash
 git clone https://github.com/CostTorch/costtorch.git

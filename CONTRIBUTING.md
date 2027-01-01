@@ -12,7 +12,7 @@ Report security issues via [SECURITY.md](SECURITY.md) and billing bugs with a **
 
 ## Documentation
 
-Edit the Markdown in [docs/](docs/). Use Node.js 22, `npm ci --prefix docs` and
+Edit the Markdown in [docs/](docs/). Use Node.js® 22, `npm ci --prefix docs` and
 `mise run docs:dev` for live editing. Run `mise run docs:build` (includes a
 static link check) and `mise run docs:preview` before publishing. The lockfile
 overrides VitePress 1.x’s Vite 5 dependency to use the patched Vite 6 line.

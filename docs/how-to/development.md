@@ -74,7 +74,7 @@ See [contributing](../../CONTRIBUTING.md#documentation) for generated references
 
 ## Working on the Web UI
 
-Edit React in [`frontend/`](../../frontend/), not the compiled bundle. Commit the rebuilt and tested assets in [`ui/`](../../ui/) with your source changes. The Rust binary embeds them via `rust-embed`; operators don't need Node.js.
+Edit React in [`frontend/`](../../frontend/), not the compiled bundle. Commit the rebuilt and tested assets in [`ui/`](../../ui/) with your source changes. The Rust binary embeds them via `rust-embed`; operators don't need Node.js®.
 
 ## Working on the Database Schema
 
